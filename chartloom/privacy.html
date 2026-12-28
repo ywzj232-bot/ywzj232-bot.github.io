@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="How ChartLoom renders diagrams in your browser, stores source in Confluence Cloud and handles exports, retention and security reports.">
+  <title>ChartLoom Privacy &amp; Security Policy</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body id="top" class="policy">
+  <nav class="home" aria-label="Site"><a href="../index.html">← All products</a></nav>
+
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M20 17C20 25 9 19 9 29M20 17C20 25 31 19 31 29" fill="none" stroke="#9aedff" stroke-width="3"/>
+          <path d="M20 3L27 10L20 17L13 10Z" stroke="#64ecff" stroke-width="3.5" stroke-linejoin="round" fill="none"/>
+          <rect x="3" y="27" width="12" height="10" rx="3" fill="#64ecff"/>
+          <rect x="25" y="27" width="12" height="10" rx="3" fill="#b69aff"/>
+        </svg>
+        ChartLoom
+      </div>
+      <h1>Privacy &amp; Security Policy</h1>
+      <p>Your browser draws the diagram. Confluence Cloud keeps the source with the page. ChartLoom uses no external rendering service.</p>
+      <div class="flow" aria-label="Data flow">
+        <span>Browser preview</span><b aria-hidden="true">↔</b><span>Confluence page</span><b aria-hidden="true">→</b><span>Forge export</span>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <nav aria-label="Policy sections">
+      <a href="#data">Data we use</a>
+      <a href="#storage">Access &amp; residency</a>
+      <a href="#sharing">External services</a>
+      <a href="#exports">Exports &amp; links</a>
+      <a href="#retention">Retention &amp; deletion</a>
+      <a href="#security">Security controls</a>
+      <a href="#contact">Contact &amp; reports</a>
+    </nav>
+    <article>
+      <section id="data">
+        <h2>What the macro uses</h2>
+        <p>This statement covers ChartLoom — Mermaid SVG Diagrams for Confluence Cloud. The ChartLoom macro (<code>chartloom-diagram</code>) uses the Mermaid text, optional title and display settings you enter in ChartLoom Editor. Labels and URLs can contain personal or confidential information. Only include material that everyone with page access may see.</p>
+        <p>Confluence supplies the macro configuration. The app uses the page theme to match your display and the Forge license status to determine whether editing is available. It does not ask for your password, API token or a separate account.</p>
+        <p>The macro occupies a page block (<code>layout: block</code>). Fit, Full and Natural are width options inside that block. Extra-wide diagrams scale automatically to fit the available space. Fullscreen uses the browser’s native Fullscreen API. If the browser or host prevents fullscreen, the diagram expands within the macro frame. These display changes happen in your browser.</p>
+      </section>
+      <section id="storage">
+        <h2>Who can see a diagram and where it lives</h2>
+        <p>The only persistent copy of the source kept by the app is in the page’s native Confluence macro parameters. Page permissions govern access, including access to the underlying source. To restrict viewing or editing, change the page or space permissions in Confluence.</p>
+        <p>Saved diagrams inherit the customer’s Confluence data residency settings for in-scope page content. There is no separate database, Forge storage record, backup service or region to configure with the publisher.</p>
+      </section>
+      <section id="sharing">
+        <h2>No external processing or tracking</h2>
+        <p>ChartLoom bundles its renderer with the app and draws SVG in your browser. The app uses no external servers, CDNs or third-party APIs to render diagrams and engages no third-party sub-processors for diagram data. The bundle includes third-party MIT license notices in <code>app.js.LEGAL.txt</code>.</p>
+        <p>The app sets no cookies and includes no tracking, analytics, telemetry or advertising. It does not sell diagram data or send it to AI services. Atlassian manages its own platform services and session cookies. The public site hosting this notice is separate from the macro and receives no diagrams from it.</p>
+      </section>
+      <section id="exports">
+        <h2>What happens when you export or follow a link</h2>
+        <p>SVG and 2× PNG downloads are created locally. Copying source places text on your clipboard. You control these copies and any subsequent sharing. Confluence page restrictions do not travel with a downloaded file.</p>
+        <p>The Atlassian Document Format (ADF) export function runs on Atlassian-hosted Forge compute. Native Confluence exports and page history may expose the underlying Mermaid text. Review PDF and Word files before sharing them.</p>
+        <p>In the macro, only a left or middle click on a validated HTTP or HTTPS link triggers Forge’s <code>router.open</code>. If you follow the link, the destination can receive the URL and ordinary browser request information under its own privacy practices. Do not put secrets in links.</p>
+      </section>
+      <section id="retention">
+        <h2>How to correct or remove data</h2>
+        <p>Edit the macro to correct the source, or remove it and publish the page to remove it from the current version. Earlier versions, trash, backups and retention requirements follow your organization’s Confluence lifecycle. Ask your Confluence administrator about permanent deletion or access requests.</p>
+        <p>A lapsed license makes diagrams read-only. Uninstalling the app does not erase page content. The publisher keeps no additional diagram copy and has no separate retention period to extend or shorten.</p>
+      </section>
+      <section id="security">
+        <h2>Security controls</h2>
+        <p>ChartLoom uses Atlassian Forge with no Confluence API permission scopes and no external egress permissions. Atlassian manages encryption in transit and at rest for the hosted services. The sole inline-style permission allows diagram styling.</p>
+        <p>Mermaid v11 runs in strict mode with HTML labels disabled (<code>htmlLabels: false</code>). Locked <code>secure</code> keys prevent diagram text from changing protected settings. Before rendering, ChartLoom blocks image nodes such as <code>@{ img: ... }</code> and external CSS loaders. After rendering, it strictly sanitizes SVG and CSS, removing embedded HTML containers and event handlers.</p>
+      </section>
+      <section id="contact">
+        <h2>Privacy questions and security reports</h2>
+        <p>Contact the publisher privately through the Support tab of the ChartLoom Marketplace listing. For suspected vulnerabilities, use the security contact in its Privacy &amp; Security tab. Include the affected feature and steps to reproduce with a fictional diagram. Please omit credentials, personal information and real page content.</p>
+      </section>
+    </article>
+  </main>
+  <footer class="wrap">ChartLoom for Confluence Cloud &nbsp;·&nbsp; <a href="#top">Back to top</a></footer>
+</body>
+</html>

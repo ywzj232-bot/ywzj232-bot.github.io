@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CleanPDF Privacy Policy</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="policy">
+  <nav class="home" aria-label="Site"><a href="../index.html">← All products</a></nav>
+
+  <div class="badge">100% Local Processing · Zero Cloud Uploads</div>
+  <h1>CleanPDF Privacy Policy</h1>
+  <div class="meta">Effective date: December 27, 2026</div>
+
+  <h2>1. Information Processed Locally</h2>
+  <p>CleanPDF runs entirely on your device. When you click the extension and request an export, CleanPDF reads the active web page's visible content, document structure, title, URL, links, readable images, and available author, site, and publication metadata, and records the export timestamp. The page you choose may contain personal or confidential information; please review the exported output before sharing it.</p>
+
+  <h2>2. How Data Is Used &amp; Stored</h2>
+  <p>CleanPDF uses this information solely to build your local preview, printable PDF layout, or Markdown export. Layout preferences (paper size, margins, typeface, font scale, image visibility, header toggle, and light-mode ink saver) are stored locally via <code>chrome.storage.local</code> until you change them or uninstall the extension.</p>
+  <p>When opening the preview page, CleanPDF temporarily places a sanitized copy of the extracted document in in-memory <code>chrome.storage.session</code> and removes the entry as soon as the preview reads it. If the preview tab never opens, that in-memory entry may remain until the browser session ends. The open preview keeps the document only in tab memory.</p>
+
+  <h2>3. No Transmission, Tracking, or Sale</h2>
+  <p>CleanPDF does not transmit page content, URLs, or personal data to the developer or any third-party server. It uses no user accounts, no advertising, no telemetry, and no analytics, and it does not sell or transfer user data.</p>
+  <p>You remain in control of clipboard copies, saved files, and print destinations. Links you open, printers you select, or Markdown viewers that fetch external image URLs operate under their own privacy policies.</p>
+
+  <h2>4. Permissions</h2>
+  <ul>
+    <li><strong>activeTab</strong>: Temporary access to the current tab only when you click the CleanPDF toolbar button.</li>
+    <li><strong>scripting</strong>: Runs the packaged local extraction script in the active tab's isolated world without modifying the source page.</li>
+    <li><strong>storage</strong>: Stores local layout preferences and temporary in-memory preview payloads.</li>
+  </ul>
+
+  <h2>5. Contact</h2>
+  <p>For questions about this privacy policy, please contact the developer via the support contact listed on the CleanPDF Chrome Web Store listing.</p>
+</body>
+</html>
