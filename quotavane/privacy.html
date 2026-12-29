@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quotavane | Privacy and security</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<nav class="home"><a href="../index.html">← All products</a></nav>
+<header>
+  <img src="logo-144.png" width="42" height="42" alt="">
+  <strong>Quotavane</strong>
+  <a href="docs.html">User guide</a>
+</header>
+<main>
+  <h1>Privacy and security</h1>
+  <aside>Quotavane runs on Atlassian Forge. The app requests zero OAuth scopes and sends no issue or scoring data to the vendor or external services.</aside>
+
+  <h2>What the app processes</h2>
+  <p>The editor reads the current custom field from the Jira view context. It uses your four estimates to preview a score. On save, the Forge function checks the installation license, validates the four numbers and computes the integer index. The editor submits those five numbers to Jira.</p>
+  <p>Atlassian supplies runtime context that can include user and site identifiers. The app uses the license status and field value. It does not collect a separate profile, read issue descriptions, request Jira REST data or write field values to application logs.</p>
+
+  <h2>Storage and removal</h2>
+  <p>Jira stores the saved field on the issue. An unsaved draft stays in the open editor. Quotavane has no separate database or Forge storage records. Clear the field and confirm to remove its current value. Jira controls issue history, backups, access and retention. Clearing the field may leave historical records in Jira.</p>
+  <p>Contact your Jira administrator for access, correction and deletion requests involving site data. Use the app's Marketplace support channel for product questions. Avoid sending issue content when reporting a problem.</p>
+
+  <h2 id="security">Security and permissions</h2>
+  <ul>
+    <li>The manifest declares no permissions, OAuth scopes, external destinations or remote backends. The app uses packaged assets and system fonts. It includes no external analytics, advertising or tracking scripts.</li>
+    <li>The Forge resolver requires an active runtime license to prepare a score. If license verification fails when opening the editor, editing is disabled. Jira controls permission to edit the issue.</li>
+    <li>The schema limits the inputs to integers from 1 through 20. The validation expression checks the stored index against the inputs. The app's license check applies to its editor and resolver. Other Jira write paths and platform features remain under Jira's control.</li>
+    <li>Copy JQL writes the displayed example query to your clipboard when you choose it. It does not read the clipboard or run a search.</li>
+  </ul>
+  <p>Atlassian operates the hosting, licensing and platform infrastructure and may process platform logs and usage data under its own policies.</p>
+  <h2>Support and contact</h2>
+  <p>Published by ChartLoom Studio. Effective date: December 30, 2026. Send privacy questions or security reports to <a href="mailto:support@ywzjx.com">support@ywzjx.com</a> or through the app’s Marketplace support channel. Share a redacted description and omit credentials, personal details and issue content.</p>
+</main>
+<footer><a href="docs.html">Set up the field and calculate a score</a></footer>
+</body>
+</html>

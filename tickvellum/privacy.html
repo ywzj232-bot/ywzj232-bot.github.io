@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy and security · TickVellum</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<nav class="home"><a href="../index.html">← All products</a></nav>
+<header>ChartLoom Studio &nbsp; / &nbsp; TickVellum</header>
+<main>
+<h1>Privacy and security</h1>
+<p>Effective December 30, 2026</p>
+<p>ChartLoom Studio publishes TickVellum — Acceptance Checks for Jira. This notice covers the Jira Cloud app and explains what happens to the information you enter.</p>
+<h2>What the app processes</h2>
+<p>Atlassian can also pass an account ID, site information, time zone, language and license status through the Forge context and backend runtime. TickVellum uses only the field value, theme and license status from that context and does not read or store other platform metadata.</p>
+<p>The inline editor receives the current field value and theme through the Atlassian Forge bridge. The field contains the ordered acceptance criteria, each result, any current or previous failure reasons, and two counts for failed and pending checks. Check numbers come from the order. Jira can index the counts for search and export the formatted summary.</p>
+<p>The draft stays in the open editor until you submit it or close it. On Save, a Forge function receives the draft, checks the license, validates the entries and calculates counts. The editor submits the prepared value to Jira. Clear checks the license again and submits an empty value after confirmation. Copy JQL copies the example query only.</p>
+<h2>Storage and sharing</h2>
+<p>The app stores the checklist in the Jira custom field. It uses no separate database, Forge storage, external servers, analytics, tracking pixels, external fonts or CDNs. The app sends no customer content outside Atlassian and does not log checklist text. Atlassian processes the field, bridge calls and runtime activity as part of its platform.</p>
+<p>People with access to the field may see the contents, including previous failure reasons. Keep secrets out of criteria and reasons. Clearing the current value does not erase Jira history, backups or earlier exports. Contact your Jira administrator about access, retention or deletion under your organization’s policies.</p>
+<h2 id="security">Security and licensing</h2>
+<p>The Forge manifest requests zero OAuth scopes and declares no external access permissions. The app uses hosted resources, Forge functions and Jira’s field submission mechanism. It does not query other issue fields or call Jira REST APIs.</p>
+<p>The resolver checks the license supplied by the Forge runtime. Editing through TickVellum requires an active license. Missing or inactive licenses leave existing values readable where Jira allows access. A failed initial license check also leaves the editor read-only. Jira governs direct field writes and workflows. The app license check covers this editor and its functions and cannot enforce approval across every Jira write path.</p>
+<h2>Questions and support</h2>
+<p>Email <a href="mailto:support@ywzjx.com">support@ywzjx.com</a> for privacy or security questions. Support email is separate from the app. We use the information you choose to send to respond to your request. Omit issue text, credentials and other sensitive information.</p>
+</main>
+<footer>ChartLoom Studio &nbsp; · &nbsp; <a href="mailto:support@ywzjx.com">support@ywzjx.com</a></footer>
+</body>
+</html>

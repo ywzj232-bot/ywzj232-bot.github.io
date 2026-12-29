@@ -1,0 +1,70 @@
+/* Shared additions for the checklist and the runbook. */
+:root { --error:#a62040 }
+[data-theme=dark] { --error:#ffabbc }
+.pair { align-items:start }
+.testing { grid-template-columns:1.22fr 1fr }
+.procedure { grid-template-columns:1fr 1.08fr; gap:1.6rem }
+.guide p + p { margin-top:.75rem }
+.panel label,.examples strong,.step p,#intro p { font-size:.91rem }
+.panel label { font-weight:600 }
+.progress-text,#summary { font-size:.93rem; font-variant-numeric:tabular-nums }
+progress { display:block; height:.52rem; width:100%; border:none; border-radius:.6rem; overflow:hidden; margin:.68rem 0 1rem; background:var(--line); accent-color:var(--live) }
+progress::-webkit-progress-bar { background:var(--line) }
+progress::-webkit-progress-value { background:var(--live) }
+.feedback:not(:empty),#invalid:not(:empty),#importError:not(:empty) { display:block; margin:.55rem 0 0; font-size:.86rem }
+.feedback { color:var(--live) }
+#invalid,#importError,[aria-invalid=true] { color:var(--error) }
+input[aria-invalid=true] { border-color:var(--error) }
+#confirm:not([hidden]),#message:not(:empty) { margin:.8rem 0 }
+#confirm .inline { margin-top:.65rem }
+.number { display:grid; place-items:center; background:var(--tint); color:var(--accent); border-radius:50%; width:1.8rem; height:1.8rem; font-weight:700; font-size:.9rem }
+.check-line,.step-line { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:.65rem; align-items:center }
+.check { padding:1rem 0; border-top:1px solid var(--line) }
+.remove { border:none; font-size:1.4rem; font-weight:400; width:2rem; padding:0; color:var(--muted) }
+.choices,.reason { margin:.65rem 0 0 2.45rem }
+.choices { gap:.5rem }
+.choices label { position:relative; cursor:pointer }
+.choices input { position:absolute; width:100%; height:100%; margin:0; min-height:0; opacity:0; cursor:pointer }
+.choices span { display:block; border-radius:.45rem; border:1px solid var(--line); color:var(--muted); padding:.42rem .72rem; font-size:.86rem }
+.choices input:checked + span { color:var(--tone); background:var(--shade); border-color:var(--tone) }
+.choices input:focus-visible + span { outline:3px solid var(--accent); outline-offset:2px }
+.reason { display:block }
+.reason input,#field,#bulk { display:block; width:100%; margin-top:.35rem; font-weight:400 }
+#bulk { border:1px solid var(--line); border-radius:.5rem; padding:.75rem; height:8rem; margin-bottom:.6rem }
+#import { padding:0 0 1rem }
+#queries .bar { margin:1.25rem 0 .45rem }
+#queries button,.command button,#outputs button { font-size:.84rem; min-height:2.15rem; padding:.42rem .7rem }
+.snippet,.command { background:var(--tint); border-radius:.6rem; color:var(--ink); padding:.75rem .9rem; font-size:.91rem }
+.snippet { display:block; white-space:pre-wrap }
+#source { height:25rem; font-size:.9rem; line-height:1.55 }
+.examples,#exports { margin:1rem 0; gap:.5rem }
+.examples button,#exports button { padding:.52rem .65rem; font-size:.86rem }
+#overview .bar { margin:.2rem 0 .6rem }
+#overview h2 { flex:1 1 12rem }
+#intro p,.step p,pre { white-space:pre-wrap }
+#intro p,.step p { margin-bottom:.75rem }
+#outputs { margin-bottom:1rem }
+.step { padding:1.1rem 1.2rem }
+.step:has(:checked) { border-color:var(--live) }
+.step-line { margin-bottom:.8rem }
+.step-line label { gap:.36rem; cursor:pointer }
+.step-line input { width:1.08rem; height:1.08rem; margin:0; min-height:0; cursor:pointer; accent-color:var(--live) }
+.command .bar { margin:0 0 .45rem }
+.command code { color:var(--accent); font-weight:600; font-size:.85rem }
+pre { font: .9rem/1.55 ui-monospace,Consolas,monospace; margin:0 }
+.step details { margin-top:.85rem; border:none; padding:0; font-size:.9rem }
+.step details pre { margin-top:.65rem; padding:.7rem; border-left:3px solid var(--line) }
+@media (max-width:52rem) {
+  .testing,.procedure { grid-template-columns:1fr }
+  #source { height:18rem }
+}
+@media (max-width:35rem) {
+  .choices,.reason { margin-left:0 }
+  .choices { gap:.35rem }
+  .choices span { padding:.55rem .6rem }
+  .check-line,.step-line { gap:.45rem }
+  .step { padding:1rem }
+  .examples strong { flex-basis:100% }
+  .examples button,#exports button { font-size:.8rem; padding:.5rem }
+  #source { font-size:1rem; height:16rem }
+}

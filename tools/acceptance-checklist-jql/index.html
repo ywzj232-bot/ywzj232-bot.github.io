@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Free Acceptance Criteria Checklist &amp; Jira JQL Generator</title>
+<meta name="description" content="Track up to 20 acceptance criteria, record failure reasons, copy Jira JQL filters and export a Markdown report or CSV. Runs locally in your browser.">
+<link rel="canonical" href="https://ywzj232-bot.github.io/tools/acceptance-checklist-jql/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ywzj tools">
+<meta property="og:title" content="Free Acceptance Criteria Checklist &amp; Jira JQL Generator">
+<meta property="og:description" content="Track up to 20 acceptance criteria, record failure reasons, copy Jira JQL filters and export a Markdown report or CSV. Runs locally in your browser.">
+<meta property="og:url" content="https://ywzj232-bot.github.io/tools/acceptance-checklist-jql/">
+<link rel="stylesheet" href="../tools.css">
+<link rel="stylesheet" href="../wave2c.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Acceptance Criteria Checklist & Jira JQL Generator","description":"Track up to 20 acceptance criteria, record failure reasons, copy Jira JQL filters and export a Markdown report or CSV. Runs locally in your browser.","url":"https://ywzj232-bot.github.io/tools/acceptance-checklist-jql/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script defer src="../theme.js"></script>
+<script defer src="../acceptance-ui.js"></script>
+</head>
+<body spellcheck="false">
+<header>
+<nav aria-label="Breadcrumb"><a class="brand" href="../../index.html"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><path fill="currentColor" d="M0 5h8l6 10-4 7zm10 22L23 5h9L19 27z"/></svg>ywzj</a><span>/</span><a href="../index.html">Tools</a></nav>
+<div class="inline"><span class="local"><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>Runs locally</span>
+<button id="theme" aria-label="Change theme"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M18 18l1.4 1.4M5 19l1.4-1.4M18 6l1.4-1.4M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg></button></div>
+</header>
+<main>
+<section class="intro">
+<div class="kicker">Acceptance testing &nbsp; / &nbsp; Jira</div>
+<h1>Acceptance checklist <em>&amp; Jira JQL</em></h1>
+<p>Test each criterion, record what failed and copy a filter for your next Jira review.</p>
+</section>
+<div class="pair testing">
+<section class="panel">
+<div class="bar"><h2>Acceptance criteria</h2><button id="paste" aria-expanded="false" aria-controls="import">Paste list</button></div>
+<div id="import" hidden>
+<label for="bulk">One criterion per line</label>
+<textarea id="bulk" placeholder="A valid link opens the sign-in page.&#10;An expired link shows a warning."></textarea>
+<div class="inline"><button class="primary" id="load">Import list</button><button id="cancel">Cancel</button></div>
+<p role="alert" id="importError"></p>
+<div id="confirm" class="problem" hidden><p id="prompt"></p><div class="inline"><button id="keep">Keep draft</button><button id="replace">Replace draft</button></div></div>
+</div>
+<strong id="summary" role="status"></strong>
+<progress id="progress" aria-label="Checks passed" value="0" max="1"></progress>
+<div id="checks"></div>
+<div class="bar"><button id="add">+ Add check</button><small id="count"></small></div>
+<div class="inline"><button id="reportCopy" class="primary">Copy Markdown report</button><button id="csv">Download CSV</button></div>
+<p id="invalid" role="alert"></p><p class="feedback" role="status" id="notice"></p>
+</section>
+<section class="panel filters"><div class="bar"><h2>Jira JQL generator</h2></div>
+<label for="field">Jira field name</label>
+<input id="field" value="TickVellum" autocomplete="off">
+<p id="hint">Use a field with Failed and Pending search aliases.</p>
+<div id="queries" aria-live="polite"></div>
+</section>
+</div>
+<section class="guide"><div><h2>How to test a checklist</h2>
+<p>Write one observable result per check. Add up to 20 checks or paste a list. Blank lines are skipped. Each criterion and reason can contain up to 160 characters.</p>
+<p>Use Tab to reach a result and the arrow keys to change it. A failure needs a reason. Editing a criterion returns it to Pending and keeps earlier feedback labeled as a previous failure reason.</p></div>
+<div><h2>Common questions</h2>
+<details><summary>How do I find unfinished issues in Jira?</summary><p>Enter the field name from your Jira project. Copy “Needs attention” into advanced search to find issues with a failed or pending check. Empty fields do not count as passed. These templates require compatible numeric search aliases.</p></details>
+<details><summary>Where is the report saved?</summary><p>Your draft stays in this tab until you reload or close the page. Copy the report or download CSV first. This page never reads or changes a Jira issue.</p></details>
+
+<details><summary>Can I use TickVellum in Jira Cloud?</summary><p>TickVellum is a separate Forge app. Coming soon on Atlassian Marketplace. This free tool works without an Atlassian account.</p></details>
+</div></section>
+<aside class="promo"><div><small>TickVellum</small><h3>Keep acceptance checks on a Jira issue</h3>
+<p>TickVellum adds an ordered checklist to Jira Cloud. Open the field to read failure reasons and search by failed or pending counts.</p><p><strong>Coming soon on Atlassian Marketplace</strong></p></div>
+<div class="inline"><a href="../../tickvellum/docs.html">Read docs ↗</a><a href="../../tickvellum/privacy.html">Privacy</a></div></aside>
+</main>
+<footer><span><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg> No uploads or tracking</span><a href="../index.html">ywzj tools</a></footer>
+</body>
+</html>

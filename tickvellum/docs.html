@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acceptance checks for Jira · TickVellum</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<nav class="home"><a href="../index.html">← All products</a></nav>
+<header>ChartLoom Studio &nbsp; / &nbsp; TickVellum</header>
+<main>
+<h1>Acceptance checks for Jira</h1>
+<p>Use TickVellum to keep a numbered acceptance checklist on one Jira Cloud issue. Open the field to see which checks failed and why.</p>
+<h2>Set up the field</h2>
+<ol>
+<li>As a Jira site admin, install <strong>TickVellum — Acceptance Checks for Jira</strong> from Atlassian Marketplace and activate the app license or trial.</li>
+<li>In Jira administration, find <strong>TickVellum</strong> under custom fields. Associate it with the screens and issue layouts where the team needs it. Confirm the field context covers the relevant projects and issue types.</li>
+<li>Open an existing issue you can edit. Select the field to open the inline editor in the issue view.</li>
+</ol>
+<h2>Record a test run</h2>
+<p>Enter a criterion and choose <strong>Add check</strong> for another. For a list, choose <strong>Paste list</strong> and put one criterion on each line. Blank lines are skipped. Review the source line number if an import is rejected. Confirm <strong>Replace draft</strong> to replace existing checks and reasons. Jira only receives the new field value when you save.</p>
+<p>Use 1–20 checks. Each criterion and reason can contain up to 160 characters. Some emoji count as two or more. TickVellum trims leading and trailing whitespace before saving. The numbers follow the list order.</p>
+<ul>
+<li><strong>Pending</strong> means the check still needs testing. New checks start here. Editing the criterion resets its result to Pending, even after a pass. Test the revised criterion again.</li>
+<li><strong>Pass</strong> records a successful test.</li>
+<li><strong>Fail</strong> requires a non-blank failure reason. Describe what you observed. Switching away from Fail keeps the text as a previous failure reason. Review or edit it before recording another failure. You can erase it when the check is no longer failed.</li>
+</ul>
+<p>Use Tab to move between controls and the arrow keys to change a result. The preview updates as you edit. Choose <strong>Save</strong> to submit the checklist or <strong>Cancel</strong> to close without saving. <strong>Clear field</strong> asks for confirmation. A successful clear removes the saved checks and discards the draft.</p>
+<p>Avoid editing the same issue’s checklist at the same time as someone else. Before saving or clearing, TickVellum checks the field value in the Forge context again. If it has changed, the editor blocks the update and keeps your draft editable. Copy your edits, close the editor and reopen the field to review the latest version. With zero OAuth scopes, TickVellum relies on Jira’s context. If Jira returns the cached value from when you opened the editor, the last save can overwrite an earlier one.</p>
+<h2>Find issues that need attention</h2>
+<p>Select <strong>Copy JQL</strong> and paste the query into Jira’s advanced search. If clipboard access is blocked, copy the selected text manually.</p>
+<pre><code>TickVellum.Failed &gt; 0 OR TickVellum.Pending &gt; 0</code></pre>
+<p>This example uses the default field name. If the field was renamed, use its current name in both places. The query finds issues with failed or pending checks. Empty fields are excluded and do not indicate a pass.</p>
+<p>The issue summary and formatted export show totals such as <strong>3/5 passed | 1 failed | 1 pending</strong>. Open the editor to read individual criteria and reasons.</p>
+<h2>Read-only mode and errors</h2>
+<p>If the license is missing or inactive, existing checks remain readable in the editor. Ask a Jira admin to check the license. If the initial license check fails, reopen the field when connectivity returns. A temporary save error leaves the draft editable. If the license becomes inactive during editing, copy any unsaved work before closing. The previous saved checks appear below the draft when available.</p>
+<p>TickVellum does not block workflow transitions. Jira controls access to the issue and other ways to write a field. See <a href="privacy.html#security">security and licensing</a>.</p>
+</main>
+<footer>ChartLoom Studio &nbsp; · &nbsp; <a href="mailto:support@ywzjx.com">support@ywzjx.com</a></footer>
+</body>
+</html>

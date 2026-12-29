@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HueDocket · Jira setup and weekly review guide</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<nav class="home"><a href="../index.html">← All products</a></nav>
+<header><img src="logo-144.png" width="40" height="40" alt=""><strong>HueDocket</strong><a href="privacy.html">Privacy and security</a></header>
+<main>
+  <h1>Run a weekly delivery review</h1>
+  <p>Track a red, amber or green status alongside the reason, next action and review date. Use Jira’s existing Assignee column to see who owns the follow-up.</p>
+  <h2>Add the field as a Jira admin</h2>
+  <ol>
+    <li>Install HueDocket for Jira Cloud and activate your trial or subscription. The app supplies a field called <strong>HueDocket</strong>.</li>
+    <li>In Jira settings, open <strong>Work items → Screens</strong>. Identify the view and edit screens for the project and work type.</li>
+    <li>For each relevant screen, open <strong>More actions → Configure</strong>. Use <strong>Select field</strong> to add <strong>HueDocket</strong>. If it stays hidden, check the field configuration, context and issue layout.</li>
+    <li>Open an existing issue you can edit. Click the field, save a test value and reopen the issue. This inline editor is designed for issue view. It does not run in creation or transition dialogs.</li>
+  </ol>
+  <h2>Record the next step</h2>
+  <p>Tab to the status group and use the arrow keys to change the selection. Green sets <strong>On track</strong> and <strong>Monitor</strong>. For amber or red, select a specific reason and next action. For example, a blocked release might need a dependency escalated.</p>
+  <p>Pick a review date for every status. Check the summary and choose <strong>Save</strong>. Jira displays the date as an eight-digit calendar number in the summary.</p>
+  <code class="example">RED | Dependency | Escalate | 20270105</code>
+  <p>Choose <strong>Cancel</strong> to close without saving or <strong>Clear → Clear status</strong> to remove the entire saved value. A failed save leaves your draft on screen. If the editor is read-only, ask your Jira admin to verify the subscription.</p>
+  <h2>Build a review list with JQL</h2>
+  <p>Open Jira’s advanced issue search, switch to JQL and paste a query. Select a code block and copy it. Use your field name if it differs from HueDocket.</p>
+  <p>Red or amber due by 5 January 2027, with red first</p>
+  <code class="example">HueDocket.Level &gt;= 1 AND HueDocket.Review &lt;= 20270105 ORDER BY HueDocket.Level DESC</code>
+  <p>Red issues without an owner</p>
+  <code class="example">HueDocket.Level = 2 AND assignee is EMPTY</code>
+  <p>Dependencies that need escalation</p>
+  <code class="example">HueDocket.Reason = "Dependency" AND HueDocket.Action = "Escalate"</code>
+  <p>Level uses 0 for green, 1 for amber and 2 for red. Review uses a numeric YYYYMMDD cutoff. Replace the cutoff before each meeting. It does not advance automatically. Save the filter and show the HueDocket and Assignee columns together. The app sends no reminders.</p>
+</main>
+<footer><a href="privacy.html#security">Security and permissions</a></footer>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy & security · DriftWeft</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<main>
+  <nav class="home"><a href="../index.html">← All products</a></nav>
+<nav><strong>DriftWeft</strong><a href="docs.html">User guide</a></nav>
+  <h1>Privacy & security</h1>
+  <p>DriftWeft — Release Milestones for Confluence runs in the page viewer’s browser and on Atlassian Forge. It sends no data to the vendor or to third-party services.</p>
+  <h2>What the macro processes</h2>
+  <p>The editor handles a report date and the milestones you enter. Each row has an ID, lane, title, committed date, current or actual date, status and owner label. Paste and preview run in your browser. A sample replaces the working draft in the editor.</p>
+  <p>When you save, the editor sends the draft through the Atlassian bridge to a Forge function. The function checks the platform license and prepares the review. Confluence stores the rows and review summary in the macro configuration with the page. The export function reads that saved configuration to create a text table.</p>
+  <h2>Who can see the plan</h2>
+  <p>Share a plan only with people allowed to see every row. Page viewers may be able to inspect the full configuration, including rows hidden by a filter. Use team labels for owners and keep credentials, secrets and sensitive customer information out of milestones.</p>
+  <h2 id="security">Security</h2>
+  <p>The app declares zero OAuth scopes and zero external permissions. It has no vendor backend, external analytics, advertising cookies, third-party embeds, remote fonts or external chart services. The app does not log milestone text or use separate app storage. Browser communication with Confluence and Forge is required. Atlassian operates those services and their platform logs.</p>
+  <p>DriftWeft checks the Forge license in its editor and backend <code>review</code> function. Your site's Confluence permissions control who can write to the page, including its macro configuration. Committed dates are editable. A review is a planning snapshot and provides no tamper-proof audit history.</p>
+  <h2>Retention and removal</h2>
+  <p>Remove the macro and publish the page to remove it from the current version. Previous versions, copied pages, backups and files already exported may retain data. Follow your organization’s Confluence retention process and contact your site administrator about access or deletion. DriftWeft keeps no separate vendor copy.</p>
+  <h2>License changes</h2>
+  <p>If the license expires while the app remains installed, saved reviews remain readable and exportable. In production, the DriftWeft editor becomes read-only and the backend <code>review</code> function rejects new reviews. License changes leave Confluence page permissions unchanged.</p>
+  <h2>Contact &amp; effective date</h2>
+  <p>Published by ChartLoom Studio. Effective date: December 30, 2026. Send privacy questions or security reports to <a href="mailto:support@ywzjx.com">support@ywzjx.com</a>. Omit credentials, personal details and customer content from support messages.</p>
+</main>
+</body>
+</html>

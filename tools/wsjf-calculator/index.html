@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Free WSJF Priority Score Calculator &amp; Jira JQL Generator — Zero Upload</title>
+<meta name="description" content="Calculate Weighted Shortest Job First scores, rank backlog items and copy Jira JQL filters. Export a CSV or Markdown plan locally with zero uploads.">
+<link rel="canonical" href="https://ywzj232-bot.github.io/tools/wsjf-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ywzj tools">
+<meta property="og:title" content="Free WSJF Priority Score Calculator &amp; Jira JQL Generator — Zero Upload">
+<meta property="og:description" content="Calculate Weighted Shortest Job First scores, rank backlog items and copy Jira JQL filters. Export a CSV or Markdown plan locally with zero uploads.">
+<meta property="og:url" content="https://ywzj232-bot.github.io/tools/wsjf-calculator/">
+<link rel="stylesheet" href="../tools.css">
+<link rel="stylesheet" href="../wave2b.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free WSJF Priority Score Calculator & Jira JQL Generator — Zero Upload","description":"Calculate Weighted Shortest Job First scores, rank backlog items and copy Jira JQL filters. Export a CSV or Markdown plan locally with zero uploads.","url":"https://ywzj232-bot.github.io/tools/wsjf-calculator/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script defer src="../theme.js"></script>
+<script defer src="../wsjf-ui.js"></script>
+</head>
+<body>
+<header>
+<nav aria-label="Breadcrumb"><a class="brand" href="../../index.html"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><path fill="currentColor" d="M0 5h8l6 10-4 7zm10 22L23 5h9L19 27z"/></svg>ywzj</a><span>/</span><a href="../index.html">Tools</a></nav>
+<div class="inline"><span class="local"><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>Runs locally</span>
+<button id="theme" aria-label="Change theme"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M18 18l1.4 1.4M5 19l1.4-1.4M18 6l1.4-1.4M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg></button></div>
+</header>
+<main>
+<section class="intro"><div class="kicker">Product planning  /  Jira</div>
+<h1>WSJF <em>priority calculator</em></h1><p>Score a job, rank your backlog and copy a JQL filter for Jira.</p></section>
+<div class="pair">
+  <form id="job" class="panel" autocomplete="off">
+    <div class="bar"><h2>Job factors</h2><small>Whole numbers · 1–20</small></div>
+    <div class="factor">
+    <label for="f0">Business Value</label>
+    <div class="steps" role="group" aria-label="Business Value presets">
+      <button type="button" data-value="1">1</button><button type="button" data-value="2">2</button><button type="button" data-value="3">3</button><button type="button" data-value="5">5</button><button type="button" data-value="8">8</button><button type="button" data-value="13">13</button><button type="button" data-value="20">20</button>
+      <input id="f0" type="number" min="1" max="20" step="1" required value="8">
+    </div></div><div class="factor">
+    <label for="f1">Time Criticality</label>
+    <div class="steps" role="group" aria-label="Time Criticality presets">
+      <button type="button" data-value="1">1</button><button type="button" data-value="2">2</button><button type="button" data-value="3">3</button><button type="button" data-value="5">5</button><button type="button" data-value="8">8</button><button type="button" data-value="13">13</button><button type="button" data-value="20">20</button>
+      <input id="f1" type="number" min="1" max="20" step="1" required value="13">
+    </div></div><div class="factor">
+    <label for="f2">Risk Reduction / Opportunity</label>
+    <div class="steps" role="group" aria-label="Risk Reduction / Opportunity presets">
+      <button type="button" data-value="1">1</button><button type="button" data-value="2">2</button><button type="button" data-value="3">3</button><button type="button" data-value="5">5</button><button type="button" data-value="8">8</button><button type="button" data-value="13">13</button><button type="button" data-value="20">20</button>
+      <input id="f2" type="number" min="1" max="20" step="1" required value="5">
+    </div></div><div class="factor">
+    <label for="f3">Job Size</label>
+    <div class="steps" role="group" aria-label="Job Size presets">
+      <button type="button" data-value="1">1</button><button type="button" data-value="2">2</button><button type="button" data-value="3">3</button><button type="button" data-value="5">5</button><button type="button" data-value="8">8</button><button type="button" data-value="13">13</button><button type="button" data-value="20">20</button>
+      <input id="f3" type="number" min="1" max="20" step="1" required value="3">
+    </div></div>
+    <label for="name">Work item</label>
+    <div class="inline"><input id="name" required placeholder="e.g. Restore saved carts" spellcheck="false">
+    <button id="add" class="primary">Add to backlog</button><button type="button" id="cancel" class="link" hidden>Cancel</button></div>
+  </form>
+  <div class="stack">
+    <section class="panel total" aria-live="polite">
+      <h2>WSJF score</h2>
+      <div class="scorebox"><strong id="score"></strong><div><strong id="scaled"></strong><p><small>WSJF × 100, rounded down</small></p></div></div>
+      <code id="formula"></code>
+    </section>
+    <section class="panel">
+      <div class="bar"><h2>Jira JQL generator</h2><button class="link" id="copy"><svg aria-hidden="true" class="ico copy" viewBox="0 0 24 24"><path d="M8 8h12v13H8zM4 16V3h11"/></svg>Copy JQL</button></div>
+      <div id="builder" class="pair">
+        <label>Jira field name<input id="field" value="Quotavane" autocomplete="off" spellcheck="false"></label>
+        <label>Filter<select id="mode"><option value="high">Highest first</option><option value="quick">Urgent &amp; small</option><option value="range">Score range</option></select></label>
+        <label><span id="low"></span><input id="min" type="number"></label>
+        <label id="upper"><span id="high"></span><input id="max" type="number"></label>
+      </div>
+      <code class="query" id="jql" aria-live="polite"></code><p id="notice" role="status"></p>
+    </section>
+  </div></div>
+  <section class="register">
+    <div class="bar"><h2>Ranked backlog <small id="count"></small></h2>
+    <div class="inline"><select id="sort" aria-label="Sort by WSJF"><option value="-1">WSJF ↓ Highest first</option><option value="1">WSJF ↑ Lowest first</option></select>
+    <button id="csv"><svg aria-hidden="true" class="ico save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>CSV</button><button id="md"><svg aria-hidden="true" class="ico save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Markdown</button></div></div>
+    <p id="empty">Add a work item to start ranking. Export before you close or reload this tab.</p>
+    <div class="scroll"><table id="backlog" hidden aria-label="Backlog by WSJF"><thead><tr>
+    <th>Work item</th><th>Value</th><th>Time</th><th>Risk</th><th>Size</th><th>WSJF</th><th>Score100</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+<section class="guide"><div><h2>How it works</h2><p>Weighted Shortest Job First (WSJF) divides the cost of delay by job size. Add business value, time criticality and risk reduction or opportunity enablement, then divide by relative effort. Use the same scale across jobs. A higher score puts more value earlier in the plan.</p></div>
+<div><h2>Common questions</h2><details><summary>Why does 26 ÷ 3 show 8.66?</summary><p>The calculator drops digits after two decimal places. Score100 is the integer part of 100 × 26 ÷ 3, or 866. A filter for 8.00 starts at 800.</p></details><details><summary>Which Jira fields work with these filters?</summary><p>Quotavane · Coming soon on Atlassian Marketplace. These filters use the Score100, Urgency and Size aliases of a Quotavane field. Once installed, enter the field name and copy the query into Jira advanced search. This page cannot change Jira rank.</p></details><details><summary>Where is my backlog saved?</summary><p>It stays in memory in this tab. Download CSV or Markdown before leaving. No account, uploads or analytics.</p></details></div></section>
+<aside class="promo"><div><small>Quotavane · Coming soon on Atlassian Marketplace</small><h3>Keep WSJF scores on Jira issues</h3><p>Quotavane will store the four estimates and Score100 in a Jira Cloud field so the team can use the same JQL filters.</p></div>
+<div class="inline"><a href="../../quotavane/docs.html">Read docs ↗</a><a href="../../quotavane/privacy.html">Privacy</a></div></aside>
+</main>
+<footer><span><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg> No uploads or tracking</span><a href="../index.html">ywzj tools</a></footer>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Review XML schemas in Confluence · XsdWeave</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<nav class="home"><a href="../index.html">← All products</a></nav>
+<nav><strong><img width="36" height="36" alt="" src="logo-144.png">XsdWeave</strong>
+<a href="docs.html">Guide</a><a href="privacy.html">Privacy</a><a href="privacy.html#security">Security</a></nav>
+<main>
+<h1>Review XML schemas in Confluence</h1>
+<aside>Use XsdWeave to publish a searchable field dictionary or compare two revisions of the same XML contract. Keep the original files so you can update the review later.</aside>
+<h2>Publish your first review</h2>
+<ol>
+<li>Insert <strong>XsdWeave Schema Review</strong> in the page editor. In <strong>Current</strong>, paste a standalone UTF-8 XSD or choose <strong>Open .xsd</strong>. To try sample data, choose Order, Invoice or SEPA pain.001 and select <strong>Replace both</strong>. This replaces both working drafts.</li>
+<li>Optionally switch to <strong>Previous</strong> and supply the earlier revision. Leave it blank for a dictionary only.</li>
+<li>Select a <strong>Root element</strong>. The first global element is selected initially. For a comparison, both files must declare the selected root in the same namespace. Review the local field preview and resolve any errors.</li>
+<li>Choose <strong>Save review</strong>, then publish the page. Save sends the expanded fields to Forge. A failed save keeps the working draft open. Cancel discards unsaved edits.</li>
+</ol>
+<p>Reopening the editor shows the saved snapshot with empty source inputs. To update a comparison, import both versions again. Changes to local files do not update the page automatically.</p>
+<h2>Read the field dictionary</h2>
+<p>Paths start at the selected root. <code>@</code> marks an attribute. An occurrence of <code>0..1</code> means optional, at most once per parent. <code>1..unbounded</code> means at least one. A child can be required inside an optional parent. Type names use <code>xs:</code> for built-ins and <code>tns:</code> for the target namespace. The arrow points to a restriction’s base type. Hover over paths to check namespace qualification.</p>
+<p>In a <code>choice</code>, select one branch per occurrence. <strong>Choice 1.2 (0..3)</strong> means branch 2 in group 1. The group can occur zero to three times. Fields with the same group and branch number go together. A different branch number means an alternative. With repeated groups, separate occurrences can select different branches. Nested choices show each group in order. Descendants retain the markers of their ancestors.</p>
+<p>The Occurs column gives the range per parent or selected branch. Repeated sequences multiply the range of their members. <strong>If selected</strong> means required within that branch. <code>nillable=true</code> permits an explicit nil value, independently of whether you can omit the element. The dictionary also shows defaults and fixed values, including empty strings.</p>
+<h2>Inspect changes</h2>
+<p>Open <strong>Change Review</strong>, search paths or values, or select <strong>Review Priority only</strong>. Each change is counted separately. An element can have both a type and a cardinality change. A rename appears as removal and addition. Namespace identity is based on the URI and local name, so changing a prefix alone has no effect.</p>
+<p>Review Priority flags new required fields, attributes that become required, and elements whose <code>minOccurs</code> increases or <code>maxOccurs</code> decreases. For example, changing <code>1..5</code> to <code>2..5</code> raises the minimum from one to two. Removing a choice branch, changing group membership, requiring a formerly optional choice or reducing its maximum also raises priority. Reordering alternatives alone has no effect.</p>
+<p>The review flags narrower enumerations, new or changed pattern or exact <code>length</code> requirements, smaller <code>maxLength</code> or digit limits, larger minimums, smaller maximums, newly excluded endpoints, removal of nil support and new or changed fixed values. Relaxed bounds and changes to defaults remain visible without priority. Patterns are displayed as text. Alternatives within one restriction use OR, and inherited groups use AND. The app cannot prove that two different regular expressions accept the same values.</p>
+<p>Deletions and type changes show both sides. Check the direction of data exchange with producers and consumers. This review does not decide compatibility, compare ordering or documentation edits, or validate instance documents.</p>
+<h2>Supported XSD 1.0 subset</h2>
+<p>Use one well-formed, self-contained XML file per version. XsdWeave 1.1 supports global roots, local elements, references to global elements, named or inline types, nested <code>xs:sequence</code> and <code>xs:choice</code> with <code>minOccurs</code> and <code>maxOccurs</code>, local attributes and plain documentation. Simple content can extend a simple type with attributes such as the currency of an amount.</p>
+<p>Simple type restrictions can use <code>enumeration</code>, <code>pattern</code>, <code>minLength</code>, <code>maxLength</code>, <code>length</code>, <code>totalDigits</code>, <code>fractionDigits</code> and decimal bounds (<code>minInclusive</code>, <code>minExclusive</code>, <code>maxInclusive</code>, <code>maxExclusive</code>). Bounds use ordinary decimal notation. Elements support <code>nillable</code>. Elements and attributes support <code>default</code> or <code>fixed</code>.</p>
+<p>The editor rejects <code>import</code>, <code>include</code>, <code>redefine</code>, <code>any</code>, <code>anyAttribute</code>, <code>all</code>, group references, recursive expansion, ambiguous paths, unsupported facets and complex content derivations. It blocks DTDs, entity declarations and XML stylesheet instructions and never fetches schema locations.</p>
+<h2>Try the payment example</h2>
+<p>The SEPA Payment Initiation example compares two illustrative bank profiles of a <code>pain.001</code> subset. Look for IBAN and other account identification, a shorter payment reference, a removed equivalent amount branch and a reduction from five to two fractional digits. The profiles share a root and namespace. They are teaching examples, not official releases or compliance checks.</p>
+<aside>Full ISO 20022 files can exceed the limits below. In local checks, three complete pain.001 and pain.008 samples exceeded the XML node limit, and their Document roots still exceeded the field limit after formatting whitespace was removed. Prepare a self-contained extract with a smaller global root, such as an account or amount, and all its required declarations. XsdWeave stops at a limit without truncating the dictionary.</aside>
+<h2>Limits and export</h2>
+<ul>
+<li>64 KiB UTF-8 per source and 1,500 XML nodes, including text and comments. XML and expanded paths are limited to 16 levels.</li>
+<li>Up to 100 fields per selected root including the root, 1,500 expansion steps and 160 characters per field description.</li>
+<li>24 KiB (24,576 UTF-8 bytes) for the serialized configuration, including both field sets, constraints and changes. Identical sets of constraints are stored once. Only current field descriptions are retained. Long paths, patterns and descriptions can fill the budget before 100 fields.</li>
+<li>For Word export the snapshot uses ASCII Unicode escapes. A non-ASCII character such as a Chinese ideograph uses <strong>7 bytes</strong> per occurrence in the serialized configuration (<code>\uXXXX</code> plus an extra escape for the backslash). Characters outside the basic multilingual plane, including many emoji, use two escapes or 14 bytes. Shorten descriptions or choose a smaller root if a save exceeds the budget.</li>
+</ul>
+<p>Exports use Confluence tables. A comparison includes Schema Changes followed by Field Dictionary. A single schema exports its dictionary only. Saved reviews remain available for reading and export when the license expires. Editing and saving require an active license.</p>
+</main>
+</body>
+</html>

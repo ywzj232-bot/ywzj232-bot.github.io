@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Free Markdown Runbook Builder &amp; Command Copier</title>
+<meta name="description" content="Turn Markdown into a step-by-step runbook. Copy commands separately from expected output, track completed steps and download a text script or CSV.">
+<link rel="canonical" href="https://ywzj232-bot.github.io/tools/markdown-runbook/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ywzj tools">
+<meta property="og:title" content="Free Markdown Runbook Builder &amp; Command Copier">
+<meta property="og:description" content="Turn Markdown into a step-by-step runbook. Copy commands separately from expected output, track completed steps and download a text script or CSV.">
+<meta property="og:url" content="https://ywzj232-bot.github.io/tools/markdown-runbook/">
+<link rel="stylesheet" href="../tools.css">
+<link rel="stylesheet" href="../wave2c.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Markdown Runbook Builder & Command Copier","description":"Turn Markdown into a step-by-step runbook. Copy commands separately from expected output, track completed steps and download a text script or CSV.","url":"https://ywzj232-bot.github.io/tools/markdown-runbook/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script defer src="../theme.js"></script>
+<script defer src="../runbook-ui.js"></script>
+</head>
+<body spellcheck="false">
+<header>
+<nav aria-label="Breadcrumb"><a class="brand" href="../../index.html"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><path fill="currentColor" d="M0 5h8l6 10-4 7zm10 22L23 5h9L19 27z"/></svg>ywzj</a><span>/</span><a href="../index.html">Tools</a></nav>
+<div class="inline"><span class="local"><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>Runs locally</span>
+<button id="theme" aria-label="Change theme"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M18 18l1.4 1.4M5 19l1.4-1.4M18 6l1.4-1.4M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg></button></div>
+</header>
+<main>
+<section class="intro">
+<div class="kicker">Operations &nbsp; / &nbsp; Markdown</div>
+<h1>Markdown <em>runbook builder</em></h1>
+<p>Write a procedure, check off each step and copy commands without their expected output.</p>
+</section>
+<div class="pair procedure">
+<div class="author">
+<section class="editor"><label for="source">Markdown <small id="lines"></small></label>
+<textarea id="source" autocomplete="off" autocapitalize="off" aria-describedby="message" placeholder="# Runbook title&#10;&#10;## Step title&#10;Describe the step.&#10;```bash&#10;pwd&#10;```"></textarea></section>
+<div id="message" role="alert"></div>
+<div class="inline examples"><strong>Examples</strong><button id="kube">Kubernetes rollout</button><button id="pg">PostgreSQL failover</button></div>
+<div id="confirm" class="problem" hidden><p id="prompt"></p><div class="inline"><button id="keep">Keep draft</button><button id="replace">Replace draft</button></div></div>
+<div class="inline" id="exports"><button class="primary" id="md">Copy Markdown</button><button id="txt">Commands .txt</button><button id="csv">Steps CSV</button></div>
+<p id="notice" class="feedback" role="status"></p>
+<small>Editing resets checkmarks. Review each command before pasting. This page never runs commands.</small>
+</div>
+<section aria-label="Runbook preview">
+<div id="overview"><div class="bar"><h2 id="title"></h2><strong id="summary" role="status"></strong></div>
+<progress id="progress" aria-label="Steps complete" value="0" max="1"></progress><div id="intro"></div>
+<div class="inline" id="outputs"><button id="expand">Expand all outputs</button><button id="collapse">Collapse all</button></div></div>
+<div id="steps" class="stack"></div>
+</section></div>
+<section class="guide"><div><h2>How to write a runbook</h2>
+<p>Begin with an optional <code># Title</code> and introduction. Start each of 1–12 steps with <code>## Step title</code>. Add notes and one command between lines of three backticks. Tag the opening line with a language such as <code>bash</code> or <code>sql</code>.</p>
+<p>Use a second block tagged <code>output</code> for an optional expected result. Leave shell prompts out of the command block. HTML, images and links appear as plain text.</p></div>
+<div><h2>Common questions</h2>
+<details><summary>What does Copy command include?</summary><p>Only the contents of that command block, including indentation. The text download combines all command blocks in step order. Copy Markdown to keep headings, notes and expected output too.</p></details>
+<details><summary>Are my steps saved or sent anywhere?</summary><p>Everything stays in this tab. Checkmarks reset when you edit or reload. Save a steps CSV to keep a record of progress and copy the Markdown before leaving.</p></details>
+
+<details><summary>Can I use FenceFolio in Confluence Cloud?</summary><p>FenceFolio is a separate Forge app. Coming soon on Atlassian Marketplace. This free tool works without an Atlassian account.</p></details>
+</div></section>
+<aside class="promo"><div><small>FenceFolio</small><h3>Share a runbook on a Confluence page</h3>
+<p>FenceFolio turns Markdown into a Confluence Cloud macro with separate commands, expected results and personal checkmarks.</p><p><strong>Coming soon on Atlassian Marketplace</strong></p></div>
+<div class="inline"><a href="../../fencefolio/docs.html">Read docs ↗</a><a href="../../fencefolio/privacy.html">Privacy</a></div></aside>
+</main>
+<footer><span><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg> No uploads or tracking</span><a href="../index.html">ywzj tools</a></footer>
+</body>
+</html>

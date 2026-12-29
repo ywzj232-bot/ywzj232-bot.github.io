@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Free Release Milestone &amp; Schedule Drift Calculator — Zero Upload</title>
+<meta name="description" content="Calculate release schedule drift in calendar days. Compare committed and actual dates, find overdue milestones and export a swimlane timeline, CSV or Markdown.">
+<link rel="canonical" href="https://ywzj232-bot.github.io/tools/release-drift/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ywzj tools">
+<meta property="og:title" content="Free Release Milestone &amp; Schedule Drift Calculator — Zero Upload">
+<meta property="og:description" content="Calculate release schedule drift in calendar days. Compare committed and actual dates, find overdue milestones and export a swimlane timeline, CSV or Markdown.">
+<meta property="og:url" content="https://ywzj232-bot.github.io/tools/release-drift/">
+<link rel="stylesheet" href="../tools.css">
+<link rel="stylesheet" href="../wave2a.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Release Milestone & Schedule Drift Calculator — Zero Upload","description":"Calculate release schedule drift in calendar days. Compare committed and actual dates, find overdue milestones and export a swimlane timeline, CSV or Markdown.","url":"https://ywzj232-bot.github.io/tools/release-drift/","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script defer src="../theme.js"></script>
+<script defer src="../release-drift.js"></script>
+</head>
+<body class="wave" spellcheck="false">
+<header>
+<nav aria-label="Breadcrumb"><a class="brand" href="../../index.html"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><path fill="currentColor" d="M0 5h8l6 10-4 7zm10 22L23 5h9L19 27z"/></svg>ywzj</a><span>/</span><a href="../index.html">Tools</a></nav>
+<div class="inline"><span class="local"><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>Runs locally</span>
+<button id="theme" aria-label="Change theme"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M18 18l1.4 1.4M5 19l1.4-1.4M18 6l1.4-1.4M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg></button></div>
+</header>
+<main>
+<section class="intro"><div class="kicker">Release planning  /  Milestones</div>
+<h1>Release <em>drift calculator</em></h1><p>Compare promises with forecasts or actual dates. See what slipped and what needs a decision.</p></section>
+<section aria-label="Release plan"><div class="bar topbar">
+  <label class="inline">Report date <input id="reportDate" placeholder="YYYY-MM-DD" autocomplete="off"></label>
+  <div class="inline"><small>Examples</small><button data-example="0">Checkout rollout</button><button data-example="1">Cloud migration</button></div></div>
+  <div class="query" id="confirm" hidden><strong id="prompt"></strong><div class="inline"><button id="replace" class="primary">Replace draft</button><button id="keep">Keep draft</button></div></div>
+  <details id="paste"><summary>Paste six columns from a spreadsheet</summary>
+  <p>Paste tab-separated rows without a header. Use Lane, Milestone, Committed, Current / Actual, Status and Owner. Keep empty cells. Use YYYY-MM-DD and on_track, at_risk, blocked or done.</p>
+  <textarea id="tsv" aria-label="Six-column TSV" autocomplete="off" placeholder="Paste your rows here"></textarea>
+  <button id="import">Replace rows from TSV</button><div id="pasteError" role="alert"></div></details>
+  <div class="plan"><table><thead><tr><th scope="col">Lane</th><th scope="col">Milestone</th><th scope="col">Committed</th><th scope="col">Current / Actual</th><th scope="col">Status</th><th scope="col">Owner</th><th scope="col">Row</th></tr></thead><tbody id="draft"></tbody></table></div>
+  <div class="bar"><button id="add" class="primary">+ Add milestone</button><small>YYYY-MM-DD · Leave unknown dates blank.</small></div>
+  <p id="message" role="alert"></p></section>
+  <section class="register"><div class="bar"><h2>Schedule drift</h2>
+  <div class="inline"><button id="copy" disabled><svg aria-hidden="true" class="ico copy" viewBox="0 0 24 24"><path d="M8 8h12v13H8zM4 16V3h11"/></svg>Copy Markdown</button><button id="csv" disabled><svg aria-hidden="true" class="ico save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>CSV</button><button id="svg" disabled><svg aria-hidden="true" class="ico save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>SVG</button></div></div>
+  <div id="notice" role="status"></div>
+  <div class="bar"><div class="inline" id="filters" role="group" aria-label="Filter milestones">
+  <button data-filter="all">All <span>0</span></button><button data-filter="blocked">Blocked <span>0</span></button><button data-filter="delayed">Delayed <span>0</span></button><button data-filter="overdue">Overdue <span>0</span></button></div>
+  <label class="inline">Lane <select id="lane"><option value="">All lanes</option></select></label></div>
+  <div id="chart" class="scroll" tabindex="0" aria-label="Milestone timeline"></div>
+  <div class="bar"><h2>Review queue <small id="count"></small></h2><small>Filters apply to exports.</small></div>
+  <table><thead><tr><th scope="col">Lane</th><th scope="col">Milestone</th><th scope="col">Committed</th><th scope="col">Current / Actual</th><th scope="col">Status</th><th scope="col">Owner</th><th scope="col">Drift</th><th scope="col">Overdue</th></tr></thead><tbody id="queue"></tbody></table></section>
+<section class="guide"><div><h2>How it works</h2><p>Set the report date and enter a lane and milestone for each row. Use the latest forecast for open work and the actual delivery date for completed work. The queue lists blocked items first, then other delays. Export the visible rows before closing or refreshing this tab.</p></div>
+  <div><h2>Common questions</h2><details><summary>How is schedule drift calculated?</summary><p>Current or actual date minus committed date, in calendar days. Friday to Monday is +3d. Two days early is -2d. Matching dates give 0d. Leave an unknown date blank for TBD.</p></details><details><summary>Can a milestone be delayed and overdue?</summary><p>Yes. Any positive drift counts as delayed, even for completed work. An unfinished item is overdue when its current date falls before the report date. If the current date is blank, the committed date is used. Blocked is a separate status.</p></details><details><summary>Which rows are exported?</summary><p>Counts cover the full plan. Filters narrow the timeline, queue and exports. Nothing is uploaded or saved on the site.</p></details></div></section>
+  <aside class="promo"><div><small>DriftWeft · Coming soon on Atlassian Marketplace</small><h3>Keep the review in Confluence</h3><p>DriftWeft will put a milestone timeline and a review queue on your Confluence Cloud page so your team can revisit the same snapshot.</p></div>
+  <div class="inline"><a href="../../driftweft/docs.html">Read docs ↗</a><a href="../../driftweft/privacy.html">Privacy</a></div></aside>
+</main>
+<footer><span><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg> No uploads or tracking</span><a href="../index.html">ywzj tools</a></footer>
+</body>
+</html>

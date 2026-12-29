@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write a Markdown runbook · FenceFolio</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body><main>
+<nav class="home"><a href="../index.html">← All products</a></nav>
+<nav><img src="./logo-144.png" alt=""><strong>FenceFolio</strong><a href="./docs.html">Guide</a><a href="./privacy.html">Privacy</a><a href="./privacy.html#security">Security</a></nav>
+<h1>Write a Markdown runbook</h1>
+<p>Use FenceFolio in Confluence Cloud to give an operator one command at a time and show the result they should see. FenceFolio never runs a command.</p>
+<h2>Insert and edit</h2>
+<p>Insert the FenceFolio macro in the page editor. Paste your source or choose the Kubernetes rollout or Windows service example. If the editor contains any text, choose <strong>Keep draft</strong> or <strong>Replace draft</strong> in the confirmation bar.</p>
+<pre># Check a deployment
+Run these checks from a workstation with kubectl.
+
+## Confirm the cluster
+Stop if you see an unexpected context.
+```bash
+kubectl config current-context
+```
+```output
+production-us-east
+```
+
+## Record the result
+Note the context in the maintenance log.</pre>
+<h2>Supported Markdown</h2>
+<ul>
+<li>Start with an optional <code># Title</code> and introductory paragraphs. Without a title, the heading reads “Runbook”.</li>
+<li>Start each step on a new line with <code>## Step title</code>. Use 1–12 named steps. Blank lines separate paragraphs. Put instructions in plain text. Steps can contain instructions alone.</li>
+<li>Use at most one command block per step. Put three backticks and a single language tag such as <code>bash</code>, <code>powershell</code> or <code>sql</code> on the opening line. Close with three backticks on their own line.</li>
+<li>Use the exact lowercase tag <code>output</code> for up to one expected result per step. Every other supported language tag identifies a command. Put commands and results in separate blocks. Omit shell prompts from your commands.</li>
+<li>Notes appear first, then the command and its expected output. HTML, URLs, image syntax and other Markdown stay visible as literal text. No remote resource is fetched.</li>
+</ul>
+<h2>Save and check the budget</h2>
+<p>Review the preview and byte counter. Fix any line error before choosing <strong>Save runbook</strong>, then publish the Confluence page. A failed save keeps your draft open. Cancel closes the editor without saving it.</p>
+<p>The entire serialized macro configuration has a 24 KiB (24,576 byte) limit. To protect Word exports, the source snapshot uses ASCII JSON escapes such as <code>\u4e2d</code> for non-ASCII characters. Some emoji need two escapes. Quotes, backslashes, line breaks and the outer JSON wrapper all count. Shorten long output or split the procedure across macros if it exceeds the budget.</p>
+<h2>Follow the steps</h2>
+<p>Review the source and target environment before pasting any command into a terminal. <strong>Copy command</strong> copies just that block, including its indentation. If the browser blocks clipboard access, select the text manually. Expand or collapse individual outputs or all of them together. Checkmarks are personal to this open view and reset when it reloads.</p>
+<h2>Export and access</h2>
+<p>Use Confluence’s PDF or Word export. FenceFolio supplies all numbered steps, notes, code and expected outputs, even when collapsed. Progress and controls are omitted. Confluence handles final pagination and line wrapping. With an inactive license, existing runbooks can still be read and exported while the app remains installed. New saves require an active license.</p>
+<p>If the editor reports a damaged snapshot, check the page history for a working version. For help, send a minimal example with private details removed.</p>
+<footer>ChartLoom Studio · <a href="mailto:support@ywzjx.com">support@ywzjx.com</a></footer>
+</main></body>
+</html>

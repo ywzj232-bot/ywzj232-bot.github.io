@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run a release review · DriftWeft</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<main>
+  <nav class="home"><a href="../index.html">← All products</a></nav>
+<nav><strong>DriftWeft</strong><a href="privacy.html#security">Privacy & security</a></nav>
+  <h1>Run a release review</h1>
+  <p>Use DriftWeft to compare promised dates with forecasts or actual delivery dates during a weekly review. Keep one snapshot per macro on your Confluence Cloud page.</p>
+  <h2>Set up the plan</h2>
+  <ol>
+    <li>Edit the page and insert the DriftWeft macro. The editor opens automatically.</li>
+    <li>Enter a report date in <code>YYYY-MM-DD</code> format. The counts stay anchored to that date until you edit and save again.</li>
+    <li>Enter a lane and milestone. Add a committed date, a current forecast, a status and an optional team label. For Done, put the actual delivery date in Current / Actual. Leave unknown dates blank.</li>
+    <li>Use the arrows to move a row or × to delete it. Changing the forecast leaves the commitment intact. You can also edit the commitment directly.</li>
+    <li>Check the live preview, choose <strong>Save review</strong>, then publish the page. Cancel closes the editor without submitting. If saving fails, keep the editor open to retain your draft.</li>
+  </ol>
+  <p>To explore the editor, choose Checkout rollout or Cloud migration. Each replaces the working draft. Cancel to leave the page’s saved configuration unchanged.</p>
+  <h2>Paste six columns from a spreadsheet</h2>
+  <p>Set the report date first. Copy the following columns without a header, open <strong>Paste from a spreadsheet</strong>, paste the tab-separated cells and choose <strong>Replace rows from TSV</strong>.</p>
+  <ol>
+    <li>Lane, up to 32 characters</li>
+    <li>Milestone, up to 80 characters</li>
+    <li>Committed date or blank</li>
+    <li>Current or actual date or blank</li>
+    <li>One of <code>on_track</code>, <code>at_risk</code>, <code>blocked</code>, <code>done</code></li>
+    <li>Owner, up to 32 characters. Keep this column even when blank.</li>
+  </ol>
+  <p>Use one line per milestone. A successful import replaces all rows. If a row fails validation, correct the indicated line in the paste box. The existing rows stay in place. Each macro supports up to 8 lanes, 60 milestones and 24 KiB of serialized UTF-8 configuration, including the review. Long text may reach the byte limit first.</p>
+  <h2>Read the timeline</h2>
+  <p>The circle marks the commitment. The diamond marks the current or actual date. The dashed vertical line marks the report date. Drift counts calendar days including weekends. Friday to Monday is +3d, two days early is −2d and a match is 0d. A missing date gives TBD.</p>
+  <ul>
+    <li><strong>Blocked</strong> counts milestones explicitly marked Blocked.</li>
+    <li><strong>Delayed</strong> counts positive drift, including items that finished late.</li>
+    <li><strong>Overdue</strong> counts unfinished milestones whose current date is before the report date. If the current date is blank, the committed date is used. With both dates blank the milestone has no target.</li>
+  </ul>
+  <p>One row can count in several groups. Filters narrow the timeline and table while the cards show the full plan. The review queue puts blocked items first, then other delayed items, then everything else. Each group keeps the editor’s row order.</p>
+  <h2>Share the review</h2>
+  <p>For Confluence exports the macro supplies a report paragraph and a five-column text table of all saved milestones. Filters apply only on screen. If your license expires, you can still read and export the saved review while the app remains installed. Ask your site administrator about renewal to edit again.</p>
+</main>
+</body>
+</html>

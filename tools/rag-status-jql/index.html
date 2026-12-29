@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Free RAG Delivery Status Tracker &amp; Jira JQL Generator — Zero Upload</title>
+<meta name="description" content="Track red, amber and green delivery status by epic, reason, action and review date. Generate Jira JQL filters locally and export a weekly status table.">
+<link rel="canonical" href="https://ywzj232-bot.github.io/tools/rag-status-jql/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ywzj tools">
+<meta property="og:title" content="Free RAG Delivery Status Tracker &amp; Jira JQL Generator — Zero Upload">
+<meta property="og:description" content="Track red, amber and green delivery status by epic, reason, action and review date. Generate Jira JQL filters locally and export a weekly status table.">
+<meta property="og:url" content="https://ywzj232-bot.github.io/tools/rag-status-jql/">
+<link rel="stylesheet" href="../tools.css">
+<link rel="stylesheet" href="../wave2a.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free RAG Delivery Status Tracker & Jira JQL Generator — Zero Upload","description":"Track red, amber and green delivery status by epic, reason, action and review date. Generate Jira JQL filters locally and export a weekly status table.","url":"https://ywzj232-bot.github.io/tools/rag-status-jql/","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script defer src="../theme.js"></script>
+<script defer src="../rag-status.js"></script>
+</head>
+<body class="wave" spellcheck="false">
+<header>
+<nav aria-label="Breadcrumb"><a class="brand" href="../../index.html"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><path fill="currentColor" d="M0 5h8l6 10-4 7zm10 22L23 5h9L19 27z"/></svg>ywzj</a><span>/</span><a href="../index.html">Tools</a></nav>
+<div class="inline"><span class="local"><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>Runs locally</span>
+<button id="theme" aria-label="Change theme"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M18 18l1.4 1.4M5 19l1.4-1.4M18 6l1.4-1.4M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg></button></div>
+</header>
+<main>
+<section class="intro"><div class="kicker">Delivery review  /  Jira</div>
+<h1>RAG status <em>&amp; Jira JQL</em></h1><p>Record delivery risks by epic or project. Build a Jira filter for your next weekly review.</p></section>
+<div class="pair"><form class="panel stack" id="entry" autocomplete="off">
+  <div class="bar"><h2>Delivery status</h2><small>Red · Amber · Green</small></div>
+  <div class="lights" role="radiogroup" aria-label="Delivery status">
+  <label class="RED"><input type="radio" name="level" value="2" ><span><svg aria-hidden="true" class="ico RED" viewBox="0 0 24 24"><path d="M8 2h8l6 6v8l-6 6H8l-6-6V8ZM8 12h8"/></svg>RED · 2</span></label><label class="AMBER"><input type="radio" name="level" value="1" ><span><svg aria-hidden="true" class="ico AMBER" viewBox="0 0 24 24"><path d="M12 2 1 21h22ZM12 9v5m0 3v.2"/></svg>AMBER · 1</span></label><label class="GREEN"><input type="radio" name="level" value="0" checked><span><svg aria-hidden="true" class="ico GREEN" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7 12l3 3 7-7"/></svg>GREEN · 0</span></label></div>
+  <div class="pair"><label>Reason<select id="reason" required><option value="">Select reason</option><option>OnTrack</option><option>Dependency</option><option>Capacity</option><option>Scope</option><option>Quality</option><option>Decision</option></select></label>
+  <label>Next action<select id="action" required><option value="">Select action</option><option>Monitor</option><option>Escalate</option><option>Unblock</option><option>Replan</option><option>Verify</option></select></label></div>
+  <div class="pair"><label>Epic / Project<input id="name" required placeholder="e.g. Checkout v2"></label>
+  <label>Review date<input type="date" min="1000-01-01" max="9999-12-31" id="review" required></label></div>
+  <code id="previewText" role="status"></code>
+  <div class="inline"><button id="add" class="primary">Add status</button><button type="button" id="cancel" hidden>Cancel</button></div></form>
+  <section class="panel stack" id="builder"><div class="bar"><h2>Jira JQL</h2><small>Query generator</small></div>
+  <label>Jira field name<input id="field" value="HueDocket" autocomplete="off"></label>
+  <label>Filter template<select id="mode"><option value="due">Red or amber by review date</option>
+  <option value="unassigned">Red without an assignee</option><option value="both">Reason and next action</option>
+  <option value="reason">By reason</option><option value="action">By next action</option></select></label>
+  <div class="pair" id="criteria" hidden><label>Filter reason<select id="filterReason"><option>OnTrack</option><option>Dependency</option><option>Capacity</option><option>Scope</option><option>Quality</option><option>Decision</option></select></label>
+  <label>Filter action<select id="filterAction"><option>Monitor</option><option>Escalate</option><option>Unblock</option><option>Replan</option><option>Verify</option></select></label></div>
+  <p id="hint"></p>
+  <div class="query"><code id="query" aria-live="polite"></code></div>
+  <div class="inline"><button id="copy"><svg aria-hidden="true" class="ico copy" viewBox="0 0 24 24"><path d="M8 8h12v13H8zM4 16V3h11"/></svg>Copy JQL</button><div id="notice" role="status"></div></div></section></div>
+  <section class="register"><div class="bar"><h2>Weekly status register <small id="count"></small></h2><div class="inline">
+  <select id="order" aria-label="Sort entries"><option value="severity">Highest severity first</option><option value="review">Earliest review first</option></select>
+  <button id="csv" disabled><svg aria-hidden="true" class="ico save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>CSV</button><button id="md" disabled><svg aria-hidden="true" class="ico save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Markdown</button></div></div>
+  <table><thead><tr><th scope="col">Epic / Project</th><th scope="col">Status</th><th scope="col">Reason</th><th scope="col">Next action</th><th scope="col">Review</th><th scope="col">Actions</th></tr></thead><tbody id="rows"></tbody></table>
+  <p id="empty">No entries yet. Export your register before closing or refreshing this tab.</p></section>
+<section class="guide"><div><h2>How it works</h2><p>Choose a color with the mouse or arrow keys. Set a review date and add the entry to your register. Use Edit to update it. Download the table before closing the tab. Copy a query into Jira advanced search to run it there.</p></div>
+  <div><h2>Common questions</h2><details><summary>What do the RAG levels mean?</summary><p>Green (0) means on track and binds OnTrack to Monitor. Amber (1) flags a risk. Red (2) needs attention. For amber and red, record a specific reason and next action.</p></details><details><summary>Which Jira fields do I need?</summary><p>The queries require a field with the aliases Level, Review, Reason and Action. HueDocket will provide this field when it launches on Atlassian Marketplace. Use the exact field name configured in Jira. The review cutoff is a fixed YYYYMMDD number. Update it for each meeting.</p></details><details><summary>Where are my entries saved?</summary><p>Only in this tab until you refresh or leave. This tool never connects to Jira or uploads your register.</p></details></div></section>
+  <aside class="promo"><div><small>HueDocket · Coming soon on Atlassian Marketplace</small><h3>Track delivery status in Jira</h3><p>HueDocket will keep the status, reason, next action and review date together in one searchable Jira Cloud field.</p></div>
+  <div class="inline"><a href="../../huedocket/docs.html">Read docs ↗</a><a href="../../huedocket/privacy.html">Privacy</a></div></aside>
+</main>
+<footer><span><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg> No uploads or tracking</span><a href="../index.html">ywzj tools</a></footer>
+</body>
+</html>

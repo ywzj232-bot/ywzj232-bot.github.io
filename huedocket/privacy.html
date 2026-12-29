@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HueDocket · Privacy and security</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<nav class="home"><a href="../index.html">← All products</a></nav>
+<header><img src="logo-144.png" width="40" height="40" alt=""><strong>HueDocket</strong><a href="docs.html">User guide</a></header>
+<main>
+  <h1>Privacy and security</h1>
+  <p>HueDocket runs on Atlassian Forge for Jira Cloud. The app stores the current status in a Jira custom field. It has no separate database and sends no customer data to external services.</p>
+  <h2>What the app uses</h2>
+  <p>The inline editor reads Jira’s theme and the current HueDocket value through the Forge bridge. The field holds one status level, a reason, a next action and a review date. The app does not look up assignees, read issue descriptions or request a user directory.</p>
+  <p>The Forge function reads the license state from the runtime context. When you save, it also receives the draft, checks all four values and returns them to the editor for submission to Jira. When you confirm Clear, the editor checks the license again and submits an empty value. The app does not log field values, personal identifiers or the runtime context.</p>
+  <h2>Access, storage and deletion</h2>
+  <p>Jira controls who can see and edit the issue. People with access may see the value in searches, issue history or exports. Clearing the field removes its current value. Ask your site administrator about history, backups, platform logs, exports and retention after uninstall. These depend on Jira settings and Atlassian policies.</p>
+  <h2 id="security">Security</h2>
+  <p>The manifest requests zero OAuth scopes. It declares no external destinations or remote services. The editor uses bundled resources, system fonts and the Forge bridge. App code uses no direct Jira REST calls, third-party analytics, trackers or external CDN.</p>
+  <p>Jira’s field schema restricts the types, ranges and choices. The validation expression checks status combinations. The editor and Forge function also check for real calendar dates. The license check controls this editor only. Other authorized Jira write paths can have different checks.</p>
+  <h2>Questions and incident reports</h2>
+  <p>Published by ChartLoom Studio. Effective date: December 30, 2026. Send privacy questions or security reports to <a href="mailto:support@ywzjx.com">support@ywzjx.com</a> or through the app’s Marketplace support channel. Include a redacted description and steps to reproduce the issue. Keep credentials, account details and issue content out of support messages.</p>
+</main>
+<footer><a href="docs.html">Installation, editing and JQL examples</a></footer>
+</body>
+</html>

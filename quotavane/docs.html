@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quotavane — WSJF Priority Field for Jira | User guide</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<nav class="home"><a href="../index.html">← All products</a></nav>
+<header>
+  <img src="logo-144.png" width="42" height="42" alt="">
+  <strong>Quotavane</strong>
+  <a href="privacy.html">Privacy &amp; security</a>
+</header>
+<main>
+  <h1>Prioritize work with WSJF</h1>
+  <p>Use Weighted Shortest Job First to compare the cost of delaying work with the effort to deliver it. Quotavane keeps the assumptions and the result together in one Jira Cloud field. Jira Rank and Priority stay unchanged.</p>
+
+  <h2>Add the field to a screen</h2>
+  <ol>
+    <li>As a Jira administrator, install Quotavane on your Jira Cloud site and activate its trial or subscription.</li>
+    <li>Go to <strong>Jira settings → Work items → Screens</strong>. Identify the screens used to view and edit the relevant work type in your project.</li>
+    <li>Choose <strong>Configure</strong> for the screen. Under <strong>Select field</strong>, add the app-provided <strong>Quotavane</strong> field. Repeat for a separate edit screen if needed.</li>
+    <li>Open an existing issue with edit permission. If Quotavane is missing, check the field context, visibility, screen scheme and issue layout. The inline editor is designed for issue view only.</li>
+  </ol>
+
+  <h2>Estimate the four factors</h2>
+  <p>Agree on a common scale before comparing issues. Choose a preset or type a whole number from 1 through 20 for each factor. New fields start blank.</p>
+  <ul>
+    <li><strong>Business Value</strong> estimates the benefit of delivery.</li>
+    <li><strong>Time Criticality</strong> measures the penalty for waiting.</li>
+    <li><strong>Risk Reduction / Opportunity</strong> captures the risk removed or future work unlocked.</li>
+    <li><strong>Job Size</strong> estimates relative effort. A larger job lowers the score for a given benefit.</li>
+  </ul>
+  <p>Use Tab and Shift+Tab to move, arrows to adjust numeric inputs, and Space or Enter to choose buttons. Choose <strong>Save</strong> to submit all four factors together. <strong>Cancel</strong> closes the draft. <strong>Clear</strong> asks for confirmation before removing the saved field value.</p>
+
+  <h2>Read the score and its search index</h2>
+  <aside>
+    <strong>WSJF = (Business Value + Time Criticality + Risk Reduction / Opportunity) ÷ Job Size</strong>
+    <p><code>Score100 = floor(100 × WSJF)</code></p>
+    For 8, 13, 5 and 3, dividing 26 by 3 gives 8.666… The editor truncates to <strong>8.66</strong>. Jira stores the integer index <strong>866</strong>.
+  </aside>
+  <p>Indices range from 15 to 6000. Scores less than a hundredth apart can tie. The compact field summary and export formatter use <code>WSJF x100 866 | (8+13+5)/3</code>.</p>
+
+  <h2>Search with JQL</h2>
+  <p>Select and copy a query into advanced Jira search. This one lists scores of 8.00 or higher in descending order.</p>
+  <code class="query" tabindex="0">Quotavane.Score100 &gt;= 800 ORDER BY Quotavane.Score100 DESC</code>
+  <p>Find urgent jobs with a size of five or less.</p>
+  <code class="query" tabindex="0">Quotavane.Urgency &gt;= 13 AND Quotavane.Size &lt;= 5</code>
+  <p>To compare other factors, use <code>Quotavane.Benefit</code> and <code>Quotavane.Enablement</code>. Jira applies your access permissions.</p>
+
+  <h2>When editing is unavailable</h2>
+  <p>If the editor cannot confirm an active license, the existing score remains visible in read-only mode. Ask your Jira administrator to check the subscription. If a save fails, keep the editor open to retain your draft while you review the message.</p>
+</main>
+<footer><a href="privacy.html#security">Security and permissions</a></footer>
+</body>
+</html>

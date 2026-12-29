@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Free XML Schema (XSD 1.0) Field Dictionary &amp; Diff Checker — Zero Upload</title>
+<meta name="description" content="Turn a single-file XSD into a field dictionary or compare two XML schemas. Review types, occurrences, enums and restrictions locally. No file uploads.">
+<link rel="canonical" href="https://ywzj232-bot.github.io/tools/xsd-diff/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ywzj tools">
+<meta property="og:title" content="Free XML Schema (XSD 1.0) Field Dictionary &amp; Diff Checker — Zero Upload">
+<meta property="og:description" content="Turn a single-file XSD into a field dictionary or compare two XML schemas. Review types, occurrences, enums and restrictions locally. No file uploads.">
+<meta property="og:url" content="https://ywzj232-bot.github.io/tools/xsd-diff/">
+<link rel="stylesheet" href="../tools.css">
+<link rel="stylesheet" href="../wave2b.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free XML Schema (XSD 1.0) Field Dictionary & Diff Checker — Zero Upload","description":"Turn a single-file XSD into a field dictionary or compare two XML schemas. Review types, occurrences, enums and restrictions locally. No file uploads.","url":"https://ywzj232-bot.github.io/tools/xsd-diff/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script defer src="../theme.js"></script>
+<script defer src="../xsd-diff-ui.js"></script>
+</head>
+<body>
+<header>
+<nav aria-label="Breadcrumb"><a class="brand" href="../../index.html"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><path fill="currentColor" d="M0 5h8l6 10-4 7zm10 22L23 5h9L19 27z"/></svg>ywzj</a><span>/</span><a href="../index.html">Tools</a></nav>
+<div class="inline"><span class="local"><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>Runs locally</span>
+<button id="theme" aria-label="Change theme"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M18 18l1.4 1.4M5 19l1.4-1.4M18 6l1.4-1.4M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg></button></div>
+</header>
+<main>
+<section class="intro"><div class="kicker">XML contracts  /  XSD 1.0</div>
+<h1>XML Schema <em>diff checker</em></h1><p>Explore one XSD as a field dictionary or compare two versions for changes that need review.</p></section>
+<div class="bar"><div class="inline"><small>Try an example</small>
+    <button id="order">Order v1 → v2</button><button id="sepa">SEPA-style payment</button></div>
+    <small>UTF-8 · 64 KiB per schema</small></div>
+    <div class="pair"><div class="editor">
+    <div class="label"><label for="base">Base / Previous <small>Optional</small></label>
+    <button class="link" id="baseOpen">Open .xsd</button>
+    <input type="file" hidden id="baseFile" accept=".xsd"></div>
+    <textarea autocomplete="off" spellcheck="false" id="base" placeholder="Paste the previous schema here to compare versions"></textarea>
+  </div><div class="editor">
+    <div class="label"><label for="target">Target / Current <small>Required</small></label>
+    <button class="link" id="targetOpen">Open .xsd</button>
+    <input type="file" hidden id="targetFile" accept=".xsd"></div>
+    <textarea autocomplete="off" spellcheck="false" id="target" placeholder="Paste the current XML schema here"></textarea>
+  </div></div>
+    <div class="bar"><div class="inline"><button class="primary" id="analyze"><svg aria-hidden="true" class="ico diff" viewBox="0 0 24 24"><path d="M8 3H5v18h3M16 3h3v18h-3M9.5 8h5M12 5.5v5M9.5 16h5"/></svg>Analyze XSD</button>
+    <label class="inline" id="roots" hidden>Root element<select id="root"></select></label></div>
+    <button id="clear" class="link">Clear inputs</button></div>
+    <p id="message" role="alert"></p>
+    <section class="register" id="report" hidden>
+      <div class="bar"><div class="inline" role="tablist" aria-label="Analysis">
+      <button role="tab" id="dictionary" aria-controls="view">Field Dictionary</button>
+      <button role="tab" id="review" aria-controls="view">Change Review</button></div>
+      <div class="inline"><button id="copy"><svg aria-hidden="true" class="ico copy" viewBox="0 0 24 24"><path d="M8 8h12v13H8zM4 16V3h11"/></svg>Copy Markdown</button>
+      <button id="csv"><svg aria-hidden="true" class="ico save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>CSV</button><button id="json"><svg aria-hidden="true" class="ico save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>JSON report</button></div></div>
+      <div role="tabpanel" id="view">
+        <div class="bar"><div class="inline"><input id="search" type="search" aria-label="Search results" placeholder="Search paths or values" autocomplete="off" spellcheck="false">
+        <select id="filter" aria-label="Filter results"></select></div><small id="summary" role="status"></small></div>
+        <p id="notice" role="status"></p>
+        <div class="scroll"><table aria-label="Schema analysis" id="data"></table></div>
+        <p id="empty"></p><small id="scope"></small>
+      </div>
+    </section>
+<section class="guide"><div><h2>How it works</h2><p>Open a current schema to list fields under a global root. Add a previous schema with the same root name and namespace to compare versions. Each path starts at the root. @ marks an attribute. In a choice, the occurrence range applies within the selected branch. CSV and Markdown use visible rows. JSON includes both complete dictionaries and all changes for this root.</p></div>
+<div><h2>Common questions</h2><details><summary>Which XSD features can I use?</summary><p>Single-file XSD 1.0 with sequence, choice, named or inline types, attributes, enumeration, nillable, pattern, minLength, maxLength, totalDigits and fractionDigits. Imports, includes, redefinitions, wildcards and recursion are unsupported. Limits per input are 64 KiB UTF-8, 1,500 XML nodes and 16 levels. Each root expands to at most 100 fields including the root.</p></details><details><summary>What does Review Priority mean?</summary><p>Check removed fields, required additions, type changes, tighter bounds, lost enum options and new or changed patterns first. This field-level comparison cannot prove compatibility, validate XML instances or detect every ordering and grouping change.</p></details><details><summary>Does changing a prefix create a difference?</summary><p>Names match by namespace URI and local name. Two prefixes pointing to the same namespace refer to the same declaration.</p></details><details><summary>Does the checker upload schemas?</summary><p>No. Your browser reads the files locally. Close or reload this page to discard the analysis. The SEPA-style example is illustrative.</p></details><details><summary>Can I share a review in Confluence?</summary><p>XsdWeave · Coming soon on Atlassian Marketplace. Until then, copy the visible rows as Markdown or share the exported CSV.</p></details></div></section>
+<aside class="promo"><div><small>XsdWeave · Coming soon on Atlassian Marketplace</small><h3>Review XML contracts in Confluence</h3><p>XsdWeave will let you share the field dictionary and changes with teammates on a Confluence Cloud page.</p></div>
+<div class="inline"><a href="../../xsdweave/docs.html">Read docs ↗</a><a href="../../xsdweave/privacy.html">Privacy</a></div></aside>
+</main>
+<footer><span><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg> No uploads or tracking</span><a href="../index.html">ywzj tools</a></footer>
+</body>
+</html>

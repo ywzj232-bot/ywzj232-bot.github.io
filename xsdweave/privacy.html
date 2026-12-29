@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Privacy and security · XsdWeave</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<nav class="home"><a href="../index.html">← All products</a></nav>
+<nav><strong><img width="36" height="36" alt="" src="logo-144.png">XsdWeave</strong>
+<a href="docs.html">Guide</a><a href="privacy.html">Privacy</a><a href="privacy.html#security">Security</a></nav>
+<main>
+<h1>Privacy and security</h1>
+<p>Published by <strong>ChartLoom Studio</strong> · Effective <time datetime="2026-12-30">December 30, 2026</time></p>
+<p>For support, privacy questions or security reports, email <a href="mailto:support@ywzjx.com">support@ywzjx.com</a>. Please send a redacted description and omit credentials, personal details and confidential schemas.</p>
+<aside>XsdWeave requests zero OAuth scopes. Parsing happens in the browser. The app sends no schema data to third-party services. Saving and displaying reviews use Atlassian Forge and Confluence.</aside>
+<h2>What stays in your browser</h2>
+<p>When you paste XML or choose a local file, XsdWeave reads it into the editor and expands the selected root locally. The app does not upload the original XML, file name or local path. It does not save drafts in browser storage. Close the editor to discard the working draft.</p>
+<h2>What a save shares</h2>
+<p>The editor sends the selected root, namespace and expanded fields for the current and optional previous schema to a Forge function. Fields include paths, types, documentation, multiplicities, choice groups, allowed values, patterns, numeric and length constraints, nil settings, defaults and fixed values. The function checks the license and prepares the review. The macro configuration stores the field snapshots and change records with the Confluence page. It retains descriptions only for the current version. Both versions can contain sensitive data in paths, allowed values, patterns, defaults and fixed values.</p>
+<p>Anyone with access to the page, its history, copies or exports may be able to read that content. Check page access first. Remove credentials, production records and private identifiers before importing.</p>
+<h2>Storage and removal</h2>
+<p>There is no separate vendor database, attachment upload or app key-value store. The app does not record schema content in application logs. To replace a snapshot, import new sources and save. To remove it from the current page, remove the macro and publish. Earlier revisions, backups, copies and exported documents can remain under your organization’s and Atlassian’s retention controls. License expiry leaves saved reviews readable and exportable.</p>
+<h2 id="security">Security</h2>
+<p>The manifest has no permissions section and declares no external access. The app uses no remote parser, analytics, AI service, CDN or web fonts. Atlassian services still handle platform communication, licensing, page storage and exports.</p>
+<p>Before parsing, the app checks the source size and rejects document type declarations, entity declarations and XML stylesheet instructions. It never follows schema locations. The editor displays schema values as text and does not execute imported patterns. The Forge function checks the runtime license and validates the normalized records before saving. Export reads the existing snapshot without generating a new comparison.</p>
+<p>Review results are editable page content. Keep the source schemas under your own version control and verify critical changes with the integration owner.</p>
+</main>
+</body>
+</html>
