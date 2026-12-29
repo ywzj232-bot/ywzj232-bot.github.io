@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpecMantle | Quick start</title>
+<link rel="stylesheet" href="./guide.css">
+</head>
+<body><main>
+<nav class="home"><a href="../index.html">← All products</a></nav>
+<header><img src="./logo-144.png" width="42" height="42" alt="">SpecMantle</header>
+<h1>Review an API change in Confluence</h1>
+<p>Turn one OpenAPI file into browsable documentation. Add the previous release to see what changed before your team updates its clients.</p>
+<aside>Confluence stores both specifications in plain text as macro configuration. Remove credentials, tokens, personal data and private examples before importing a file.</aside>
+<h2>Try a release comparison</h2>
+<ol>
+<li>Edit a Confluence Cloud page and insert <strong>/SpecMantle</strong>. In the editor, choose <strong>Load example → Commerce · YAML</strong> for an OpenAPI 3.1 release pair. The Events JSON example covers 3.0.3. Confirm replacement only if you can discard both drafts.</li>
+<li>In <strong>Endpoints</strong>, select GET and search for <code>orders</code>. Expand <code>GET /orders</code> to inspect its query parameters and response schema. Tab moves focus between controls. Enter or Space opens an endpoint or activates a button.</li>
+<li>Open <strong>Change Review</strong>. Commerce has three additions, three removals and three items to review. Check whether your client now needs to send the <code>status</code> query parameter.</li>
+<li>To document your API, paste into <strong>Current Spec</strong> or use <strong>Import file</strong> for a local UTF-8 .json, .yaml or .yml file. Import replaces the active draft. Replace the previous example too, or clear <strong>Previous Spec</strong> to turn comparison off.</li>
+<li>Fix any reported line and column in the named tab. Choose <strong>Save changes</strong> and publish the page. Cancel discards editor changes. If saving is locked, ask your Confluence administrator to check the app license. Existing documentation stays readable.</li>
+</ol>
+<h2>How to interpret a review</h2>
+<p>SpecMantle matches operations by HTTP method and literal path. The same operation can appear under several tags and is counted once. Parameters match by location and name. An operation parameter overrides a matching path parameter.</p>
+<ul>
+<li><strong>Added</strong> covers new endpoints, optional parameters and response codes.</li>
+<li><strong>Removed</strong> covers deleted endpoints, parameters and response codes.</li>
+<li><strong>Review Needed</strong> flags new required parameters, optional parameters becoming required, changes between declared parameter types, a newly required body, removal of the first listed request media type and newly deprecated endpoints.</li>
+</ul>
+<p>A renamed path appears as a removal and an addition. Details within new or removed operations are counted at endpoint level. Compare authentication, examples, schema constraints, polymorphism such as oneOf and allOf, and behavior separately. This review cannot certify backward compatibility.</p>
+<h2>Input and export limits</h2>
+<p>Provide OpenAPI 3.0.x or 3.1.x with info.title, info.version and a paths object. Bundle external references into one document first. Local <code>#/</code> JSON Pointers must resolve without a cycle within 16 hops. Explicit YAML tags are disabled. The parser limits each source to 262,144 UTF-16 units, 10,000 nodes and 24 levels. YAML alias expansion uses a limit of 50. Expanded operation details have a 10,000 item budget.</p>
+<p>SpecMantle caps the combined serialized save payload at 128 KiB in UTF-8. If it is too large, remove bulky examples or split by service. Server addresses appear as text. No calls are sent to those servers.</p>
+<p>For PDF, Word and other Confluence exports that invoke the ADF handler, the summary includes up to 80 data rows per table and 240 characters per cell. See the interactive macro for full details.</p>
+<footer><a href="./privacy.html#security">Privacy and security</a> · support@ywzjx.com</footer>
+</main></body></html>

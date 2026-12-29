@@ -1,0 +1,18 @@
+body { margin:0; background:#f5f8fa; color:#182f46; font:17px/1.65 "Segoe UI",system-ui,sans-serif }
+main { max-width:800px; padding:clamp(18px,5vw,64px); margin:auto; background:white }
+header { display:flex; gap:12px; align-items:center; font-size:21px; font-weight:700 }
+h1,h2 { line-height:1.2; letter-spacing:-.03em; margin:1.2em 0 .5em }
+h1 { font-size:clamp(32px,5vw,46px) }
+h2 { font-size:25px }
+aside { padding:15px 20px; background:#fff4da; border-left:4px solid #c07812 }
+li { margin-bottom:12px }
+a,code { color:#006b61 }
+footer { margin-top:40px; padding-top:16px; border-top:1px solid #d9e2eb }
+.home { margin-bottom:20px }
+@media (prefers-color-scheme: dark) {
+  body { background:#121620; color:#e2edf6 }
+  main { background:#192332 }
+  aside { background:#40331e; border-color:#efb450 }
+  a,code { color:#78e1d0 }
+  footer { border-color:#415268 }
+}
