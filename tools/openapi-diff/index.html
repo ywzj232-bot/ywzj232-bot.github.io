@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Free OpenAPI 3.0 &amp; 3.1 Diff &amp; Breaking Change Checker</title>
+<meta name="description" content="Compare two OpenAPI 3.0 or 3.1 specs in JSON or YAML. Check breaking changes to endpoints, parameters and responses locally, then export Markdown or JSON.">
+<link rel="canonical" href="https://ywzj232-bot.github.io/tools/openapi-diff/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ywzj tools">
+<meta property="og:title" content="Free OpenAPI 3.0 &amp; 3.1 Diff &amp; Breaking Change Checker">
+<meta property="og:description" content="Compare two OpenAPI 3.0 or 3.1 specs in JSON or YAML. Check breaking changes to endpoints, parameters and responses locally, then export Markdown or JSON.">
+<meta property="og:url" content="https://ywzj232-bot.github.io/tools/openapi-diff/">
+<link rel="stylesheet" href="../tools.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free OpenAPI 3.0 & 3.1 Diff & Breaking Change Checker","description":"Compare two OpenAPI 3.0 or 3.1 specs in JSON or YAML. Check breaking changes to endpoints, parameters and responses locally, then export Markdown or JSON.","url":"https://ywzj232-bot.github.io/tools/openapi-diff/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script defer src="../theme.js"></script>
+<script defer src="../openapi.js"></script>
+</head>
+<body>
+<header>
+<nav aria-label="Breadcrumb"><a class="brand" href="../../index.html"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><path fill="currentColor" d="M0 5h8l6 10-4 7zm10 22L23 5h9L19 27z"/></svg>ywzj</a><span>/</span><a href="../index.html">Tools</a></nav>
+<div class="inline"><span class="local"><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>Runs locally</span>
+<button id="theme" aria-label="Change theme"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M18 18l1.4 1.4M5 19l1.4-1.4M18 6l1.4-1.4M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg></button></div>
+</header>
+<main>
+<section class="intro">
+<div class="kicker">API contracts  /  OpenAPI 3.0 &amp; 3.1</div>
+<h1>OpenAPI <em>diff checker</em></h1><p>Compare two API versions and catch changes that could break existing clients.</p>
+</section>
+<div class="bar"><h2>Specifications</h2><div class="inline">
+    <button id="sample">Load example</button><button id="swap"><svg aria-hidden="true" class="ico swap" viewBox="0 0 24 24"><path d="M3 8h17l-4-4m5 12H4l4 4"/></svg>Swap</button><button id="clear" class="link">Clear</button>
+  </div></div>
+  <div class="pair">
+    <div class="editor">
+    <label for="base">Base<small>JSON / YAML</small></label>
+    <textarea autocapitalize="off" autocomplete="off" spellcheck="false" id="base" placeholder="Paste the released OpenAPI spec here…"></textarea></div><div class="editor">
+    <label for="target">Target<small>JSON / YAML</small></label>
+    <textarea autocapitalize="off" autocomplete="off" spellcheck="false" id="target" placeholder="Paste the proposed OpenAPI spec here…"></textarea></div>
+  </div>
+  <div class="bar"><button id="compare" class="primary">Compare specs <svg aria-hidden="true" class="ico arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+  <div class="inline"><button id="copy" disabled><svg aria-hidden="true" class="ico copy" viewBox="0 0 24 24"><path d="M8 8h12v13H8zM4 16V3h11"/></svg>Copy Markdown</button><button id="json" disabled><svg aria-hidden="true" class="ico save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>JSON</button></div></div>
+  <div id="message" role="status"></div>
+  <div class="results"><div><h2>Change report</h2><p id="empty">Run a comparison to see endpoint, parameter and response changes.</p>
+  <div id="report" aria-live="polite"></div></div><aside class="promo"><div><small>SpecMantle</small><h3>Review API changes in Confluence</h3>
+  </div><div class="inline">
+  <a href="../../specmantle/docs.html">Read docs ↗</a>
+  <a href="../../specmantle/privacy.html">Privacy</a></div></aside></div>
+<section class="guide"><div><h2>How it works</h2><p>Paste the released spec into Base and the proposed spec into Target. Mix JSON and YAML if needed. Compare, then copy the Markdown summary for a pull request or download the JSON report. Swap reverses the direction of the review.</p></div>
+  <div><h2>Common questions</h2><details><summary>What counts as a breaking change?</summary><p>Removed operations, parameters, response codes or media types, newly required inputs and declared type changes are flagged conservatively. New endpoints, optional parameters and new response codes go in the non-breaking group. A renamed path counts as a removal and an addition.</p></details><details><summary>Does this prove backward compatibility?</summary><p>No. This is a rule-based review of paths and operations. Check security rules, enum values, schema composition, validation limits, headers and actual server behavior separately.</p></details><details><summary>Can I compare a multi-file API?</summary><p>Bundle the files first. The checker follows local JSON Pointer references for the fields it compares. It never fetches a remote reference or contacts an API server.</p></details></div></section><aside class="promo"><div><small>SpecMantle</small><h3>Review API changes in Confluence</h3>
+  <p>Compare two specs on the page where your team reviews releases. SpecMantle keeps the specs in Confluence Cloud and runs the comparison without an external service.</p></div><div class="inline">
+  <a href="../../specmantle/docs.html">Read docs ↗</a>
+  <a href="../../specmantle/privacy.html">Privacy</a></div></aside>
+</main>
+<footer><span><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg> No uploads or tracking</span><a href="../index.html">ywzj tools</a></footer>
+</body>
+</html>

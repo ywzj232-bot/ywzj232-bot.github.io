@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Free Mermaid SVG &amp; 2× PNG Exporter — Zero Upload</title>
+<meta name="description" content="Render Mermaid diagrams locally and download SVG or 2× PNG. Try flowchart, sequence, ER and Gantt examples, switch canvas colors and fix syntax errors offline.">
+<link rel="canonical" href="https://ywzj232-bot.github.io/tools/mermaid-exporter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ywzj tools">
+<meta property="og:title" content="Free Mermaid SVG &amp; 2× PNG Exporter — Zero Upload">
+<meta property="og:description" content="Render Mermaid diagrams locally and download SVG or 2× PNG. Try flowchart, sequence, ER and Gantt examples, switch canvas colors and fix syntax errors offline.">
+<meta property="og:url" content="https://ywzj232-bot.github.io/tools/mermaid-exporter/">
+<link rel="stylesheet" href="../tools.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Mermaid SVG & 2× PNG Exporter — Zero Upload","description":"Render Mermaid diagrams locally and download SVG or 2× PNG. Try flowchart, sequence, ER and Gantt examples, switch canvas colors and fix syntax errors offline.","url":"https://ywzj232-bot.github.io/tools/mermaid-exporter/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script defer src="../theme.js"></script>
+<script defer src="../mermaid.js"></script>
+</head>
+<body>
+<header>
+<nav aria-label="Breadcrumb"><a class="brand" href="../../index.html"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><path fill="currentColor" d="M0 5h8l6 10-4 7zm10 22L23 5h9L19 27z"/></svg>ywzj</a><span>/</span><a href="../index.html">Tools</a></nav>
+<div class="inline"><span class="local"><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>Runs locally</span>
+<button id="theme" aria-label="Change theme"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M18 18l1.4 1.4M5 19l1.4-1.4M18 6l1.4-1.4M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg></button></div>
+</header>
+<main>
+<section class="intro">
+<div class="kicker">Diagrams  /  Mermaid</div>
+<h1>Mermaid <em>exporter</em></h1><p>Turn Mermaid text into a scalable SVG or a double-resolution PNG, right in your browser.</p>
+</section>
+<div class="bar templates"><strong>Templates</strong><div class="inline">
+  <button data-template="Flowchart">Flowchart</button><button data-template="Sequence">Sequence</button><button data-template="ER">ER diagram</button><button data-template="Gantt">Gantt</button></div></div>
+  <div class="pair drawing"><div class="editor"><label for="source">Source <small>Mermaid</small></label>
+  <textarea id="source" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea></div>
+  <div class="editor"><div class="label">Preview <button id="canvas"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg>Dark canvas</button></div>
+  <div id="stage"><img id="preview" alt="Rendered Mermaid diagram" hidden></div></div></div>
+  <div class="bar"><div role="status" id="renderStatus"></div><div class="inline">
+  <button id="svg" disabled><svg aria-hidden="true" class="ico save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Export SVG</button><button id="png" class="primary" disabled><svg aria-hidden="true" class="ico save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Export 2× PNG</button></div></div>
+<section class="guide"><div><h2>How it works</h2><p>Paste diagram code without the Markdown fences, or choose a template to replace the editor contents. The preview updates as you type. Pick the canvas color before exporting. The background is included in both files.</p></div>
+  <div><h2>Common questions</h2><details><summary>When should I choose SVG instead of PNG?</summary><p>SVG keeps text and shapes sharp at any zoom. PNG works in tools that only accept raster images. Its width and height are each twice the SVG dimensions, independent of your screen size.</p></details><details><summary>Can I use external icons or custom styles?</summary><p>Use plain Mermaid. Remote images, links, embedded configuration and custom style directives are unsupported. The renderer and fonts require no network access.</p></details><details><summary>Why is export disabled?</summary><p>Wait for the current diagram to render. If parsing fails, check the line shown in the message, the diagram declaration and any unmatched quotes or brackets.</p></details></div></section><aside class="promo"><div><small>ChartLoom</small><h3>Keep diagrams with your docs</h3>
+  <p>ChartLoom stores Mermaid source with your Confluence Cloud page. Teammates can edit the diagram there without an external rendering service.</p></div><div class="inline">
+  <a href="../../chartloom/privacy.html#security">Security ↗</a>
+  <a href="../../chartloom/privacy.html">Privacy</a></div></aside>
+</main>
+<footer><span><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg> No uploads or tracking</span><a href="../index.html">ywzj tools</a></footer>
+</body>
+</html>

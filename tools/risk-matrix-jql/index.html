@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Free 5×5 Risk Matrix Calculator &amp; Jira JQL Generator</title>
+<meta name="description" content="Calculate likelihood × impact in a 5×5 risk matrix, sort a local risk register, export CSV or Markdown and build Jira JQL score and impact filters.">
+<link rel="canonical" href="https://ywzj232-bot.github.io/tools/risk-matrix-jql/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ywzj tools">
+<meta property="og:title" content="Free 5×5 Risk Matrix Calculator &amp; Jira JQL Generator">
+<meta property="og:description" content="Calculate likelihood × impact in a 5×5 risk matrix, sort a local risk register, export CSV or Markdown and build Jira JQL score and impact filters.">
+<meta property="og:url" content="https://ywzj232-bot.github.io/tools/risk-matrix-jql/">
+<link rel="stylesheet" href="../tools.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free 5×5 Risk Matrix Calculator & Jira JQL Generator","description":"Calculate likelihood × impact in a 5×5 risk matrix, sort a local risk register, export CSV or Markdown and build Jira JQL score and impact filters.","url":"https://ywzj232-bot.github.io/tools/risk-matrix-jql/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script defer src="../theme.js"></script>
+<script defer src="../risk-ui.js"></script>
+</head>
+<body>
+<header>
+<nav aria-label="Breadcrumb"><a class="brand" href="../../index.html"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><path fill="currentColor" d="M0 5h8l6 10-4 7zm10 22L23 5h9L19 27z"/></svg>ywzj</a><span>/</span><a href="../index.html">Tools</a></nav>
+<div class="inline"><span class="local"><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>Runs locally</span>
+<button id="theme" aria-label="Change theme"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M18 18l1.4 1.4M5 19l1.4-1.4M18 6l1.4-1.4M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg></button></div>
+</header>
+<main>
+<section class="intro">
+<div class="kicker">Project risk  /  Jira</div>
+<h1>Risk matrix <em>&amp; Jira JQL</em></h1><p>Pick a cell to score a risk. Build a register or copy a filter for Jira.</p>
+</section>
+<div class="pair riskpanels"><section class="panel"><div class="bar"><h2>5×5 matrix</h2><small>1–25</small></div>
+  <div class="matrix"><strong>Likelihood ↑</strong><div id="grid" role="group" aria-label="Risk scores"></div></div>
+  <strong class="axis">Impact →</strong>
+  <div class="legend"><span class="tag Low">Low</span><span class="tag Medium">Medium</span><span class="tag High">High</span><span class="tag Critical">Critical</span></div></section>
+  <div class="stack">
+  <section class="panel"><div class="scorebox" role="status"><strong id="score"></strong><div><span id="level"></span><div id="factors"></div></div></div>
+  <form id="register" autocomplete="off"><label for="name">Risk description</label>
+  <div class="inline"><input id="name" required placeholder="e.g. Supplier delay"><button id="add" class="primary">Add risk</button>
+  <button type="button" id="cancel" hidden>Cancel</button></div></form></section>
+  <section class="panel"><div class="bar"><h2>Jira JQL</h2><select aria-label="Filter type" id="mode">
+  <option value="threshold">Score threshold</option><option value="range">Score range</option><option value="impact">High impact</option></select></div>
+  <div class="fields"><label>Jira field<input id="field" value="RiskTessera"></label><label hidden>Impact field<input id="impact" placeholder="Your numeric field"></label>
+  <label><span id="minLabel"></span><input type="number" min="1" id="min"></label><label hidden>Max score<input type="number" min="1" max="25" value="16" id="max"></label></div>
+  <p id="hint"></p><div class="query"><code id="query" aria-live="polite"></code><button id="copy"><svg aria-hidden="true" class="ico copy" viewBox="0 0 24 24"><path d="M8 8h12v13H8zM4 16V3h11"/></svg>Copy JQL</button></div><div role="status" id="notice"></div></section></div></div>
+  <section class="register"><div class="bar"><h2>Risk register <small id="count"></small></h2><div class="inline">
+  <select id="order" aria-label="Sort scores"><option value="desc">Highest first</option><option value="asc">Lowest first</option></select>
+  <button id="csv"><svg aria-hidden="true" class="ico save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>CSV</button><button id="md"><svg aria-hidden="true" class="ico save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Markdown</button></div></div>
+  <div class="scroll"><table><thead><tr><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Score</th><th>Level</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p id="empty">No risks yet. Entries stay in this tab until you refresh. Export to keep a copy.</p></section>
+<section class="guide"><div><h2>How it works</h2><p>Use the mouse or arrow keys to choose likelihood and impact from 1 to 5. Add a short risk description. To revise a score, choose Edit, pick a new cell and save. Export the table before you refresh or close the page.</p></div>
+  <div><h2>Common questions</h2><details><summary>How do the four risk levels work?</summary><p>Multiply likelihood by impact. The default RiskTessera bands are Low 1–4, Medium 5–9, High 10–16 and Critical 17–25. Agree on what each axis means with your team.</p></details><details><summary>Which Jira fields do I need?</summary><p>Score filters use a RiskTessera object field with the Score search alias. Use its name as configured in Jira. High impact needs a separate numeric field on a 1–5 scale. Paste the query into advanced search. This page does not connect to Jira.</p></details><details><summary>Where are my entries saved?</summary><p>Only in memory on this page. The register does not create Jira issues. Download CSV for a spreadsheet or Markdown for a report.</p></details></div></section><aside class="promo"><div><small>RiskTessera</small><h3>Score risks in Jira</h3>
+  <p>RiskTessera adds a 5×5 field to Jira Cloud issues. Save the score with the issue and use its Score alias in JQL.</p></div><div class="inline">
+  <a href="../../risktessera/docs.html">Read docs ↗</a>
+  <a href="../../risktessera/privacy.html">Privacy</a></div></aside>
+</main>
+<footer><span><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg> No uploads or tracking</span><a href="../index.html">ywzj tools</a></footer>
+</body>
+</html>
