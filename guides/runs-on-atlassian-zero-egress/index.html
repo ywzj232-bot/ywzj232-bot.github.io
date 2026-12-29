@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Runs on Atlassian &amp; Zero-Egress Apps: Security Review Checklist for Jira &amp; Confluence Admins</title>
+<meta name="description" content="Review Forge OAuth scopes, external fetch rules, hosted resources, license checks and deletion paths before approving a Jira or Confluence app.">
+<link rel="canonical" href="https://ywzj232-bot.github.io/guides/runs-on-atlassian-zero-egress/">
+<link rel="stylesheet" href="../../tools/tools.css">
+<link rel="stylesheet" href="../guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Runs on Atlassian & Zero-Egress Apps: Security Review Checklist for Jira & Confluence Admins","description":"Review Forge OAuth scopes, external fetch rules, hosted resources, license checks and deletion paths before approving a Jira or Confluence app.","url":"https://ywzj232-bot.github.io/guides/runs-on-atlassian-zero-egress/","mainEntityOfPage":"https://ywzj232-bot.github.io/guides/runs-on-atlassian-zero-egress/","inLanguage":"en","author":{"@type":"Person","name":"ywzj"},"dateModified":"2026-12-30"}</script>
+<script defer src="../../tools/theme.js"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Breadcrumb"><a class="brand" href="../../index.html"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><path fill="currentColor" d="M0 5h8l6 10-4 7zm10 22L23 5h9L19 27z"/></svg>ywzj</a><span>/</span><a href="../index.html">Guides</a></nav>
+  <div class="inline"><a class="back" href="../../tools/index.html">Free tools</a><button id="theme" aria-label="Change theme"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M18 18l1.4 1.4M5 19l1.4-1.4M18 6l1.4-1.4M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg></button></div>
+</header>
+<main>
+<article>
+  <div class="intro">
+    <div class="kicker">Forge · Admin review</div>
+    <h1>Runs on Atlassian &amp; Zero-Egress Apps: Security Review Checklist for Jira &amp; Confluence Admins</h1>
+    <p>Start with one question for the vendor. When a user saves a field or publishes a page, which systems receive a copy? Ask for evidence tied to the version you plan to install.</p>
+  </div>
+<section>
+    <h2>Separate the badge from your approval criteria</h2>
+    <p>Runs on Atlassian can allow qualifying analytics traffic that excludes in-scope end-user data. If your policy prohibits all app traffic to external services, check analytics destinations too. Verify the listing and installed version before recording a badge in your review.</p>
+    <p>Here, <strong>zero egress</strong> means the app sends no data to vendor or third-party services. Communication with Jira, Confluence and Forge still occurs. Treat downloads, copied text and links a user opens as separate ways to share data.</p>
+  </section>
+  <section>
+    <h2>Five checks for the approval record</h2>
+    <ol>
+      <li><strong>OAuth scopes.</strong> Request the release manifest and compare <code>permissions.scopes</code> with the installation prompt. For a zero-scope claim, expect no requested OAuth scopes. Ask which values the product passes through the Forge bridge. An editor can still receive the current field or macro configuration.</li>
+      <li><strong>External destinations.</strong> Inspect both <code>permissions.external.fetch.client</code> and <code>permissions.external.fetch.backend</code>. Check remotes, wildcard domains, analytics, images, frames, scripts and fonts as well. Record every destination and its purpose. A browser trace alone cannot show a backend call.</li>
+      <li><strong>Hosted resources.</strong> Match each UI resource to a packaged asset and each resolver to its execution location. Ask where rendering and export run. Review <code>permissions.content</code>, including the <code>permissions.content.styles</code> setting ChartLoom needs to render Mermaid diagrams. With a synthetic issue or page, exercise preview, save, reload and export. Investigate any unexplained request or log entry.</li>
+      <li><strong>Access and licensing.</strong> Test a reader and an editor with different project or space permissions. Ask what remains visible after license expiry. A Forge license check can disable an editor while Jira still controls field writes and Confluence still controls page access.</li>
+      <li><strong>Retention.</strong> Identify where the app stores input, derived values and logs. Ask who can retrieve each copy, which residency policy applies, how long it lasts and who handles deletion. Get a written answer for any vendor-managed storage.</li>
+    </ol>
+  </section>
+  <section>
+    <h2>Rehearse deletion with one test record</h2>
+    <p>Use a unique, harmless label. Give each copy an owner and record what remains after the following checks.</p>
+    <ul>
+      <li><strong>Jira</strong> — clear the saved value, reload the issue and repeat the filter. Check issue history and any CSV exports separately.</li>
+      <li><strong>Confluence</strong> — remove the macro and publish the page. Inspect earlier versions, copied pages, attachments and downloaded files.</li>
+      <li><strong>After removal</strong> — confirm the uninstall procedure for any app storage, backup schedules and log retention with the responsible administrator. Keep the review open if a required deletion deadline is unverified.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Jira field evidence</h2>
+    <p>Compare the security section with each editor’s save and clear behavior. Check the <a href="../jira-jql-custom-fields/index.html">JQL and CSV examples</a> for values a report can expose.</p>
+    <ul class="directory">
+      <li><strong>RiskTessera</strong><a href="../../risktessera/privacy.html#security" aria-label="RiskTessera security">Security</a><a href="../../risktessera/docs.html" aria-label="RiskTessera documentation">Docs</a></li>
+      <li><strong>HueDocket</strong><a href="../../huedocket/privacy.html#security" aria-label="HueDocket security">Security</a><a href="../../huedocket/docs.html" aria-label="HueDocket documentation">Docs</a></li>
+      <li><strong>Quotavane</strong><a href="../../quotavane/privacy.html#security" aria-label="Quotavane security">Security</a><a href="../../quotavane/docs.html" aria-label="Quotavane documentation">Docs</a></li>
+      <li><strong>TickVellum</strong><a href="../../tickvellum/privacy.html#security" aria-label="TickVellum security">Security</a><a href="../../tickvellum/docs.html" aria-label="TickVellum documentation">Docs</a></li>
+    </ul>
+  </section>
+  <section>
+    <h2>Confluence macro evidence</h2>
+    <p>Check whether the macro saves source text or a derived snapshot. For example, SpecMantle retains API sources, while XsdWeave saves an expanded field review.</p>
+    <ul class="directory">
+      <li><strong>ChartLoom</strong><a href="../../chartloom/privacy.html#security" aria-label="ChartLoom security">Security</a><a href="../../chartloom/docs.html" aria-label="ChartLoom documentation">Docs</a></li>
+      <li><strong>SpecMantle</strong><a href="../../specmantle/privacy.html#security" aria-label="SpecMantle security">Security</a><a href="../../specmantle/docs.html" aria-label="SpecMantle documentation">Docs</a></li>
+      <li><strong>DriftWeft</strong><a href="../../driftweft/privacy.html#security" aria-label="DriftWeft security">Security</a><a href="../../driftweft/docs.html" aria-label="DriftWeft documentation">Docs</a></li>
+      <li><strong>XsdWeave</strong><a href="../../xsdweave/privacy.html#security" aria-label="XsdWeave security">Security</a><a href="../../xsdweave/docs.html" aria-label="XsdWeave documentation">Docs</a></li>
+      <li><strong>FenceFolio</strong><a href="../../fencefolio/privacy.html#security" aria-label="FenceFolio security">Security</a><a href="../../fencefolio/docs.html" aria-label="FenceFolio documentation">Docs</a></li>
+    </ul>
+    <p>Marketplace status per the <a href="../../index.html#apps">product catalog</a> — ChartLoom, SpecMantle and RiskTessera are in review. The other six are coming soon. These documents describe the intended controls. Verify them against the release available to your tenant.</p>
+  </section>
+</article>
+</main>
+<footer><a href="../../index.html">All products</a><a href="../../tools/index.html">All offline tools</a></footer>
+</body>
+</html>

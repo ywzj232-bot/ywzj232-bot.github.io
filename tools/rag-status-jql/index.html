@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Free RAG Delivery Status Tracker &amp; Jira JQL Generator — Zero Upload</title>
@@ -57,6 +57,13 @@
   <div><h2>Common questions</h2><details><summary>What do the RAG levels mean?</summary><p>Green (0) means on track and binds OnTrack to Monitor. Amber (1) flags a risk. Red (2) needs attention. For amber and red, record a specific reason and next action.</p></details><details><summary>Which Jira fields do I need?</summary><p>The queries require a field with the aliases Level, Review, Reason and Action. HueDocket will provide this field when it launches on Atlassian Marketplace. Use the exact field name configured in Jira. The review cutoff is a fixed YYYYMMDD number. Update it for each meeting.</p></details><details><summary>Where are my entries saved?</summary><p>Only in this tab until you refresh or leave. This tool never connects to Jira or uploads your register.</p></details></div></section>
   <aside class="promo"><div><small>HueDocket · Coming soon on Atlassian Marketplace</small><h3>Track delivery status in Jira</h3><p>HueDocket will keep the status, reason, next action and review date together in one searchable Jira Cloud field.</p></div>
   <div class="inline"><a href="../../huedocket/docs.html">Read docs ↗</a><a href="../../huedocket/privacy.html">Privacy</a></div></aside>
+<nav class="related" aria-label="Related tools and guides">
+  <div class="bar"><div class="inline">
+    <strong>Related tools</strong>
+    <a class="back" href="../risk-matrix-jql/index.html">Risk matrix</a>
+    <a class="back" href="../release-drift/index.html">Release drift</a>
+  </div><a class="back" href="../../guides/jira-jql-custom-fields/index.html">Guide · Jira custom field JQL →</a></div>
+</nav>
 </main>
 <footer><span><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg> No uploads or tracking</span><a href="../index.html">ywzj tools</a></footer>
 </body>

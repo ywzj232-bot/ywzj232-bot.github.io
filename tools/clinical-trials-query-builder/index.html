@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Free ClinicalTrials.gov Query Builder | API v2 &amp; Actor JSON</title>
+<meta name="description" content="Build a ClinicalTrials.gov API v2 search by condition, intervention, sponsor and study status. Copy a query URL or export Apify Actor JSON in your browser.">
+<link rel="canonical" href="https://ywzj232-bot.github.io/tools/clinical-trials-query-builder/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ywzj tools">
+<meta property="og:title" content="Free ClinicalTrials.gov Query Builder | API v2 &amp; Actor JSON">
+<meta property="og:description" content="Build a ClinicalTrials.gov API v2 search by condition, intervention, sponsor and study status. Copy a query URL or export Apify Actor JSON in your browser.">
+<meta property="og:url" content="https://ywzj232-bot.github.io/tools/clinical-trials-query-builder/">
+<link rel="stylesheet" href="../tools.css">
+<link rel="stylesheet" href="../batch2-builders.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free ClinicalTrials.gov Query Builder | API v2 & Actor JSON","description":"Build a ClinicalTrials.gov API v2 search by condition, intervention, sponsor and study status. Copy a query URL or export Apify Actor JSON in your browser.","url":"https://ywzj232-bot.github.io/tools/clinical-trials-query-builder/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script defer src="../theme.js"></script>
+<script defer src="./builder.js"></script>
+</head>
+<body>
+<header>
+<nav aria-label="Breadcrumb"><a class="brand" href="../../index.html"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><path fill="currentColor" d="M0 5h8l6 10-4 7zm10 22L23 5h9L19 27z"/></svg>ywzj</a><span>/</span><a href="../index.html">Tools</a></nav>
+<div class="inline"><span class="local"><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>Runs locally</span>
+<button id="theme" aria-label="Change theme"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M18 18l1.4 1.4M5 19l1.4-1.4M18 6l1.4-1.4M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg></button></div>
+</header>
+<main>
+<section class="intro">
+  <div class="kicker">ClinicalTrials.gov  /  API v2</div><h1>Clinical trials <em>query builder</em></h1><p>Turn study criteria into a ClinicalTrials.gov API URL and ready-to-use Apify input.</p>
+</section>
+<div class="presets" role="group" aria-label="Presets"><button data-preset="0" aria-pressed="false"><span>01</span>Recruiting Oncology Immunotherapy<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><button data-preset="1" aria-pressed="false"><span>02</span>Completed GLP-1 Metabolic Trials<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><button data-preset="2" aria-pressed="false"><span>03</span>Active Medical Device Studies<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
+<div class="pair workbench trials">
+  <section class="panel settings" spellcheck="false">
+    <div class="bar"><h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zm5 10h4v4h-4z"/></svg>Study criteria</h2><button class="link" id="reset"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M4 10a8 8 0 1 1 1 7"/></svg>Reset</button></div>
+    <form autocomplete="off">
+      <div class="double">
+      <label class="entry" for="condition">Condition or disease<input type="text" id="condition" placeholder="Breast cancer"></label>
+      <label class="entry" for="intervention">Intervention<input type="text" id="intervention" placeholder="Pembrolizumab"></label>
+      <label class="entry" for="query">Keyword or NCT ID<input type="text" id="query" placeholder="NCT02896335"></label>
+      <label class="entry" for="sponsor">Sponsor or collaborator<input type="text" id="sponsor" placeholder="Merck"></label>
+    </div>
+    <div class="limit"><label class="entry" for="maxItems">Maximum studies<input type="number" id="maxItems" min="1" max="1000" value="25" inputmode="numeric"></label><small>1–1,000 studies per run</small></div>
+    <fieldset><legend>Overall study status <small>Any if empty</small></legend>
+    <div class="statuses"><label class="chip" title="RECRUITING"><input type="checkbox" name="overallStatuses" value="RECRUITING"><span>Recruiting</span></label><label class="chip" title="ACTIVE_NOT_RECRUITING"><input type="checkbox" name="overallStatuses" value="ACTIVE_NOT_RECRUITING"><span>Active not recruiting</span></label><label class="chip" title="COMPLETED"><input type="checkbox" name="overallStatuses" value="COMPLETED"><span>Completed</span></label><label class="chip" title="NOT_YET_RECRUITING"><input type="checkbox" name="overallStatuses" value="NOT_YET_RECRUITING"><span>Not yet recruiting</span></label><label class="chip" title="ENROLLING_BY_INVITATION"><input type="checkbox" name="overallStatuses" value="ENROLLING_BY_INVITATION"><span>Enrolling by invitation</span></label><label class="chip" title="SUSPENDED"><input type="checkbox" name="overallStatuses" value="SUSPENDED"><span>Suspended</span></label><label class="chip" title="TERMINATED"><input type="checkbox" name="overallStatuses" value="TERMINATED"><span>Terminated</span></label><label class="chip" title="WITHDRAWN"><input type="checkbox" name="overallStatuses" value="WITHDRAWN"><span>Withdrawn</span></label><label class="chip" title="AVAILABLE"><input type="checkbox" name="overallStatuses" value="AVAILABLE"><span>Available</span></label><label class="chip" title="NO_LONGER_AVAILABLE"><input type="checkbox" name="overallStatuses" value="NO_LONGER_AVAILABLE"><span>No longer available</span></label><label class="chip" title="TEMPORARILY_NOT_AVAILABLE"><input type="checkbox" name="overallStatuses" value="TEMPORARILY_NOT_AVAILABLE"><span>Temporarily not available</span></label><label class="chip" title="APPROVED_FOR_MARKETING"><input type="checkbox" name="overallStatuses" value="APPROVED_FOR_MARKETING"><span>Approved for marketing</span></label><label class="chip" title="WITHHELD"><input type="checkbox" name="overallStatuses" value="WITHHELD"><span>Withheld</span></label><label class="chip" title="UNKNOWN"><input type="checkbox" name="overallStatuses" value="UNKNOWN"><span>Unknown</span></label></div>
+    </fieldset>
+    </form>
+    <div role="alert" id="message"></div>
+  </section>
+  <div class="stack outputs">
+    <aside class="cost">
+      <div><strong>Estimated maximum</strong><p id="calculation"></p></div>
+      <output id="cost"></output>
+    </aside>
+    <section class="panel json-panel">
+      <div class="bar"><h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg>Actor JSON</h2><span class="valid" id="valid"></span></div>
+      <pre id="json" aria-label="Actor JSON preview" tabindex="0"></pre>
+      <div class="inline"><button id="copy-json" data-export disabled class="primary"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM4 16V3h11"/></svg>Copy JSON</button><button id="save-json" data-export disabled><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download JSON</button></div>
+    </section>
+    <section class="panel api"><h2>ClinicalTrials.gov API v2 Query Preview</h2>
+    <p>First request only. Copy the URL into a browser or wrap it in quotes after <code>curl</code>.</p>
+    <pre id="url" aria-label="Query URL" tabindex="0"></pre><button id="copy-url" data-export disabled><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM4 16V3h11"/></svg>Copy URL</button></section></div>
+    <section class="panel summary"><h2>Study parameters</h2><dl id="summary"></dl>
+    <div class="inline"><button id="copy-md" data-export disabled><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM4 16V3h11"/></svg>Copy Markdown</button><button id="save-csv" data-export disabled><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download CSV</button></div></section>
+  
+</div>
+<div role="status" id="notice"></div>
+<aside class="promo">
+  <div><small>Launching soon on Apify</small><h3>clinical-trials-intel</h3>
+  <p>Estimated rate: $0.005 to start + $0.002 / study. This builder is free. It runs locally and never starts a paid run.</p></div>
+  <a href="../../index.html#actors">Explore Apify Actors →</a>
+</aside>
+<section class="guide"><div><h2>How to build a trial search</h2><p>Start with a condition or an NCT ID. Add a drug, device or sponsor to narrow the search. Select multiple statuses to include studies in any of them. Leave all statuses unchecked to include every status.</p></div>
+    <div><h2>Common questions</h2>
+    <details><summary>Why does pageSize stop at 100?</summary><p>This preview shows the first request for a new run with sufficient budget. The Actor requests up to 100 studies at a time and follows page tokens until it reaches your limit or runs out of matches.</p></details>
+    <details><summary>Does the sponsor have to lead the study?</summary><p>The sponsor filter searches participating organizations, including collaborators. The lead sponsor in the results may differ.</p></details>
+    <details><summary>Does this send my search to ClinicalTrials.gov?</summary><p>No. The URL is plain text. Opening it yourself sends the filters to the registry and can save them in your browser history. Keep personal health information out of your query.</p></details></div></section>
+
+<nav class="related" aria-label="Related tools and guides">
+  <div class="bar"><div class="inline">
+    <strong>Related tools</strong>
+    <a class="back" href="../grants-gov-search-builder/index.html">Grants.gov search builder</a>
+    <a class="back" href="../yc-startup-filter-builder/index.html">YC startup filter</a>
+  </div><a class="back" href="../../guides/api-schema-breaking-changes/index.html">Guide · API & XML schema changes →</a></div>
+</nav>
+</main>
+<footer><span><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg> No uploads or tracking</span><a href="../index.html">ywzj tools</a></footer>
+</body>
+</html>

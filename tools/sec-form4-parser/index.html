@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Free SEC Form 4 XML Parser | Insider Trades to CSV</title>
+<meta name="description" content="Parse SEC Form 4 and 4/A XML locally. Separate insider purchases and sales from exercises and tax withholding, then export CSV or Markdown.">
+<link rel="canonical" href="https://ywzj232-bot.github.io/tools/sec-form4-parser/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ywzj tools">
+<meta property="og:title" content="Free SEC Form 4 XML Parser | Insider Trades to CSV">
+<meta property="og:description" content="Parse SEC Form 4 and 4/A XML locally. Separate insider purchases and sales from exercises and tax withholding, then export CSV or Markdown.">
+<meta property="og:url" content="https://ywzj232-bot.github.io/tools/sec-form4-parser/">
+<link rel="stylesheet" href="../tools.css">
+<link rel="stylesheet" href="../apify-tools.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free SEC Form 4 XML Parser | Insider Trades to CSV","description":"Parse SEC Form 4 and 4/A XML locally. Separate insider purchases and sales from exercises and tax withholding, then export CSV or Markdown.","url":"https://ywzj232-bot.github.io/tools/sec-form4-parser/","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script defer src="../theme.js"></script>
+<script defer src="../sec-form4-parser.js"></script>
+</head>
+<body>
+<header>
+<nav aria-label="Breadcrumb"><a class="brand" href="../../index.html"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><path fill="currentColor" d="M0 5h8l6 10-4 7zm10 22L23 5h9L19 27z"/></svg>ywzj</a><span>/</span><a href="../index.html">Tools</a></nav>
+<div class="inline"><span class="local"><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>Runs locally</span>
+<button id="theme" aria-label="Change theme"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M18 18l1.4 1.4M5 19l1.4-1.4M18 6l1.4-1.4M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg></button></div>
+</header>
+<main>
+<section class="intro">
+  <div class="kicker">SEC EDGAR &nbsp; / &nbsp; Insider transactions</div>
+  <h1>SEC Form 4 <em>XML parser</em></h1>
+  <p>Separate purchases and sales from awards, exercises and tax withholding. Export the trades to CSV.</p>
+</section>
+<div class="inline presets"><strong>Try an example</strong>
+  <button data-example="purchase">Open-market purchase</button>
+  <button data-example="sale">Exercise, withholding &amp; 10b5-1 sale</button>
+</div>
+<div class="pair filing">
+  <div class="stack">
+    <div class="editor">
+      <label for="xml">Form 4 or 4/A XML <small id="sample-info">Local XML</small></label>
+      <textarea id="xml" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste an EDGAR ownershipDocument here…"></textarea>
+    </div>
+    <div class="inline">
+      <button class="primary" id="parse">Parse XML <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      <input type="file" id="file" accept=".xml,text/xml,application/xml" hidden>
+      <button id="open">Open XML file</button><button class="link" id="clear">Clear</button><small>1 MB max</small>
+    </div>
+    <div id="message" role="alert"></div>
+  </div>
+  <section class="panel">
+    <h2>Filing details</h2>
+    <p id="placeholder">Parse the XML to see the issuer, reporting owners and trading plan flag.</p>
+    <dl id="facts" aria-live="polite"></dl>
+  </section>
+</div>
+<div id="report" hidden>
+  <section class="market">
+    <div class="bar"><h2>Open-market activity</h2><small>P and S codes only · USD</small></div>
+    <div class="metrics">
+      <div><span>Purchases · P</span><strong id="P-amount"></strong><small id="P-shares"></small></div>
+      <div><span>Sales · S</span><strong id="S-amount"></strong><small id="S-shares"></small></div>
+      <div><span>Net change · P − S</span><strong id="net-amount"></strong><small id="net-shares"></small></div>
+    </div>
+    <p class="note">P and S can include private trades. Totals combine reported units across securities without converting options to underlying shares.</p>
+  </section>
+  <div class="bar"><h2>Transactions</h2>
+    <div class="inline"><button id="copy-md">Copy Markdown Summary</button><button id="download-csv">Download Transactions CSV</button></div>
+  </div>
+  <div id="tables"></div>
+  <p class="note">A = acquired, D = disposed. Ownership types are D (direct) and I (indirect). A dash means no value in this field. Check the filing's footnotes.</p>
+</div>
+<div class="pair handoff">
+  <section id="actor-input" class="panel" hidden>
+    <div class="bar"><h2>Apify input for this ticker</h2><button id="copy-json">Copy JSON</button></div>
+    <pre id="json"></pre>
+    <p class="note">Enter your own working contact email in <code>userAgentEmail</code> in Apify Console. Replace example symbols with a listed ticker.</p>
+  </section>
+  <aside class="promo"><div><small>Live on Apify</small>
+<h3>Track insider trades across tickers</h3><p>Get EDGAR links, filing dates and parsed transactions in a single dataset. Paste your JSON into the Actor and set your spending limit.</p><p><strong>$0.005 to start + $0.0015 / metadata filing or $0.003 / parsed Form 4</strong></p><p>Each filing has one result fee. A parsed Form 4 costs $0.003 in place of the $0.0015 metadata fee.</p></div>
+<div class="inline"><a class="go" href="https://apify.com/ywzj/sec-edgar-filings-insider" target="_blank" rel="noopener noreferrer">Collect SEC filings ↗</a>
+<a href="../../index.html#actors" target="_blank" rel="noopener noreferrer">All Actors ↗</a></div></aside>
+</div>
+<section class="guide">
+  <div><h2>How to read a Form 4</h2>
+    <p>Open the original ownership XML from an EDGAR filing. Paste it here and select Parse XML, or open a local UTF-8 file. Check the report date and owner, then compare the codes in each table with the filing’s footnotes.</p>
+  </div>
+  <div><h2>Common questions</h2>
+    <details><summary>Why are some acquisitions excluded?</summary><p>Code M covers a derivative exercise or conversion. A can be a grant, F can cover taxes or an exercise payment, and G is a gift. Only P and S enter the purchase and sale totals.</p></details>
+    <details><summary>How is the dollar value calculated?</summary><p>Reported quantity times reported unit price, with decimal arithmetic. Missing inputs leave the affected total unknown. A weighted average price may differ from the price of any one trade.</p></details>
+    <details><summary>Does the 10b5-1 flag apply to every trade?</summary><p>The checkbox applies to the filing. Read its footnotes to identify which transactions were made under a plan.</p></details>
+    <details><summary>Where does my XML go?</summary><p>It stays in this tab. Parsing and exports run locally. Opening Apify takes you to a separate service where you choose what to paste and run.</p></details>
+  </div>
+</section>
+
+
+<nav class="related" aria-label="Related tools and guides">
+  <div class="bar"><div class="inline">
+    <strong>Related tools</strong>
+    <a class="back" href="../sam-gov-filter-builder/index.html">SAM.gov filter builder</a>
+    <a class="back" href="../xsd-diff/index.html">XSD diff checker</a>
+  </div><a class="back" href="../../guides/api-schema-breaking-changes/index.html">Guide · API & XML schema changes →</a></div>
+</nav>
+</main>
+<footer><span><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg> No uploads or tracking</span><a href="../index.html">ywzj tools</a></footer>
+</body>
+</html>

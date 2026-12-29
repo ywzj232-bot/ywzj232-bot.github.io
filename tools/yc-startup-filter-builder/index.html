@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Free YC Startup Filter Builder | Y Combinator Company Search</title>
+<meta name="description" content="Build a Y Combinator startup screen by batch, industry, tags, location, team size and hiring status. Export Apify JSON, CSV or Markdown locally.">
+<link rel="canonical" href="https://ywzj232-bot.github.io/tools/yc-startup-filter-builder/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ywzj tools">
+<meta property="og:title" content="Free YC Startup Filter Builder | Y Combinator Company Search">
+<meta property="og:description" content="Build a Y Combinator startup screen by batch, industry, tags, location, team size and hiring status. Export Apify JSON, CSV or Markdown locally.">
+<meta property="og:url" content="https://ywzj232-bot.github.io/tools/yc-startup-filter-builder/">
+<link rel="stylesheet" href="../tools.css">
+<link rel="stylesheet" href="../batch2-builders.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free YC Startup Filter Builder | Y Combinator Company Search","description":"Build a Y Combinator startup screen by batch, industry, tags, location, team size and hiring status. Export Apify JSON, CSV or Markdown locally.","url":"https://ywzj232-bot.github.io/tools/yc-startup-filter-builder/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script defer src="../theme.js"></script>
+<script defer src="./builder.js"></script>
+</head>
+<body>
+<header>
+<nav aria-label="Breadcrumb"><a class="brand" href="../../index.html"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><path fill="currentColor" d="M0 5h8l6 10-4 7zm10 22L23 5h9L19 27z"/></svg>ywzj</a><span>/</span><a href="../index.html">Tools</a></nav>
+<div class="inline"><span class="local"><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>Runs locally</span>
+<button id="theme" aria-label="Change theme"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M18 18l1.4 1.4M5 19l1.4-1.4M18 6l1.4-1.4M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg></button></div>
+</header>
+<main>
+<section class="intro">
+  <div class="kicker">Y Combinator  /  Company directory</div><h1>YC startup <em>filter builder</em></h1><p>Define a startup shortlist for investing or outreach and export your filters as Apify input.</p>
+</section>
+<div class="presets" role="group" aria-label="Presets"><button data-preset="0" aria-pressed="false"><span>01</span>Hiring B2B AI Startups W25–W26<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><button data-preset="1" aria-pressed="false"><span>02</span>European Developer Tools 10–100 Staff<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><button data-preset="2" aria-pressed="false"><span>03</span>Top YC Healthcare &amp; Biotech Companies<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
+<div class="pair workbench">
+  <section class="panel settings" spellcheck="false">
+    <div class="bar"><h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zm5 10h4v4h-4z"/></svg>Company filters</h2><button class="link" id="reset"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M4 10a8 8 0 1 1 1 7"/></svg>Reset</button></div>
+    <form autocomplete="off">
+      <div class="double"><label class="entry" for="query">Keyword or phrase<input type="text" id="query" placeholder="e.g. payments"></label><label class="entry" for="status">Company status<select id="status"><option value="">All statuses</option><option value="Active">Active</option><option value="Acquired">Acquired</option><option value="Public">Public</option><option value="Inactive">Inactive</option></select></label></div>
+  <p class="hint">Match any choice in each group and all groups together. Add custom values one per line.</p>
+  <fieldset>
+    <legend>YC batches <small id="batches-count"></small></legend>
+    <div class="chips"><label class="chip" title="W26"><input type="checkbox" name="batches" value="W26"><span>W26</span></label><label class="chip" title="F25"><input type="checkbox" name="batches" value="F25"><span>F25</span></label><label class="chip" title="S25"><input type="checkbox" name="batches" value="S25"><span>S25</span></label><label class="chip" title="X25"><input type="checkbox" name="batches" value="X25"><span>X25</span></label><label class="chip" title="W25"><input type="checkbox" name="batches" value="W25"><span>W25</span></label><label class="chip" title="S24"><input type="checkbox" name="batches" value="S24"><span>S24</span></label><label class="chip" title="W24"><input type="checkbox" name="batches" value="W24"><span>W24</span></label></div>
+    <textarea id="batches" rows="1" aria-label="Custom batches" placeholder="Add custom batches…"></textarea>
+  </fieldset><fieldset>
+    <legend>Industries and subindustries <small id="industries-count"></small></legend>
+    <div class="chips"><label class="chip" title="B2B"><input type="checkbox" name="industries" value="B2B"><span>B2B</span></label><label class="chip" title="Fintech"><input type="checkbox" name="industries" value="Fintech"><span>Fintech</span></label><label class="chip" title="Healthcare"><input type="checkbox" name="industries" value="Healthcare"><span>Healthcare</span></label><label class="chip" title="Consumer"><input type="checkbox" name="industries" value="Consumer"><span>Consumer</span></label><label class="chip" title="Industrials"><input type="checkbox" name="industries" value="Industrials"><span>Industrials</span></label><label class="chip" title="Government"><input type="checkbox" name="industries" value="Government"><span>Government</span></label><label class="chip" title="Education"><input type="checkbox" name="industries" value="Education"><span>Education</span></label></div>
+    <textarea id="industries" rows="1" aria-label="Custom industries" placeholder="Add custom industries…"></textarea>
+  </fieldset><fieldset>
+    <legend>Tags <small id="tags-count"></small></legend>
+    <div class="chips"><label class="chip" title="AI"><input type="checkbox" name="tags" value="AI"><span>AI</span></label><label class="chip" title="SaaS"><input type="checkbox" name="tags" value="SaaS"><span>SaaS</span></label><label class="chip" title="Developer Tools"><input type="checkbox" name="tags" value="Developer Tools"><span>Developer Tools</span></label><label class="chip" title="Open Source"><input type="checkbox" name="tags" value="Open Source"><span>Open Source</span></label><label class="chip" title="Robotics"><input type="checkbox" name="tags" value="Robotics"><span>Robotics</span></label><label class="chip" title="Biotech"><input type="checkbox" name="tags" value="Biotech"><span>Biotech</span></label><label class="chip" title="Security"><input type="checkbox" name="tags" value="Security"><span>Security</span></label></div>
+    <textarea id="tags" rows="1" aria-label="Custom tags" placeholder="Add custom tags…"></textarea>
+  </fieldset><fieldset>
+    <legend>Regions and locations <small id="regions-count"></small></legend>
+    <div class="chips"><label class="chip" title="United States"><input type="checkbox" name="regions" value="United States"><span>United States</span></label><label class="chip" title="Europe"><input type="checkbox" name="regions" value="Europe"><span>Europe</span></label><label class="chip" title="London"><input type="checkbox" name="regions" value="London"><span>London</span></label><label class="chip" title="San Francisco"><input type="checkbox" name="regions" value="San Francisco"><span>San Francisco</span></label><label class="chip" title="Remote"><input type="checkbox" name="regions" value="Remote"><span>Remote</span></label></div>
+    <textarea id="regions" rows="1" aria-label="Custom regions" placeholder="Add custom regions…"></textarea>
+  </fieldset>
+  <div class="inline flags"><label class="flag"><input type="checkbox" id="hiringOnly">Hiring only</label><label class="flag"><input type="checkbox" id="topCompaniesOnly">Top companies only</label></div>
+  <div class="double"><label class="entry" for="minTeamSize">Minimum team size<input type="number" id="minTeamSize" min="0" max="100000" value="0" inputmode="numeric"></label><label class="entry" for="maxTeamSize">Maximum team size<input type="number" id="maxTeamSize" min="0" max="100000" value="0" inputmode="numeric"></label></div>
+  <small>0 disables a team size limit. The maximum is 100,000.</small>
+  <div class="double"><label class="entry" for="sortBy">Sort results by<select id="sortBy"><option value="latest_batch">Newest batch first</option><option value="team_size_desc">Largest team first</option><option value="name_asc">Company name A to Z</option></select></label><label class="entry" for="maxItems">Maximum companies (1–1,000)<input type="number" id="maxItems" min="1" max="1000" value="25" inputmode="numeric"></label></div>
+    </form>
+    <div role="alert" id="message"></div>
+  </section>
+  <div class="stack outputs">
+    <aside class="cost">
+      <div><strong>Estimated maximum</strong><p id="calculation"></p></div>
+      <output id="cost"></output>
+    </aside>
+    <section class="panel json-panel">
+      <div class="bar"><h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg>Actor JSON</h2><span class="valid" id="valid"></span></div>
+      <pre id="json" aria-label="Actor JSON preview" tabindex="0"></pre>
+      <div class="inline"><button id="copy-json" data-export disabled class="primary"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM4 16V3h11"/></svg>Copy JSON</button><button id="save-json" data-export disabled><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download JSON</button></div>
+    </section>
+    
+    <section class="panel summary"><h2>Investment &amp; BD screen</h2><dl id="summary"></dl>
+    <div class="inline"><button id="copy-md" data-export disabled><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM4 16V3h11"/></svg>Copy Markdown</button><button id="save-csv" data-export disabled><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download CSV</button></div></section>
+  </div>
+</div>
+<div role="status" id="notice"></div>
+<aside class="promo">
+  <div><small>Launching soon on Apify</small><h3>y-combinator-companies</h3>
+  <p>Estimated rate: $0.005 to start + $0.002 / company. This builder is free. It runs locally and never starts a paid run.</p></div>
+  <a href="../../index.html#actors">Explore Apify Actors →</a>
+</aside>
+<section class="guide"><div><h2>How to screen YC startups</h2><p>Pick one or more batches, then narrow the list by industry, team size and location. For example, select Europe and Developer Tools to find European companies with that tag. Save the screen as Markdown for your sourcing notes.</p></div>
+    <div><h2>Common questions</h2>
+    <details><summary>What do the batch codes mean?</summary><p>W, X, S and F stand for winter, spring, summer and fall. X25 and Spring 2025 select the same batch. Use a separate line for each custom batch.</p></details>
+    <details><summary>How do tags and regions match?</summary><p>Tags must match a whole tag. Regions and industries can match part of a location, industry or subindustry. Matching ignores capitalization. A team size limit excludes companies with unknown team size.</p></details>
+    <details><summary>Does this fetch a list of companies?</summary><p>No. This tool prepares filters for the Actor, which uses the YC-OSS company directory and sorts matches before applying your result limit. The CSV contains your screening criteria.</p></details></div></section>
+
+<nav class="related" aria-label="Related tools and guides">
+  <div class="bar"><div class="inline">
+    <strong>Related tools</strong>
+    <a class="back" href="../app-store-review-analyzer/index.html">App Store review analyzer</a>
+    <a class="back" href="../shopify-json-inspector/index.html">Shopify JSON inspector</a>
+  </div><a class="back" href="../../guides/jira-jql-custom-fields/index.html">Guide · Jira custom field JQL →</a></div>
+</nav>
+</main>
+<footer><span><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg> No uploads or tracking</span><a href="../index.html">ywzj tools</a></footer>
+</body>
+</html>

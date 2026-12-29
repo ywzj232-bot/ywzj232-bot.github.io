@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Free Release Milestone &amp; Schedule Drift Calculator — Zero Upload</title>
@@ -52,6 +52,13 @@
   <div><h2>Common questions</h2><details><summary>How is schedule drift calculated?</summary><p>Current or actual date minus committed date, in calendar days. Friday to Monday is +3d. Two days early is -2d. Matching dates give 0d. Leave an unknown date blank for TBD.</p></details><details><summary>Can a milestone be delayed and overdue?</summary><p>Yes. Any positive drift counts as delayed, even for completed work. An unfinished item is overdue when its current date falls before the report date. If the current date is blank, the committed date is used. Blocked is a separate status.</p></details><details><summary>Which rows are exported?</summary><p>Counts cover the full plan. Filters narrow the timeline, queue and exports. Nothing is uploaded or saved on the site.</p></details></div></section>
   <aside class="promo"><div><small>DriftWeft · Coming soon on Atlassian Marketplace</small><h3>Keep the review in Confluence</h3><p>DriftWeft will put a milestone timeline and a review queue on your Confluence Cloud page so your team can revisit the same snapshot.</p></div>
   <div class="inline"><a href="../../driftweft/docs.html">Read docs ↗</a><a href="../../driftweft/privacy.html">Privacy</a></div></aside>
+<nav class="related" aria-label="Related tools and guides">
+  <div class="bar"><div class="inline">
+    <strong>Related tools</strong>
+    <a class="back" href="../rag-status-jql/index.html">RAG status</a>
+    <a class="back" href="../mermaid-exporter/index.html">Mermaid exporter</a>
+  </div><a class="back" href="../../guides/runs-on-atlassian-zero-egress/index.html">Guide · Forge security review →</a></div>
+</nav>
 </main>
 <footer><span><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg> No uploads or tracking</span><a href="../index.html">ywzj tools</a></footer>
 </body>

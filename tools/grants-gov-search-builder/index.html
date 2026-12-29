@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Free Grants.gov Search Builder – Federal Grant Filters &amp; JSON</title>
+<meta name="description" content="Build a Grants.gov search by keyword, agency, eligibility and funding category. Estimate collection costs and export Apify JSON or a search checklist locally.">
+<link rel="canonical" href="https://ywzj232-bot.github.io/tools/grants-gov-search-builder/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ywzj tools">
+<meta property="og:title" content="Free Grants.gov Search Builder – Federal Grant Filters &amp; JSON">
+<meta property="og:description" content="Build a Grants.gov search by keyword, agency, eligibility and funding category. Estimate collection costs and export Apify JSON or a search checklist locally.">
+<meta property="og:url" content="https://ywzj232-bot.github.io/tools/grants-gov-search-builder/">
+<link rel="stylesheet" href="../tools.css">
+<link rel="stylesheet" href="../live-growth2.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Grants.gov Search Builder – Federal Grant Filters & JSON","description":"Build a Grants.gov search by keyword, agency, eligibility and funding category. Estimate collection costs and export Apify JSON or a search checklist locally.","url":"https://ywzj232-bot.github.io/tools/grants-gov-search-builder/","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script defer src="../theme.js"></script>
+<script defer src="../grants-gov-search-builder.js"></script>
+</head>
+<body>
+<header>
+<nav aria-label="Breadcrumb"><a class="brand" href="../../index.html"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><path fill="currentColor" d="M0 5h8l6 10-4 7zm10 22L23 5h9L19 27z"/></svg>ywzj</a><span>/</span><a href="../index.html">Tools</a></nav>
+<div class="inline"><span class="local"><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>Runs locally</span>
+<button id="theme" aria-label="Change theme"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M18 18l1.4 1.4M5 19l1.4-1.4M18 6l1.4-1.4M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg></button></div>
+</header>
+<main spellcheck="false" autocapitalize="off">
+<section class="intro">
+  <div class="kicker">Federal funding &nbsp; / &nbsp; Opportunity planning</div>
+  <h1>Grants.gov <em>search builder</em></h1>
+  <p>Plan a federal grant search, estimate collection costs and export your filters. No live search runs here.</p>
+</section>
+<h2 class="presetTitle">Start with a preset</h2>
+<div class="presets"><button aria-pressed="false"><strong>Small Business</strong><small>SBIR/STTR · Science &amp; Tech</small></button><button aria-pressed="false"><strong>University</strong><small>NIH/NSF · Health &amp; AI Research</small></button><button aria-pressed="false"><strong>Nonprofit</strong><small>Environment &amp; Community Grants</small></button></div>
+<div class="pair builder grants">
+  <div id="settings" class="panel settings">
+    <h2>Search filters</h2>
+    <label>Keyword <small>Optional · up to 200 characters</small>
+      <input id="keyword" type="text" autocomplete="off" placeholder="All topics">
+    </label>
+    <fieldset><legend>Opportunity status</legend><div class="choices "><label><input type="checkbox" name="oppStatuses" value="posted" checked>Posted</label>
+<label><input type="checkbox" name="oppStatuses" value="forecasted">Forecasted</label>
+<label><input type="checkbox" name="oppStatuses" value="closed">Closed</label>
+<label><input type="checkbox" name="oppStatuses" value="archived">Archived</label></div>
+  </fieldset>
+    <small>Choose at least one status. Forecast dates are estimates.</small>
+    <p class="help">Leave a group empty to include all. Select or type up to 25 codes per group, separated by commas.</p>
+    <fieldset><legend>Agencies</legend><div class="choices "><label><input type="checkbox" name="agencies" value="NSF">NSF</label>
+<label><input type="checkbox" name="agencies" value="HHS-NIH11">HHS-NIH11</label>
+<label><input type="checkbox" name="agencies" value="EPA">EPA</label>
+<label><input type="checkbox" name="agencies" value="USDA-NIFA">USDA-NIFA</label>
+<label><input type="checkbox" name="agencies" value="USDA-FS">USDA-FS</label>
+<label><input type="checkbox" name="agencies" value="DOE-ARPAE">DOE-ARPAE</label>
+<label><input type="checkbox" name="agencies" value="NASA-HQ">NASA-HQ</label>
+<label><input type="checkbox" name="agencies" value="DOC-DOCNOAAERA">DOC-DOCNOAAERA</label></div>
+  <input type="text" id="custom-agencies" aria-label="Custom agencies" placeholder="Other agency codes · comma-separated"></fieldset>
+    <small>Grants.gov matches exact agency codes and does not expand parent agencies into sub-agencies.</small>
+    <fieldset><legend>Funding categories</legend><div class="choices coded"><label><input type="checkbox" name="fundingCategories" value="ST"><b>ST</b>Science &amp; Tech</label>
+<label><input type="checkbox" name="fundingCategories" value="HL"><b>HL</b>Health</label>
+<label><input type="checkbox" name="fundingCategories" value="ENV"><b>ENV</b>Environment</label>
+<label><input type="checkbox" name="fundingCategories" value="ED"><b>ED</b>Education</label>
+<label><input type="checkbox" name="fundingCategories" value="EN"><b>EN</b>Energy</label>
+<label><input type="checkbox" name="fundingCategories" value="AG"><b>AG</b>Agriculture</label>
+<label><input type="checkbox" name="fundingCategories" value="BC"><b>BC</b>Business &amp; Commerce</label>
+<label><input type="checkbox" name="fundingCategories" value="CD"><b>CD</b>Community Development</label></div>
+  <input type="text" id="custom-fundingCategories" aria-label="Custom funding categories" placeholder="Other codes · 1–3 uppercase letters"></fieldset>
+    <fieldset><legend>Applicant eligibility</legend><div class="choices coded"><label><input type="checkbox" name="eligibilities" value="12"><b>12</b>Nonprofits 501(c)(3)</label>
+<label><input type="checkbox" name="eligibilities" value="20"><b>20</b>Private Higher Education</label>
+<label><input type="checkbox" name="eligibilities" value="22"><b>22</b>For-Profit (not small business)</label>
+<label><input type="checkbox" name="eligibilities" value="23"><b>23</b>Small Businesses</label>
+<label><input type="checkbox" name="eligibilities" value="06"><b>06</b>Public Higher Education</label>
+<label><input type="checkbox" name="eligibilities" value="00"><b>00</b>State Governments</label>
+<label><input type="checkbox" name="eligibilities" value="07"><b>07</b>Native American Tribal Governments</label></div>
+  <input type="text" id="custom-eligibilities" aria-label="Custom applicant eligibility" placeholder="Other codes · two digits each"></fieldset>
+    <div class="mode">
+      <label>Maximum opportunities · 1–1,000<input type="number" id="maxItems" value="25" min="1" max="1000"></label>
+      <label class="tick"><input type="checkbox" id="includeDetails">Include funding and eligibility details</label>
+      <p>Standard $0.003/grant or detailed $0.005/grant-detail. Only one rate applies per result. Detail requests take longer and may return fewer results within the 900-second run limit.</p>
+    </div>
+    <div id="message" role="alert"></div>
+  </div>
+  <div>
+    <div class="panel export" id="outputs">
+  <div class="estimate"><div><span>Estimated maximum</span><strong id="cost"></strong></div><small id="formula"></small></div>
+  <h2>Apify input <small>JSON</small></h2>
+  <pre id="json" tabindex="0" aria-label="JSON configuration"></pre>
+  <div class="inline"><button class="primary" id="copyJSON">Copy JSON</button><button id="downloadJSON">Download .json</button></div>
+  <div id="actionStatus" role="status"></div>
+  <h2 class="listTitle">Search checklist</h2><dl id="checklist"></dl>
+  <div class="inline"><button id="copyChecklist">Copy Markdown</button><button id="parameters">Parameters CSV ↓</button></div></div>
+    <aside class="promo"><div><small>Launching soon on Apify</small><h2>Grants.gov Opportunities</h2>
+      <p>Save your JSON for the upcoming Actor. The estimate uses planned rates. Building a search here is free.</p></div>
+      <a href="../../index.html#actors">View the Actor directory →</a></aside>
+  </div>
+</div>
+<section class="guide">
+  <div><h2>From filters to a funding shortlist</h2><p>Start with a preset or choose your own filters. Copy the checklist for your team to use on Grants.gov. Keep the JSON for a future Apify run, or download a CSV of the seven parameters for your records.</p></div>
+  <div><h2>Common questions</h2>
+    <details><summary>Does this check whether I qualify?</summary><p>Eligibility codes narrow the search. Read each funding notice to confirm applicant rules, deadlines and any matching requirements.</p></details>
+    <details><summary>Can I add other codes?</summary><p>Use uppercase letters, digits and single hyphens for agency codes (up to 40 characters), one to three uppercase letters for categories and two digits for eligibility. This offline tool checks syntax only.</p></details>
+    <details><summary>Where are my filters stored?</summary><p>Only in the current page. Nothing is sent to Grants.gov or Apify. Export a copy before closing the tab.</p></details>
+  </div>
+</section>
+
+
+<nav class="related" aria-label="Related tools and guides">
+  <div class="bar"><div class="inline">
+    <strong>Related tools</strong>
+    <a class="back" href="../sam-gov-filter-builder/index.html">SAM.gov filter builder</a>
+    <a class="back" href="../clinical-trials-query-builder/index.html">ClinicalTrials query builder</a>
+  </div><a class="back" href="../../guides/runs-on-atlassian-zero-egress/index.html">Guide · Zero-egress security checklist →</a></div>
+</nav>
+</main>
+<footer><span><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg> No uploads or tracking</span><a href="../index.html">ywzj tools</a></footer>
+</body>
+</html>

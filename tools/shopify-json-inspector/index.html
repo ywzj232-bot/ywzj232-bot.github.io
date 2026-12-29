@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Free Shopify Products JSON Inspector and CSV Export</title>
+<meta name="description" content="Inspect Shopify /products.json locally. Check variant prices, discounts, stock and vendors, export a product CSV or prepare a batch store audit.">
+<link rel="canonical" href="https://ywzj232-bot.github.io/tools/shopify-json-inspector/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ywzj tools">
+<meta property="og:title" content="Free Shopify Products JSON Inspector and CSV Export">
+<meta property="og:description" content="Inspect Shopify /products.json locally. Check variant prices, discounts, stock and vendors, export a product CSV or prepare a batch store audit.">
+<meta property="og:url" content="https://ywzj232-bot.github.io/tools/shopify-json-inspector/">
+<link rel="stylesheet" href="../tools.css">
+<link rel="stylesheet" href="../live-growth.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Shopify Products JSON Inspector and CSV Export","description":"Inspect Shopify /products.json locally. Check variant prices, discounts, stock and vendors, export a product CSV or prepare a batch store audit.","url":"https://ywzj232-bot.github.io/tools/shopify-json-inspector/","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script defer src="../theme.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header>
+<nav aria-label="Breadcrumb"><a class="brand" href="../../index.html"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><path fill="currentColor" d="M0 5h8l6 10-4 7zm10 22L23 5h9L19 27z"/></svg>ywzj</a><span>/</span><a href="../index.html">Tools</a></nav>
+<div class="inline"><span class="local"><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>Runs locally</span>
+<button id="theme" aria-label="Change theme"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M18 18l1.4 1.4M5 19l1.4-1.4M18 6l1.4-1.4M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg></button></div>
+</header>
+<main>
+<section class="intro">
+<div class="kicker">Ecommerce &nbsp; / &nbsp; Catalog analysis</div>
+<h1>Shopify <em>JSON inspector</em></h1>
+<p>Check variant prices, stock and discounts in a public /products.json file. Your data stays in this tab.</p>
+</section>
+<div class="inline examples" id="examples"><strong>Fictional stores</strong>
+<button>Northwind Trail Gear</button><button>Verve Bean Roasters</button></div>
+<div class="pair workspace">
+<section class="editor"><label for="raw">Products JSON <small>UTF-8 · 2 MB max</small></label>
+<textarea spellcheck="false" autocomplete="off" id="raw" placeholder='Paste {"products": […]} here'></textarea>
+<div class="bar import"><input hidden type="file" id="file" accept=".json,application/json"><button id="open">Open JSON file</button><button class="link" id="clear">Clear</button></div></section>
+<div class="panel" id="waiting" role="status">Paste JSON, choose a local file or try a sample store.</div>
+<section class="panel audit" id="audit" hidden>
+<div class="bar"><h2>Catalog snapshot</h2><small id="scope"></small></div>
+<div class="figures"><div>Products<strong id="products"></strong></div><div>Variants<strong id="variants"></strong></div><div>Out of stock<strong id="rate"></strong></div></div>
+<div class="meter" aria-hidden="true"><span id="inBar"></span><span id="outBar"></span></div>
+<div class="legend"><span id="stock"></span><span id="out"></span><span id="unknown"></span></div>
+<div class="price-grid"><div>Minimum<strong id="min"></strong></div><div>Median<strong id="median"></strong></div><div>Average<strong id="average"></strong></div><div>Maximum<strong id="max"></strong></div></div>
+<div class="deal"><strong id="avgDiscount"></strong><div><b>Average discount</b><p id="saleCount"></p></div></div>
+<small id="quality"></small></section></div>
+<details id="issues" hidden><summary>Skipped entries</summary><p id="skipped"></p></details>
+<section id="reportData" hidden>
+<div class="bar"><h2>Catalog breakdown</h2><button id="copyAudit">Copy Markdown Audit Summary</button></div>
+<div class="pair">
+<div class="panel group"><h3>By product type</h3><div id="types"></div></div>
+<div class="panel group"><h3>By vendor</h3><div id="vendors"></div></div></div>
+<small>Out counts unavailable variants. Sale counts products with at least one discounted variant.</small>
+<div class="bar"><h2>Products <small id="count"></small></h2><button class="primary" id="downloadCsv">Download Products CSV</button></div>
+<div class="filters inline" id="filters">
+<input type="search" aria-label="Search products" id="search" placeholder="Search title, type or vendor" autocomplete="off" spellcheck="false">
+<select id="type" aria-label="Product type"></select>
+<select id="availability" aria-label="Availability"><option value="">All availability</option><option>In stock</option><option>Out of stock</option><option>Unknown</option></select>
+<label class="check"><input type="checkbox" id="sale">Discounted only</label>
+</div>
+<div id="productsTable"></div>
+<small>CSV includes all filtered products. Prices use the store’s original currency.</small>
+</section>
+<section class="register">
+<div class="bar"><h2>Batch store audit</h2><small>Optional · Prepare input for Apify</small></div>
+<div class="pair">
+<div class="panel stack" id="batch">
+<label>Store domains or HTTPS URLs<textarea id="domains" placeholder="One store per line" spellcheck="false" autocomplete="off"></textarea></label>
+<small>Use up to 100 entries. Only unique hosts are kept. Domains are checked for format locally.</small>
+<div id="domainIssues" class="problem" role="status" hidden></div>
+<label class="check"><input type="checkbox" id="include">Export billable product rows</label>
+<div class="duo"><label>Products per store<input type="number" value="20" min="0" max="250" id="limit"></label>
+<label>Concurrency<input type="number" value="2" min="1" max="5" id="concurrency"></label></div></div>
+<div class="panel"><div class="bar"><h3>Apify Actor input</h3><button id="copyJson">Copy JSON</button></div>
+<pre id="json" aria-live="polite"></pre>
+<div class="bar"><strong>Estimated maximum</strong><strong id="cost"></strong></div><small id="formula"></small></div>
+</div></section>
+<aside class="promo">
+    <div><small>Live on Apify</small><h3>Audit multiple stores on Apify</h3><p>Paste your JSON into Shopify Store Audit to check public storefronts in bulk. Product rows are optional.</p><p><strong>$0.005 to start + $0.004 / store audit + $0.0005 / product</strong></p></div>
+    <div class="cta"><a href="https://apify.com/ywzj/shopify-store-audit" target="_blank" rel="noopener noreferrer">Open Actor ↗</a>
+    <a href="../../index.html#actors" target="_blank" rel="noopener noreferrer">All Actors ↗</a></div>
+  </aside>
+<section class="guide"><div><h2>How to inspect Shopify products</h2><p>Open a public store’s /products.json in a separate tab and copy the response or save it as a file. Paste or open it here. A single page may cover only part of the catalog. Download filtered results or copy the full audit summary.</p></div>
+<div><h2>Common questions</h2>
+<details><summary>How are prices and discounts calculated?</summary><p>All variants count, including unavailable ones. Prices must be nonnegative decimals. A sale requires a higher compare_at_price. We average the percentage saved across discounted variants and display prices to two decimal places.</p></details>
+<details><summary>What does out of stock mean?</summary><p>The rate uses only variants with a true or false available flag. A product is in stock if any variant is available and out of stock if all are explicitly unavailable.</p></details>
+<details><summary>Does the inspector contact stores?</summary><p>No. The free inspector works offline. To pay for a batch audit, open the Actor and paste the store configuration yourself. The product file stays here.</p></details></div></section>
+
+<div role="status" id="feedback"></div>
+
+<nav class="related" aria-label="Related tools and guides">
+  <div class="bar"><div class="inline">
+    <strong>Related tools</strong>
+    <a class="back" href="../app-store-review-analyzer/index.html">App Store review analyzer</a>
+    <a class="back" href="../openapi-diff/index.html">OpenAPI diff checker</a>
+  </div><a class="back" href="../../guides/api-schema-breaking-changes/index.html">Guide · API & XML schema changes →</a></div>
+</nav>
+</main>
+<footer><span><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg> No uploads or tracking</span><a href="../index.html">ywzj tools</a></footer>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Free EU TED CPV Query Builder for Expert Search</title>
+<meta name="description" content="Build TED v3 Expert Search queries using CPV prefixes, buyer countries and notice types. Copy your search or export JSON and a cost estimate locally.">
+<link rel="canonical" href="https://ywzj232-bot.github.io/tools/eu-ted-cpv-builder/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ywzj tools">
+<meta property="og:title" content="Free EU TED CPV Query Builder for Expert Search">
+<meta property="og:description" content="Build TED v3 Expert Search queries using CPV prefixes, buyer countries and notice types. Copy your search or export JSON and a cost estimate locally.">
+<meta property="og:url" content="https://ywzj232-bot.github.io/tools/eu-ted-cpv-builder/">
+<link rel="stylesheet" href="../tools.css">
+<link rel="stylesheet" href="../live-growth.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free EU TED CPV Query Builder for Expert Search","description":"Build TED v3 Expert Search queries using CPV prefixes, buyer countries and notice types. Copy your search or export JSON and a cost estimate locally.","url":"https://ywzj232-bot.github.io/tools/eu-ted-cpv-builder/","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script defer src="../theme.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header>
+<nav aria-label="Breadcrumb"><a class="brand" href="../../index.html"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><path fill="currentColor" d="M0 5h8l6 10-4 7zm10 22L23 5h9L19 27z"/></svg>ywzj</a><span>/</span><a href="../index.html">Tools</a></nav>
+<div class="inline"><span class="local"><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>Runs locally</span>
+<button id="theme" aria-label="Change theme"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M18 18l1.4 1.4M5 19l1.4-1.4M18 6l1.4-1.4M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg></button></div>
+</header>
+<main>
+<section class="intro">
+<div class="kicker">Public procurement &nbsp; / &nbsp; TED v3</div>
+<h1>EU TED <em>CPV query builder</em></h1>
+<p>Turn your tender criteria into an Expert Search query. Copy it into TED or export it for Apify.</p>
+</section>
+<div class="inline examples" id="presets"><strong>Presets</strong>
+<button>DACH Cloud &amp; Software Tenders</button><button>EU Public Health &amp; Medical Bids</button><button>Pan-EU Engineering Awards</button></div>
+<div class="pair workspace">
+<section class="panel stack" id="criteria">
+<div class="bar"><h2>Search criteria</h2><button class="link" id="reset">Reset to defaults</button></div>
+<label>Title keyword<input id="keyword" placeholder="Any title" autocomplete="off" spellcheck="false"></label>
+<fieldset><legend>Buyer countries <small>ISO-3</small></legend>
+<div class="chips" id="buyerCountries"></div>
+<input id="buyerCountriesExtra" aria-label="Additional buyer countries" placeholder="Other codes, e.g. FIN, DNK" autocomplete="off" spellcheck="false"></fieldset>
+<fieldset><legend>CPV sectors <small>2–8 digits</small></legend>
+<div class="chips" id="cpvCodes"></div>
+<input id="cpvCodesExtra" aria-label="Additional CPV codes" placeholder="Other codes, e.g. 72268000" autocomplete="off" spellcheck="false"></fieldset>
+<fieldset><legend>Notice types</legend>
+<div class="chips" id="noticeTypes"></div>
+<input id="noticeTypesExtra" aria-label="Additional notice types" placeholder="Other TED codes, e.g. pmc" autocomplete="off" spellcheck="false"></fieldset>
+<div class="duo"><label>Published within (days)<input type="number" id="publishedWithinDays" min="1" max="365"></label>
+<label>Max notices<input type="number" id="maxItems" min="1" max="1000"></label></div>
+<small>Separate custom codes with commas or spaces. Leave a group empty for all values. Up to 50 per group.</small>
+</section>
+<div class="stack outputs">
+<div role="alert" id="error" hidden class="problem"></div>
+<section class="panel"><div class="bar"><h2>TED v3 Expert Search Query</h2><button class="primary" id="copyQuery">Copy query</button></div>
+<pre id="query"></pre><small>Paste into TED Expert Search. Dates include today in UTC.</small></section>
+<section class="panel"><div class="bar"><h2>Apify Actor input</h2><button id="copyJson">Copy JSON</button></div>
+<pre id="json"></pre><div class="bar"><small>eu-ted-tenders</small><button id="downloadJson">Download .json</button></div></section>
+<section class="panel estimate"><div class="bar"><h2>Estimated maximum</h2><strong id="cost"></strong></div>
+<div class="bar"><span id="formula"></span><button id="downloadCsv">Summary CSV</button></div>
+<small>One paid run at the full limit. This builder is free.</small></section>
+</div></div>
+<aside class="promo">
+    <div><small>Live on Apify</small><h3>Collect matching tenders on Apify</h3><p>Paste your JSON into EU TED Tenders to collect notices with buyer names, deadlines and document links.</p><p><strong>$0.005 to start + $0.003 / tender</strong></p></div>
+    <div class="cta"><a href="https://apify.com/ywzj/eu-ted-tenders" target="_blank" rel="noopener noreferrer">Open Actor ↗</a>
+    <a href="../../index.html#actors" target="_blank" rel="noopener noreferrer">All Actors ↗</a></div>
+  </aside>
+<section class="guide"><div><h2>How to search for EU tenders</h2><p>Choose a preset or start with the default contract notices. Select the buyer’s country and a Common Procurement Vocabulary (CPV) code. Options within one group use OR. Each new group narrows the search with AND. Remove the title keyword to include notices in other languages.</p></div>
+<div><h2>Common questions</h2>
+<details><summary>How do CPV prefixes work?</summary><p>Enter 72 for IT services. A two- to seven-digit prefix gets a trailing wildcard. Eight digits such as 72268000 match exactly. Omit the check digit.</p></details>
+<details><summary>Which notices are open opportunities?</summary><p>Start with Contract Notice and check the deadline on TED. Contract Award Notice covers awards. Prior Information Notice can signal future work.</p></details>
+<details><summary>Does this run a search?</summary><p>No data leaves this page. The query has fixed dates. The Actor recalculates the window when run, and maxItems limits its results.</p></details></div></section>
+
+<div role="status" id="feedback"></div>
+
+<nav class="related" aria-label="Related tools and guides">
+  <div class="bar"><div class="inline">
+    <strong>Related tools</strong>
+    <a class="back" href="../sam-gov-filter-builder/index.html">SAM.gov filter builder</a>
+    <a class="back" href="../grants-gov-search-builder/index.html">Grants.gov search builder</a>
+  </div><a class="back" href="../../guides/runs-on-atlassian-zero-egress/index.html">Guide · Zero-egress security checklist →</a></div>
+</nav>
+</main>
+<footer><span><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg> No uploads or tracking</span><a href="../index.html">ywzj tools</a></footer>
+</body>
+</html>

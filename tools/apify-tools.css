@@ -1,0 +1,73 @@
+.presets { margin:.35rem 0 1.35rem; font-size:.9rem }
+.presets strong { margin-right:.2rem }
+.presets [aria-pressed=true] { color:var(--accent); background:var(--tint); border-color:var(--accent) }
+.stack { align-content:start; gap:1rem }
+.filing { grid-template-columns:1.15fr 1fr; align-items:stretch }
+#xml { height:14rem; white-space:pre; tab-size:2 }
+#sample-info { max-width:55%; text-align:right }
+#message:empty { display:none }
+#placeholder { margin-top:1rem }
+dl { display:grid; grid-template-columns:9rem 1fr; margin:1rem 0 0; font-size:.92rem }
+dt,dd { border-top:1px solid var(--line); padding:.47rem 0 }
+dt { padding-right:.7rem }
+dd { margin:0; color:var(--ink); font-weight:550; white-space:pre-wrap }
+.market { margin:1.75rem 0 2rem }
+.metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); background:var(--panel); border:1px solid var(--line); border-radius:.85rem; overflow:hidden }
+.metrics div { padding:1.1rem 1.4rem; font-size:.88rem; font-weight:600 }
+.metrics div+div { border-left:1px solid var(--line) }
+.metrics strong,.cost strong { display:block; font-size:clamp(1.4rem,2.4vw,2rem); letter-spacing:-.045em; font-variant-numeric:tabular-nums }
+.metrics div:last-child,.cost { background:var(--tint) }
+.metrics div:last-child strong,.cost strong { color:var(--accent) }
+.note { margin:.75rem 0; font-size:.87rem }
+#tables h3 { margin:1.3rem 0 .75rem; font-size:1rem }
+#tables .scroll { border:1px solid var(--line); border-radius:.6rem; background:var(--panel) }
+th,td { font-size:.84rem; font-variant-numeric:tabular-nums; vertical-align:top; white-space:nowrap; padding:.75rem .5rem }
+th { background:var(--tint) }
+td:first-child,td:nth-child(4) { white-space:normal; min-width:6rem; max-width:13rem; overflow-wrap:anywhere }
+tr:last-child td { border-bottom:none }
+.handoff { margin-top:1.7rem }
+.handoff .promo { align-content:center }
+#actor-input[hidden]+.promo { grid-column:1/-1 }
+pre { font: .92rem/1.55 ui-monospace,Consolas,monospace; color:var(--ink); background:var(--paper); border-radius:.6rem; padding:1rem; white-space:pre-wrap; overflow-wrap:anywhere; margin:0 0 1rem }
+.promo small { color:var(--live) }
+.promo .go { color:var(--button); background:var(--action); padding:.6rem .95rem; border-radius:.5rem; text-decoration:none }
+.go:hover { text-decoration:underline }
+.builder { grid-template-columns:1.28fr 1fr; align-items:start }
+.cost { display:flex; justify-content:space-between; align-items:center; padding:1.2rem 1.4rem; gap:.5rem; border-radius:.85rem; flex-wrap:wrap }
+.cost h2 { font-size:1.05rem }
+.cost p { font-size:.87rem; margin-top:.25rem }
+.entry,legend,.limits label,.toggle { font-size:.92rem; font-weight:650; color:var(--ink) }
+.entry,legend { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.25rem }
+.entry,fieldset,.limits,.toggle,#filters #message { margin-top:1.2rem }
+#filters input:not([type=checkbox]) { width:100%; display:block; margin-top:.35rem; font-weight:400 }
+input[type=checkbox] { margin:0; min-height:0; width:1rem; height:1rem; flex:none; cursor:pointer; accent-color:var(--action) }
+fieldset,legend { padding:0; border:0; width:100%; margin-inline:0 }
+.options,.limits { display:grid; grid-template-columns:1fr 1fr; gap:.4rem .7rem }
+.options { margin-top:.55rem }
+.options label,.toggle { display:flex; gap:.48rem; cursor:pointer; align-items:center }
+.options label { padding:.37rem .38rem; line-height:1.35; font-size:.84rem; border-radius:.38rem }
+.options label:has(:checked) { background:var(--tint) }
+.options code { color:var(--accent); flex:none; font-weight:600 }
+#list { grid-template-columns:13rem 1fr }
+#list dd,#list dt { padding-block:.8rem }
+@media (max-width:58rem) {
+  .filing,.builder { grid-template-columns:1fr }
+  .presets strong { width:100% }
+}
+@media (max-width:38rem) {
+  .options,.metrics { grid-template-columns:1fr }
+  .metrics div { display:grid; grid-template-columns:1fr auto; padding:.85rem 1rem; align-items:center }
+  .metrics div+div { border-left:none; border-top:1px solid var(--line) }
+  .metrics strong { grid-area:1/2/3; max-width:10rem; text-align:right }
+  #list,dl { grid-template-columns:7.6rem 1fr; font-size:.86rem }
+  .cost { padding:1rem }
+  .presets button { text-align:left; justify-content:flex-start }
+  .presets { gap:.48rem }
+  .entry small { font-size:.76rem }
+  #xml { height:11rem }
+  .options label { min-height:2.15rem }
+  .limits label { font-size:.82rem }
+  .market .bar { gap:.3rem }
+  .filing .stack .inline { gap:.35rem }
+  .filing .stack .inline small { width:100% }
+}

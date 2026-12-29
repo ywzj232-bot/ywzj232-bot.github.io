@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Quickstart documentation for ChartLoom — Mermaid SVG Diagrams for Confluence Cloud: templates, live split-pane editor, themes, widths, exports and support.">
+  <title>ChartLoom Documentation</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body id="top" class="policy">
+  <nav class="home" aria-label="Site"><a href="../index.html">← All products</a></nav>
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M20 17C20 25 9 19 9 29M20 17C20 25 31 19 31 29" fill="none" stroke="#9aedff" stroke-width="3"/>
+          <path d="M20 3L27 10L20 17L13 10Z" stroke="#64ecff" stroke-width="3.5" stroke-linejoin="round" fill="none"/>
+          <rect x="3" y="27" width="12" height="10" rx="3" fill="#64ecff"/>
+          <rect x="25" y="27" width="12" height="10" rx="3" fill="#b69aff"/>
+        </svg>
+        ChartLoom
+      </div>
+      <h1>Documentation &amp; Quickstart</h1>
+      <p>Create crisp vector Mermaid v11 SVG diagrams directly inside Confluence Cloud, with zero external rendering servers.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <nav aria-label="Documentation sections">
+      <a href="#quickstart">Quickstart</a>
+      <a href="#templates">20 Templates</a>
+      <a href="#display">Themes &amp; Widths</a>
+      <a href="#exports">Exports &amp; Links</a>
+      <a href="#licensing">Licensing &amp; Security</a>
+      <a href="#support">Support</a>
+      <a href="privacy.html">Privacy &amp; Security Policy</a>
+    </nav>
+    <article>
+      <section id="quickstart">
+        <h2>Quickstart</h2>
+        <ol>
+          <li>Edit any Confluence Cloud page, type <code>/ChartLoom</code>, and select <strong>ChartLoom</strong>. The full-screen <strong>ChartLoom Editor</strong> opens automatically.</li>
+          <li>Pick one of the 20 starter templates or paste Mermaid syntax into the numbered source editor:</li>
+        </ol>
+        <pre>flowchart LR
+  A[Draft] --&gt; B{Approved?}
+  B --&gt;|Yes| C[Publish]
+  B --&gt;|No| A</pre>
+        <ol start="3">
+          <li>Review the live preview beside your code. Syntax errors report exact line and column diagnostics. Keep diagram source within 32,768 UTF-8 bytes.</li>
+          <li>Choose a theme (<strong>Auto</strong> to follow Confluence, or Light, Dark, Neutral, Forest), classic or hand-drawn styling, and width mode (<strong>Fit</strong>, <strong>Full</strong>, or <strong>Natural</strong>).</li>
+          <li>Click <strong>Save Diagram</strong> and publish your Confluence page.</li>
+        </ol>
+      </section>
+      <section id="templates">
+        <h2>20 Built-in Mermaid v11 Templates</h2>
+        <p>ChartLoom bundles Mermaid v11 locally in your browser and includes ready-to-edit starters for:</p>
+        <p>Flowchart, Architecture, Sequence, ER, Class, State, Gantt, Mindmap, Timeline, Git Graph, User Journey, Pie, Quadrant, Requirement, C4, Sankey, XY Chart, Block, Packet, and Kanban.</p>
+      </section>
+      <section id="display">
+        <h2>Themes, Widths &amp; Viewing Controls</h2>
+        <ul>
+          <li><strong>Automatic Dark Mode:</strong> In <code>Auto</code> theme mode, transparent SVG output follows Confluence Cloud light and dark themes automatically while preserving custom <code>style</code> and <code>classDef</code> rules.</li>
+          <li><strong>Width Modes:</strong> <code>Fit</code> and <code>Full</code> automatically adapt to the available macro width; <code>Natural</code> preserves the original diagram size until you select Fit. Extra-wide diagrams scale smoothly so they remain navigable.</li>
+          <li><strong>Interactive Viewer:</strong> Zoom in/out, drag to pan, fit to view, or open fullscreen (uses the browser’s native Fullscreen API with automatic in-frame fallback).</li>
+          <li><strong>Nested Macros:</strong> Works inside Confluence <strong>Expand</strong> sections and across <strong>Include Page</strong> embeds.</li>
+        </ul>
+      </section>
+      <section id="exports">
+        <h2>Exports, Copies &amp; Clickable Links</h2>
+        <ul>
+          <li><strong>Local Downloads:</strong> Click <strong>SVG</strong> for lossless vector output, <strong>PNG 2×</strong> for crisp retina images, or <strong>Copy Code</strong> to copy Mermaid source to your clipboard. For very large diagrams, SVG is recommended.</li>
+          <li><strong>Confluence Native Export:</strong> Native PDF export renders clean vector diagrams without macro toolbars; Word export and page history receive a clean Atlassian Document Format (ADF) block generated on Atlassian-hosted Forge compute.</li>
+          <li><strong>Safe Clickable Links:</strong> Left-click or middle-click on validated <code>http://</code> or <code>https://</code> diagram links opens them safely via Forge <code>router.open</code>. Right-clicking never triggers navigation.</li>
+        </ul>
+      </section>
+      <section id="licensing">
+        <h2>Licensing, Data Residency &amp; Security</h2>
+        <p>ChartLoom runs natively on Atlassian Forge with zero Confluence REST API scopes, zero external rendering servers, and zero analytics or tracking. All diagram source stays inside native Confluence page macro parameters and inherits your page permissions and Confluence data residency settings.</p>
+        <p>If your Marketplace subscription expires, existing diagrams remain readable on your pages while editing is paused with a renewal banner. Full technical security details are published in the <a href="privacy.html">Privacy &amp; Security Policy</a>.</p>
+      </section>
+      <section id="support">
+        <h2>Support &amp; Feedback</h2>
+        <p>Need help, found a bug, or want to request a feature? Email <a href="mailto:support@ywzjx.com">support@ywzjx.com</a>.</p>
+        <p>To report a suspected security vulnerability privately, email <a href="mailto:security@ywzjx.com">security@ywzjx.com</a> with steps to reproduce using a synthetic diagram (never include credentials or confidential page content).</p>
+      </section>
+    </article>
+  </main>
+  <footer class="wrap">ChartLoom Studio &nbsp;·&nbsp; <a href="privacy.html">Privacy &amp; Security Policy</a> &nbsp;·&nbsp; <a href="#top">Back to top</a></footer>
+</body>
+</html>

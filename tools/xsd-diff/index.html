@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Free XML Schema (XSD 1.0) Field Dictionary &amp; Diff Checker — Zero Upload</title>
@@ -64,6 +64,13 @@
 <div><h2>Common questions</h2><details><summary>Which XSD features can I use?</summary><p>Single-file XSD 1.0 with sequence, choice, named or inline types, attributes, enumeration, nillable, pattern, minLength, maxLength, totalDigits and fractionDigits. Imports, includes, redefinitions, wildcards and recursion are unsupported. Limits per input are 64 KiB UTF-8, 1,500 XML nodes and 16 levels. Each root expands to at most 100 fields including the root.</p></details><details><summary>What does Review Priority mean?</summary><p>Check removed fields, required additions, type changes, tighter bounds, lost enum options and new or changed patterns first. This field-level comparison cannot prove compatibility, validate XML instances or detect every ordering and grouping change.</p></details><details><summary>Does changing a prefix create a difference?</summary><p>Names match by namespace URI and local name. Two prefixes pointing to the same namespace refer to the same declaration.</p></details><details><summary>Does the checker upload schemas?</summary><p>No. Your browser reads the files locally. Close or reload this page to discard the analysis. The SEPA-style example is illustrative.</p></details><details><summary>Can I share a review in Confluence?</summary><p>XsdWeave · Coming soon on Atlassian Marketplace. Until then, copy the visible rows as Markdown or share the exported CSV.</p></details></div></section>
 <aside class="promo"><div><small>XsdWeave · Coming soon on Atlassian Marketplace</small><h3>Review XML contracts in Confluence</h3><p>XsdWeave will let you share the field dictionary and changes with teammates on a Confluence Cloud page.</p></div>
 <div class="inline"><a href="../../xsdweave/docs.html">Read docs ↗</a><a href="../../xsdweave/privacy.html">Privacy</a></div></aside>
+<nav class="related" aria-label="Related tools and guides">
+  <div class="bar"><div class="inline">
+    <strong>Related tools</strong>
+    <a class="back" href="../openapi-diff/index.html">OpenAPI diff</a>
+    <a class="back" href="../markdown-runbook/index.html">Markdown runbook</a>
+  </div><a class="back" href="../../guides/api-schema-breaking-changes/index.html">Guide · OpenAPI &amp; XSD changes →</a></div>
+</nav>
 </main>
 <footer><span><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg> No uploads or tracking</span><a href="../index.html">ywzj tools</a></footer>
 </body>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Free SAM.gov Filter Builder | NAICS &amp; Notice Types</title>
+<meta name="description" content="Build a federal contract search with keywords, NAICS codes and notice types. Export a SAM.gov checklist and Apify input JSON with a per-run fee estimate.">
+<link rel="canonical" href="https://ywzj232-bot.github.io/tools/sam-gov-filter-builder/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ywzj tools">
+<meta property="og:title" content="Free SAM.gov Filter Builder | NAICS &amp; Notice Types">
+<meta property="og:description" content="Build a federal contract search with keywords, NAICS codes and notice types. Export a SAM.gov checklist and Apify input JSON with a per-run fee estimate.">
+<meta property="og:url" content="https://ywzj232-bot.github.io/tools/sam-gov-filter-builder/">
+<link rel="stylesheet" href="../tools.css">
+<link rel="stylesheet" href="../apify-tools.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free SAM.gov Filter Builder | NAICS & Notice Types","description":"Build a federal contract search with keywords, NAICS codes and notice types. Export a SAM.gov checklist and Apify input JSON with a per-run fee estimate.","url":"https://ywzj232-bot.github.io/tools/sam-gov-filter-builder/","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script defer src="../theme.js"></script>
+<script defer src="../sam-gov-filter-builder.js"></script>
+</head>
+<body>
+<header>
+<nav aria-label="Breadcrumb"><a class="brand" href="../../index.html"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><path fill="currentColor" d="M0 5h8l6 10-4 7zm10 22L23 5h9L19 27z"/></svg>ywzj</a><span>/</span><a href="../index.html">Tools</a></nav>
+<div class="inline"><span class="local"><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>Runs locally</span>
+<button id="theme" aria-label="Change theme"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M18 18l1.4 1.4M5 19l1.4-1.4M18 6l1.4-1.4M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg></button></div>
+</header>
+<main>
+<section class="intro">
+  <div class="kicker">Federal contracting &nbsp; / &nbsp; Opportunity search</div>
+  <h1>SAM.gov <em>filter builder</em></h1>
+  <p>Plan a federal contract search, estimate Apify fees and share a checklist with your capture team.</p>
+</section>
+<div class="inline presets"><strong>Presets</strong><button data-preset="0">Cybersecurity &amp; Cloud Solicitations</button>
+<button data-preset="1">AI/R&amp;D Sources Sought</button>
+<button data-preset="2">Federal IT Consulting Awards</button></div>
+<div class="pair builder">
+  <section id="filters" class="panel">
+    <h2>Search filters</h2>
+    <label class="entry" for="keyword">Keyword or solicitation number <small>Up to 200 characters</small></label>
+    <input id="keyword" type="text" autocomplete="off" spellcheck="false" placeholder="Any keyword">
+    <fieldset><legend>NAICS industries <small>Match any</small></legend><div class="options"><label title="Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services"><input type="checkbox" name="industry" value="518210"><code>518210</code><span>Cloud infrastructure &amp; hosting</span></label>
+<label title="Engineering Services"><input type="checkbox" name="industry" value="541330"><code>541330</code><span>Engineering</span></label>
+<label title="Custom Computer Programming Services"><input type="checkbox" name="industry" value="541511"><code>541511</code><span>Custom programming</span></label>
+<label title="Computer Systems Design Services"><input type="checkbox" name="industry" value="541512"><code>541512</code><span>Systems design</span></label>
+<label title="Other Computer Related Services"><input type="checkbox" name="industry" value="541519"><code>541519</code><span>Other IT services</span></label>
+<label title="Administrative Management and General Management Consulting Services"><input type="checkbox" name="industry" value="541611"><code>541611</code><span>Management consulting</span></label>
+<label title="Other Scientific and Technical Consulting Services"><input type="checkbox" name="industry" value="541690"><code>541690</code><span>Technical consulting</span></label>
+<label title="Research and Development in the Physical, Engineering, and Life Sciences (except Nanotechnology and Biotechnology)"><input type="checkbox" name="industry" value="541715"><code>541715</code><span>Science &amp; engineering R&amp;D</span></label></div></fieldset>
+    <label class="entry" for="custom">Custom NAICS codes <small>20 total, including selections</small></label>
+    <input id="custom" type="text" autocomplete="off" spellcheck="false" placeholder="Six digits each, separated by spaces or commas">
+    <fieldset><legend>Notice types <small>Match any</small></legend><div class="options"><label title="Solicitation"><input type="checkbox" name="notice" value="o"><code>o</code><span>Solicitation</span></label>
+<label title="Combined Synopsis/Solicitation"><input type="checkbox" name="notice" value="k"><code>k</code><span>Combined Synopsis/Solicitation</span></label>
+<label title="Presolicitation"><input type="checkbox" name="notice" value="p"><code>p</code><span>Presolicitation</span></label>
+<label title="Sources Sought"><input type="checkbox" name="notice" value="r"><code>r</code><span>Sources Sought</span></label>
+<label title="Special Notice"><input type="checkbox" name="notice" value="s"><code>s</code><span>Special Notice</span></label>
+<label title="Award"><input type="checkbox" name="notice" value="a"><code>a</code><span>Award</span></label>
+<label title="Justification"><input type="checkbox" name="notice" value="u"><code>u</code><span>Justification</span></label>
+<label title="Intent to Bundle"><input type="checkbox" name="notice" value="i"><code>i</code><span>Intent to Bundle</span></label>
+<label title="Sale of Surplus Property"><input type="checkbox" name="notice" value="g"><code>g</code><span>Sale of Surplus Property</span></label></div></fieldset>
+    <label class="toggle"><input type="checkbox" id="active">Active notices only</label>
+    <div class="limits">
+      <label>Posted within (days)<input id="days" type="number" min="1" max="365" step="1" required><small>1–365 days</small></label>
+      <label>Maximum results<input id="limit" type="number" min="1" max="1000" step="1" required><small>1–1,000 notices</small></label>
+    </div>
+    <div id="message" role="alert"></div>
+  </section>
+  <div class="stack">
+    <section class="cost" aria-live="polite"><div><h2>Maximum event fees</h2><p id="formula"></p></div><strong id="price"></strong></section>
+    <section class="panel">
+      <div class="bar"><h2>Apify input</h2><small>JSON</small></div>
+      <pre id="json"></pre>
+      <div class="inline"><button class="primary" id="copy-json" data-export>Copy JSON</button><button id="download-json" data-export>Download .json</button></div>
+    </section>
+    <aside class="promo"><div><small>Live on Apify</small>
+<h3>Run this search on Apify</h3><p>Paste the JSON to collect buyer offices, deadlines and official notice links. Set a spending limit before you run.</p><p><strong>$0.005 to start + $0.003 / opportunity</strong></p><p>Only distinct saved notices count. The start fee applies even when there are no matches.</p></div>
+<div class="inline"><a class="go" href="https://apify.com/ywzj/sam-gov-opportunities" target="_blank" rel="noopener noreferrer">Find opportunities ↗</a>
+<a href="../../index.html#actors" target="_blank" rel="noopener noreferrer">All Actors ↗</a></div></aside>
+  </div>
+</div>
+<section class="register">
+  <div class="bar"><h2>SAM.gov search checklist</h2><div class="inline">
+    <button id="copy-md" data-export>Copy Markdown</button><button id="download-csv" data-export>Download CSV</button>
+  </div></div>
+  <dl id="list"></dl>
+</section>
+<section class="guide">
+  <div><h2>How to use these filters</h2>
+    <p>Start with a preset or change any field. For a manual search, open Contract Opportunities on SAM.gov and follow the checklist. To collect results in bulk, copy the JSON into the SAM.gov Opportunities Actor on Apify.</p></div>
+  <div><h2>Common questions</h2>
+    <details><summary>How do multiple codes work?</summary><p>A notice can match any selected industry and any selected notice type. Separate filters apply together. Clear all codes in a group to include every option in that group.</p></details>
+    <details><summary>What does the estimate include?</summary><p>One start fee plus the per-notice fee at your result limit. Fewer matches cost less. Set Max cost per run in Apify Console to control spending.</p></details>
+    <details><summary>Does this page run my search?</summary><p>No. Building and exporting filters is free and stays in this tab. No query is sent to SAM.gov or Apify. The paid Actor runs only when you start it on Apify.</p></details>
+  </div>
+</section>
+
+
+<nav class="related" aria-label="Related tools and guides">
+  <div class="bar"><div class="inline">
+    <strong>Related tools</strong>
+    <a class="back" href="../eu-ted-cpv-builder/index.html">EU TED CPV builder</a>
+    <a class="back" href="../grants-gov-search-builder/index.html">Grants.gov search builder</a>
+  </div><a class="back" href="../../guides/runs-on-atlassian-zero-egress/index.html">Guide · Zero-egress security checklist →</a></div>
+</nav>
+</main>
+<footer><span><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg> No uploads or tracking</span><a href="../index.html">ywzj tools</a></footer>
+</body>
+</html>

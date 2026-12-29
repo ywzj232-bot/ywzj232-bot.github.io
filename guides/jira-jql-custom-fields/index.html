@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Jira Cloud JQL for Custom Fields: Risk Scores, RAG Status, WSJF &amp; Acceptance Checks</title>
+<meta name="description" content="Copy four Jira Cloud JQL filters, quote object field aliases, check for missing scores and verify what makes it into a CSV export.">
+<link rel="canonical" href="https://ywzj232-bot.github.io/guides/jira-jql-custom-fields/">
+<link rel="stylesheet" href="../../tools/tools.css">
+<link rel="stylesheet" href="../guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Jira Cloud JQL for Custom Fields: Risk Scores, RAG Status, WSJF & Acceptance Checks","description":"Copy four Jira Cloud JQL filters, quote object field aliases, check for missing scores and verify what makes it into a CSV export.","url":"https://ywzj232-bot.github.io/guides/jira-jql-custom-fields/","mainEntityOfPage":"https://ywzj232-bot.github.io/guides/jira-jql-custom-fields/","inLanguage":"en","author":{"@type":"Person","name":"ywzj"},"dateModified":"2026-12-30"}</script>
+<script defer src="../../tools/theme.js"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Breadcrumb"><a class="brand" href="../../index.html"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><path fill="currentColor" d="M0 5h8l6 10-4 7zm10 22L23 5h9L19 27z"/></svg>ywzj</a><span>/</span><a href="../index.html">Guides</a></nav>
+  <div class="inline"><a class="back" href="../../tools/index.html">Free tools</a><button id="theme" aria-label="Change theme"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M18 18l1.4 1.4M5 19l1.4-1.4M18 6l1.4-1.4M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg></button></div>
+</header>
+<main>
+<article>
+  <div class="intro">
+    <div class="kicker">Jira Cloud · Search</div>
+    <h1>Jira Cloud JQL for Custom Fields: Risk Scores, RAG Status, WSJF &amp; Acceptance Checks</h1>
+    <p>A release filter can return zero failed checks while half the issues still have no checklist. Keep two lists for the meeting — problems recorded and assessments missing.</p>
+  </div>
+<section>
+    <h2>Use the field name and its search alias</h2>
+    <p>For an object field, the app can expose a property to JQL through <code>searchAlias</code>. Write <code>FieldName.Alias</code>. A property stored as <code>index</code>, for example, can be searchable as <code>Score100</code>. Check the app’s schema or documentation for the alias.</p>
+    <p>Forge locks the names of fields defined by the <code>jira:customField</code> module. You cannot rename them in Jira. For the four apps below, use the default names shown in the filters.</p>
+    <p>For a custom field named <strong>Risk Matrix</strong>, the space in the name requires double quotes around the entire field name and alias, including the dot.</p>
+    <pre><code>"Risk Matrix.Score" &gt;= 15</code></pre>
+    <p>Run this in advanced search against one issue you can see with a saved score of 15. If Jira rejects the field, check its name, type and project context with the administrator. An ordinary number field takes a direct comparison without <code>.Score</code>.</p>
+  </section>
+  <section>
+    <h2>Four filters for a release review</h2>
+    <p>These examples use the apps’ default field names. The free tools generate JQL locally. They cannot create fields or run queries in your Jira site.</p>
+    <h3>Risk score of 15 or more</h3>
+    <pre><code>RiskTessera.Score &gt;= 15</code></pre>
+    <p>Likelihood 3 × impact 5 qualifies. A score of 12 drops out. For the Critical band alone, raise the cutoff to 17.</p>
+    <p class="inline"><a href="../../tools/risk-matrix-jql/index.html">Risk matrix &amp; JQL</a><a href="../../risktessera/docs.html">RiskTessera docs</a> · In review</p>
+    <h3>Red or amber reviews due by 5 January 2027</h3>
+    <pre><code>HueDocket.Level &gt;= 1 AND HueDocket.Review &lt;= 20270105
+ORDER BY HueDocket.Level DESC</code></pre>
+    <p>Green is 0, amber 1 and red 2. The numeric YYYYMMDD cutoff stays fixed, so update it for each meeting. Add Assignee to the result columns to show who should follow up.</p>
+    <p class="inline"><a href="../../tools/rag-status-jql/index.html">RAG status &amp; JQL</a><a href="../../huedocket/docs.html">HueDocket docs</a> · Coming soon</p>
+    <h3>WSJF of at least 8.00</h3>
+    <pre><code>Quotavane.Score100 &gt;= 800 ORDER BY Quotavane.Score100 DESC</code></pre>
+    <p>Divide cost of delay by job size. For (8 + 13 + 5) / 3, the index is 866 because the field rounds down after multiplying by 100. A threshold of 8 would be on the wrong scale.</p>
+    <p class="inline"><a href="../../tools/wsjf-calculator/index.html">WSJF calculator</a><a href="../../quotavane/docs.html">Quotavane docs</a> · Coming soon</p>
+    <h3>Acceptance checks still open</h3>
+    <pre><code>(TickVellum.Failed &gt; 0 OR TickVellum.Pending &gt; 0)</code></pre>
+    <p>Keep the parentheses when adding a project constraint with <code>AND</code>. Otherwise pending issues from other projects can slip into the results.</p>
+    <p class="inline"><a href="../../tools/acceptance-checklist-jql/index.html">Acceptance checklist &amp; JQL</a><a href="../../tickvellum/docs.html">TickVellum docs</a> · Coming soon</p>
+  </section>
+  <section>
+    <h2>Reconcile empty fields before exporting CSV</h2>
+    <p>RiskTessera exports the raw field value because it does not enable <code>export: true</code>. HueDocket, Quotavane and TickVellum enable this option and export formatted summaries.</p>
+    <ol>
+      <li>Save the project or release filter without any score condition. Include a known failed issue, a fully passed issue and an issue with no checklist.</li>
+      <li>Run the open-check filter on that set. Only the failure should match those three cases. Test <code>TickVellum IS EMPTY</code> separately if the field supports it. Otherwise show the field in the original list and inspect blanks. Missing counts cannot establish a pass.</li>
+      <li>Export the current columns with the issue key and custom field. Compare the keys and totals with the original list. Jira can export a formatted summary such as <code>3/5 passed | 1 failed | 1 pending</code>. Open the issue for the individual failure reasons.</li>
+      <li>For numeric analysis, verify the CSV headers and units on one known score before sorting. A search alias does not automatically create its own CSV column.</li>
+    </ol>
+    <p>Before installing a field app, use the <a href="../runs-on-atlassian-zero-egress/index.html">Forge security review checklist</a> to check who can read and export these values.</p>
+  </section>
+</article>
+</main>
+<footer><a href="../../index.html">All products</a><a href="../../tools/index.html">All offline tools</a></footer>
+</body>
+</html>

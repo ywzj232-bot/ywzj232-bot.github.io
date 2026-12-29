@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Free App Store Review Analyzer – Ratings, Versions &amp; Keywords</title>
+<meta name="description" content="Analyze Apple App Store reviews from iTunes RSS or JSON. Compare star ratings by app version, find common complaints and export filtered reviews to CSV locally.">
+<link rel="canonical" href="https://ywzj232-bot.github.io/tools/app-store-review-analyzer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ywzj tools">
+<meta property="og:title" content="Free App Store Review Analyzer – Ratings, Versions &amp; Keywords">
+<meta property="og:description" content="Analyze Apple App Store reviews from iTunes RSS or JSON. Compare star ratings by app version, find common complaints and export filtered reviews to CSV locally.">
+<meta property="og:url" content="https://ywzj232-bot.github.io/tools/app-store-review-analyzer/">
+<link rel="stylesheet" href="../tools.css">
+<link rel="stylesheet" href="../live-growth2.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free App Store Review Analyzer – Ratings, Versions & Keywords","description":"Analyze Apple App Store reviews from iTunes RSS or JSON. Compare star ratings by app version, find common complaints and export filtered reviews to CSV locally.","url":"https://ywzj232-bot.github.io/tools/app-store-review-analyzer/","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script defer src="../theme.js"></script>
+<script defer src="../app-store-review-analyzer.js"></script>
+</head>
+<body>
+<header>
+<nav aria-label="Breadcrumb"><a class="brand" href="../../index.html"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><path fill="currentColor" d="M0 5h8l6 10-4 7zm10 22L23 5h9L19 27z"/></svg>ywzj</a><span>/</span><a href="../index.html">Tools</a></nav>
+<div class="inline"><span class="local"><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>Runs locally</span>
+<button id="theme" aria-label="Change theme"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M18 18l1.4 1.4M5 19l1.4-1.4M18 6l1.4-1.4M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg></button></div>
+</header>
+<main spellcheck="false" autocapitalize="off">
+<section class="intro">
+  <div class="kicker">App Store intelligence &nbsp; / &nbsp; Customer feedback</div>
+  <h1>App Store <em>review analyzer</em></h1>
+  <p>Compare ratings across releases and find the words that recur in low-star reviews.</p>
+</section>
+<div class="bar examples">
+  <div class="inline"><strong>Fictional examples</strong><button id="paper">PaperNote Pro</button><button id="stride">StrideLoop</button></div>
+  <a class="back" href="#collection">Need reviews? Build a collection run ↓</a>
+</div>
+<div class="pair">
+  <div class="editor">
+    <div class="label"><label for="reviews">Review JSON</label><div class="inline">
+    <input type="file" id="file" accept=".json,application/json" hidden><button id="load">Open file</button><button class="link" id="clear">Clear</button></div></div>
+    <textarea id="reviews" autocomplete="off" placeholder="Paste a JSON array or an iTunes RSS feed…"></textarea>
+    <small class="caption">iTunes RSS or flat array · 2 MB max · Processed on this device</small>
+  </div>
+  <section class="panel overview">
+    <div class="metrics"><div>Reviews<strong id="total"></strong></div><div>Avg. rating<strong id="average"></strong></div><div>1–2 stars<strong id="low"></strong></div></div>
+    <h2>Star distribution</h2><div id="stars"></div>
+  </section>
+</div>
+<div role="status" id="reviewError"></div>
+<div class="pair analysis">
+  <section class="panel"><h2>Ratings by version</h2><small>Highest share of low ratings first</small>
+    <div class="versions"><table><thead><tr><th>Version</th><th>Reviews</th><th>Avg.</th><th>1–2 ★</th></tr></thead><tbody id="releases"></tbody></table></div>
+  </section>
+  <section class="panel"><h2>Common complaints</h2><small>Number of 1–2 star reviews mentioning each word</small><div id="words"></div></section>
+</div>
+<div class="bar"><h2>Review details</h2><div class="inline">
+  <select id="range" aria-label="Rating filter"><option value="">All ratings</option><option value="low">1–2 ★</option><option value="mid">3 ★</option><option value="high">4–5 ★</option></select>
+  <select id="version" aria-label="Version filter"></select></div></div>
+<table class="detail"><thead><tr><th>Stars</th><th>Version</th><th>Review</th><th>Author / updated</th></tr></thead><tbody id="items"></tbody></table>
+<div class="bar"><div class="inline"><small id="showing" role="status"></small><button id="prev">Previous</button><button id="next">Next</button></div>
+<div class="inline"><button id="copySummary">Copy Markdown Summary</button><button id="downloadCSV" class="primary">Download Reviews CSV</button></div></div>
+<div id="summaryStatus" role="status"></div>
+<section id="collection" class="register">
+  <aside class="promo"><div><small>Live on Apify</small><h2>Collect public App Store reviews</h2>
+    <p>Prepare a paid Apple App Store Intel run here for free. Paste the JSON into Apify to run it separately. $0.005 to start + $0.002 / app + $0.0005 / review.</p></div>
+    <a href="https://apify.com/ywzj/apple-app-store-intel" target="_blank" rel="noopener noreferrer">Open Apple App Store Intel ↗</a></aside>
+  <div class="pair builder">
+    <div class="panel settings" id="settings">
+      <h2>Collection settings</h2><small>Separate list entries with commas. Enter terms, IDs or both.</small>
+      <label>Search terms · up to 20<input id="searchTerms" value="notion" autocomplete="off"></label>
+      <label>App IDs or Apple App Store links · up to 50<input id="appIds" placeholder="1232780281" autocomplete="off"></label>
+      <div class="duo">
+        <label>Countries · up to 10<input id="countries" value="us" placeholder="us, gb, jp" autocomplete="off"></label>
+        <label>Max apps<input id="maxApps" type="number" min="1" max="200" value="5"></label>
+      </div>
+      <small>Each app and country combination uses one app slot.</small>
+      <label class="tick"><input type="checkbox" id="includeReviews" checked>Include customer reviews</label>
+      <div class="duo">
+        <label>Review order<select id="reviewSort"><option value="mostrecent">Most recent</option><option value="mosthelpful">Most helpful</option></select></label>
+        <label>Reviews per app<input type="number" id="maxReviewsPerApp" min="0" max="500" value="10"></label>
+        <label>Minimum stars<input id="minRating" type="number" min="1" max="5" value="1"></label>
+        <label>Maximum stars<input id="maxRating" type="number" min="1" max="5" value="5"></label>
+      </div>
+      <div id="message" role="alert"></div>
+    </div>
+    <div class="panel export" id="outputs">
+  <div class="estimate"><div><span>Estimated maximum</span><strong id="cost"></strong></div><small id="formula"></small></div>
+  <h2>Apify input <small>JSON</small></h2>
+  <pre id="json" tabindex="0" aria-label="JSON configuration"></pre>
+  <div class="inline"><button class="primary" id="copyJSON">Copy JSON</button><button id="downloadJSON">Download .json</button></div>
+  <div id="actionStatus" role="status"></div>
+  </div>
+  </div>
+</section>
+<section class="guide">
+  <div><h2>How to compare releases</h2><p>Open your JSON file or replace the fictional sample. Check the review count next to each low-star share. A single complaint can skew a small release. Filter by version and star range to read the original feedback before prioritizing a fix.</p></div>
+  <div><h2>Common questions</h2>
+    <details><summary>What JSON can I use?</summary><p>Use an iTunes RSS JSON feed with <code>feed.entry</code> or an array of objects with <code>rating</code> (1–5), <code>title</code>, <code>content</code>, <code>version</code>, <code>author</code> and <code>updated</code>. Missing versions appear as Unknown.</p></details>
+    <details><summary>How are complaint words counted?</summary><p>Each English word counts once per low-star review, across the title and body. Common words are excluded. These counts help you spot patterns and do not classify sentiment.</p></details>
+    <details><summary>What leaves my browser?</summary><p>The analyzer sends no reviews anywhere. Markdown covers the full dataset. CSV includes all rows matching both filters. Only you choose whether to open Apify and submit collection settings there.</p></details>
+  </div>
+</section>
+
+
+<nav class="related" aria-label="Related tools and guides">
+  <div class="bar"><div class="inline">
+    <strong>Related tools</strong>
+    <a class="back" href="../shopify-json-inspector/index.html">Shopify JSON inspector</a>
+    <a class="back" href="../yc-startup-filter-builder/index.html">YC startup filter</a>
+  </div><a class="back" href="../../guides/jira-jql-custom-fields/index.html">Guide · Jira custom field JQL →</a></div>
+</nav>
+</main>
+<footer><span><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg> No uploads or tracking</span><a href="../index.html">ywzj tools</a></footer>
+</body>
+</html>
