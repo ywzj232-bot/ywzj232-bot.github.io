@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RiskTessera for Jira Cloud · Admin and user guide</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<nav class="home"><a href="../index.html">← All products</a></nav>
+<header><img src="logo-144.png" alt="" width="40" height="40"><strong>RiskTessera</strong><a href="privacy.html">Privacy</a></header>
+<main>
+  <h1>Score risk on a Jira issue</h1>
+  <p>RiskTessera records two ratings and their product in one Jira Cloud custom field. Use the score to bring the issues your team wants to review into a Jira filter.</p>
+  <h2>Install and show the field</h2>
+  <ol>
+    <li>As an admin, install RiskTessera from Atlassian Marketplace for your Jira Cloud site. Start a trial or activate the subscription in Atlassian Administration.</li>
+    <li>Jira supplies the locked RiskTessera field with the app. In Jira admin settings, go to <strong>Work items → Screens</strong>. Choose the screen used by your project and work type.</li>
+    <li>Open <strong>More actions → Configure</strong>. At the bottom of the list, use <strong>Select field</strong> to add <strong>RiskTessera</strong>. If viewing and editing use different screens, include the field on both.</li>
+    <li>Open an existing issue. If the field is missing, check the screen scheme, field visibility and issue layout. Confirm that the user can edit the issue.</li>
+  </ol>
+  <h2>Choose a score</h2>
+  <p>Open RiskTessera on an existing issue. The matrix opens inline in Jira's issue view (<code>issue-view</code>). It does not appear in issue creation or workflow transition dialogs.</p>
+  <p>Choose a cell or focus the matrix and move with the arrow keys. Likelihood rises from 1 (Rare) to 5 (Almost Certain). Impact increases from left to right, from 1 (Negligible) to 5 (Catastrophic).</p>
+  <p>For example, 4 (Likely) × 5 (Catastrophic) gives <strong>20/25 · Critical</strong>. Choose <strong>Save score</strong> to submit, <strong>Cancel</strong> to leave without saving, or <strong>Clear</strong> and confirm to remove a saved value.</p>
+  <p>The default 5 × 5 bands are Low 1–4, Medium 5–9, High 10–16 and Critical 17–25. These are product defaults. Define your own team's interpretation of likelihood and impact.</p>
+  <h2>Filter by score</h2>
+  <p>Paste <code>RiskTessera.Score &gt;= 15</code> into advanced Jira search to include scores of 15 or higher. Use <code>RiskTessera.Score &gt;= 17</code> for Critical issues. The editor suggests the lower bound of the selected band. Jira runs the query with your permissions.</p>
+  <h2>Limits and troubleshooting</h2>
+  <p>The interactive matrix is for issue view. The app provides one field, fixed levels and fixed bands. It does not run searches, change workflows or generate alerts. Other Jira views may display the compact text value.</p>
+  <p>When the editor opens without an active license, it shows the saved risk in read-only mode. Ask an admin to check the trial or subscription. A license check error also blocks changes. If saving fails, the editor keeps your selection and shows the error.</p>
+</main>
+<footer>Support · <a href="mailto:support@ywzjx.com">support@ywzjx.com</a></footer>
+</body>
+</html>

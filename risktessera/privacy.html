@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RiskTessera · Privacy and security</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<nav class="home"><a href="../index.html">← All products</a></nav>
+<header><img src="logo-144.png" alt="" width="40" height="40"><strong>RiskTessera</strong><a href="docs.html">User guide</a></header>
+<main>
+  <h1>Privacy and security</h1>
+  <p>RiskTessera is a Jira Cloud custom field running on Atlassian Forge. The app sends no field values or other customer data to external services. It has no separate database.</p>
+  <h2>Data used by the app</h2>
+  <p>The editor reads the current field from Jira through the Forge bridge. It displays likelihood, impact and score, then submits those three numbers or a request to clear the field when you confirm. It uses Jira's theme for appearance.</p>
+  <p>Atlassian supplies the runtime context to a Forge function. The function checks the active license flag and returns a yes or no result. The function does not read, store or log field values, although Atlassian may include them in the runtime context. App code does not record issue content, user identifiers or scores in logs.</p>
+  <h2>Storage and removal</h2>
+  <p>Jira stores the value on the issue. Use Clear to remove the current value. Your organization's Jira settings and Atlassian's retention policies govern issue history, backups, platform logs and data after uninstall. Ask your site administrator about access, export and deletion.</p>
+  <h2 id="security">Security</h2>
+  <p>The app declares no product API scopes, external destinations or remotes. It uses bundled assets, no trackers, no analytics and no remote fonts. Jira handles issue permissions. The field schema restricts values to three integers and the validation expression checks the product.</p>
+  <p>License status controls editing in this interface. It does not change Jira permissions or restrict other authorized Jira clients.</p>
+  <h2>Support and reporting</h2>
+  <p>Send privacy questions or security reports to <a href="mailto:support@ywzjx.com">support@ywzjx.com</a>. Email is separate from app operation. Share a redacted description and omit credentials, personal details and issue content.</p>
+</main>
+<footer><a href="docs.html">Installation and scoring guide</a></footer>
+</body>
+</html>
