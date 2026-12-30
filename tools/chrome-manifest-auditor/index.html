@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Chrome Extension Manifest V3 Permission &amp; Store Listing Auditor</title>
+<meta name="description" content="Audit manifest.json locally for Chrome MV2 migration issues, risky permissions and broad host access. Export a store checklist and plan competitor research.">
+<link rel="canonical" href="https://ywzj232-bot.github.io/tools/chrome-manifest-auditor/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ywzj tools">
+<meta property="og:title" content="Chrome Extension Manifest V3 Permission &amp; Store Listing Auditor">
+<meta property="og:description" content="Audit manifest.json locally for Chrome MV2 migration issues, risky permissions and broad host access. Export a store checklist and plan competitor research.">
+<meta property="og:url" content="https://ywzj232-bot.github.io/tools/chrome-manifest-auditor/">
+<link rel="stylesheet" href="../tools.css">
+<link rel="stylesheet" href="../wave3.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Chrome Extension Manifest V3 Permission & Store Listing Auditor","description":"Audit manifest.json locally for Chrome MV2 migration issues, risky permissions and broad host access. Export a store checklist and plan competitor research.","url":"https://ywzj232-bot.github.io/tools/chrome-manifest-auditor/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script defer src="../theme.js"></script>
+<script defer src="./tool.js"></script>
+</head>
+<body>
+<header>
+<nav aria-label="Breadcrumb"><a class="brand" href="../../index.html"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><path fill="currentColor" d="M0 5h8l6 10-4 7zm10 22L23 5h9L19 27z"/></svg>ywzj</a><span>/</span><a href="../index.html">Tools</a></nav>
+<div class="inline"><span class="local"><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>Runs locally</span>
+<button id="theme" aria-label="Change theme"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M18 18l1.4 1.4M5 19l1.4-1.4M18 6l1.4-1.4M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg></button></div>
+</header>
+<main spellcheck="false" autocapitalize="off">
+<section class="intro">
+  <div class="kicker">Browser extensions &nbsp; / &nbsp; Store review</div>
+  <h1>Chrome extension <em>manifest auditor</em></h1>
+  <p>Check Manifest V3 permissions, spot MV2 migration issues and prepare your Chrome Web Store listing.</p>
+</section>
+<nav class="jump" aria-label="On this page"><a href="#checker">01 &nbsp; Manifest audit</a><a href="#builder">02 &nbsp; Store research ↓</a></nav>
+<section class="pair" id="checker">
+  <div class="panel stack draft">
+    <div class="inline"><h2>Manifest JSON</h2><small id="origin">Synthetic example</small></div>
+<div class="inline">
+  <input type="file" id="file" accept=".json,application/json" hidden>
+  <button class="primary" id="open">Open manifest.json</button>
+  <button id="sample">Load example</button>
+  <button class="link" id="clear">Clear</button>
+</div>
+<label for="manifest" class="visuallyHidden">Paste extension manifest JSON</label>
+<textarea id="manifest" autocomplete="off" placeholder="Paste manifest.json here"></textarea>
+<p class="help">Checks update as you type. Your file stays in this tab. Risk labels are review priorities, not a prediction of store approval.</p>
+
+  </div>
+  <div class="panel stack review">
+    <div class="inline"><h2>Permission review</h2><small id="summary" role="status"></small></div>
+    <div id="findings"></div>
+    <div class="stack checks"><h3>Store listing checklist</h3>
+      <label class="tick"><input type="checkbox">Single purpose — describe one clear user benefit in the listing.</label>
+      <label class="tick"><input type="checkbox">Permission rationale — explain each API and host with a concrete feature.</label>
+      <label class="tick"><input type="checkbox">Data use — align disclosures, privacy policy and actual collection.</label>
+      <label class="tick"><input type="checkbox">Review access — provide safe test steps and accurate screenshots.</label>
+    </div>
+    <div class="inline"><button class="primary" id="markdown">Download Markdown</button><button id="csv">Export CSV ↓</button></div>
+  </div>
+</section>
+<section id="builder">
+  <div class="kicker">02 &nbsp; / &nbsp; Research planner</div>
+  <h2>Chrome Web Store search builder</h2>
+  <p>Track competing extensions by ID or keyword. Compare versions, ratings and reported users across runs. Prepare the input for free. No search runs here.</p>
+  <div class="pair">
+    <div id="settings" class="panel stack">
+      <div class="inline"><h3>Store filters</h3><button class="link" id="preset">Use synthetic example</button></div>
+<label>Search terms <small>· one per line</small><textarea id="searchTerms" rows="3" placeholder="pdf editor" autocomplete="off">pdf</textarea></label>
+<small>Up to 15 phrases, 100 characters each. Clear this field for an ID-only lookup.</small>
+<label>Extension IDs or store links<textarea id="extensionIds" rows="3" placeholder="One ID or HTTPS detail link per line" autocomplete="off"></textarea></label>
+<small>Up to 50 IDs (32 letters a–p) or official store URLs, 512 characters each. IDs run first. Links are converted to IDs.</small>
+<div class="twins">
+  <label>Store language<input type="text" id="hl" value="en" autocomplete="off"></label>
+  <label>Result limit · 1–100<input type="number" id="maxExtensions" value="10" min="1" max="100"></label>
+</div>
+<label class="tick"><input type="checkbox" id="enrichDetails" checked>Include version, developer, size and languages</label>
+<small>Direct ID lookups always fetch listing details.</small>
+
+      <div id="message" role="alert"></div>
+    </div>
+    <div class="panel stack output">
+      <div class="estimate">
+        <div><strong>Maximum event cost</strong><strong id="cost" role="status"></strong></div>
+        <p id="formula"></p><small>Valid runs include a start fee even with no matches. Each unique extension costs the same with or without enrichment.</small>
+      </div>
+      <h3>Apify input &nbsp; <small>JSON</small></h3>
+      <pre id="json" tabindex="0" aria-label="Actor JSON"></pre>
+      <div class="inline"><button class="primary" id="copy">Copy JSON</button><button id="save">Download JSON ↓</button></div>
+      <small id="notice" role="status"></small>
+      
+    </div>
+  </div>
+  <aside class="promo">
+    <div><small>Launching soon on Apify Store</small><h2>Chrome Web Store Intel</h2>
+    <p>Save your JSON for the upcoming Actor. Estimates use planned pay-per-event rates in USD.</p></div>
+    <a href="../../index.html#actors">View the Actor directory →</a>
+  </aside>
+</section>
+<section class="guide">
+  <div><h2>Writing a permission justification</h2><p>Start with a feature, then name the access it needs. For example, “When you click Save selection, activeTab lets the extension read selected text on the current tab.” Explain where that text goes and when it is deleted.</p></div>
+  <div><h2>Common questions</h2>
+    <details><summary>Can I check an Edge extension?</summary><p>Yes, for shared Chromium manifest fields. This check focuses on Chrome migration and listing preparation. Review store-specific rules separately.</p></details>
+    <details><summary>What does the audit miss?</summary><p>It reads declared permissions, host patterns and selected migration flags. It cannot inspect runtime behavior, other source files or your actual listing. Review unknown permissions manually.</p></details>
+    <details><summary>Does my manifest go into the Actor input?</summary><p>No. The research planner uses only the store filters you choose. Download the report before leaving this page.</p></details>
+  </div>
+</section>
+
+<nav class="related" aria-label="Related tools and guides">
+  <div class="bar"><div class="inline">
+    <strong>Related tools</strong>
+    <a class="back" href="../shopify-json-inspector/index.html">Shopify JSON inspector</a>
+    <a class="back" href="../app-store-review-analyzer/index.html">App Store review analyzer</a>
+  </div><a class="back" href="../../guides/runs-on-atlassian-zero-egress/index.html">Guide · Runs on Atlassian and zero egress →</a></div>
+</nav>
+</main>
+<footer><span><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg> No uploads or tracking</span><a href="../index.html">ywzj tools</a></footer>
+</body>
+</html>

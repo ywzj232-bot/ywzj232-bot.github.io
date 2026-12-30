@@ -1,0 +1,75 @@
+body { --cut:#ffe5e6; --add:#d6f6e9; --red:#ae3443 }
+[data-theme=dark] body { --cut:#582636; --add:#153d36; --red:#ffb2bd }
+.orders { --accent:#9f4616; --tint:#fff0df; --action:#9f4616 }
+[data-theme=dark] .orders { --accent:#ffbb80; --tint:#392920; --action:#ffbb80; --button:#38200f }
+.intro { display:flex; align-items:center; justify-content:space-between; gap:1rem }
+.intro p { max-width:64ch }
+.sketch { width:19%; color:var(--accent); flex:none; margin-right:1% }
+.editor .label { padding:.35rem .95rem; font-size:.95rem }
+.editor .label label { border:0; padding:0; min-height:auto; justify-content:flex-start }
+.label span { display:grid; place-items:center; width:1.55rem; height:1.55rem; border-radius:50%; background:var(--tint); color:var(--accent); font-size:.8rem }
+.editor textarea { height:8.6rem; padding:.85rem 1rem; font-size:.86rem; line-height:1.55; white-space:pre; overflow:auto }
+.editor textarea::placeholder { color:var(--muted) }
+.single textarea { height:9.5rem }
+.controls { margin-bottom:.7rem }
+.format { font-size:.9rem; border:0; padding-bottom:.2rem }
+.format summary { color:var(--muted); width:fit-content }
+.format p { margin-top:.6rem }
+#message:not(:empty) { margin-top:1rem }
+#output { margin:1.6rem 0; border-top:1px solid var(--line); scroll-margin:1rem }
+#metrics { display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--line); border-radius:.8rem; background:var(--panel); padding:1.05rem 0 }
+#metrics div { display:flex; gap:.75rem; padding:0 1.4rem; align-items:center; font-size:.94rem; font-weight:600 }
+#metrics div+div { border-left:1px solid var(--line) }
+#metrics strong { font-size:2rem; letter-spacing:-.04em; color:var(--accent); line-height:1.1 }
+.jira #metrics div:first-child strong,.orders #metrics div:last-child strong { color:var(--red) }
+.jira #metrics div:nth-child(2) strong,.orders #metrics div:first-child strong { color:var(--live) }
+#summary,#note,.block p { font-size:.89rem }
+#summary { margin:.8rem 0 .12rem; color:var(--ink); font-weight:600 }
+#note.warning { border-left:3px solid var(--red); padding-left:.7rem; color:var(--ink); font-weight:600 }
+.block { margin-top:1.65rem }
+.block h3 { display:flex; align-items:center; gap:.6rem; margin-bottom:.7rem }
+.info { background:var(--tint); color:var(--accent) }
+.scroll { border-radius:.6rem; border:1px solid var(--line); margin-top:.6rem }
+caption { text-align:left; padding:.5rem .8rem; font-size:.85rem }
+table { background:var(--panel); overflow-wrap:anywhere; table-layout:auto; font-variant-numeric:tabular-nums }
+.production { table-layout:fixed }
+thead { background:var(--tint) }
+thead th { font-size:.84rem }
+th,td { padding:.66rem .9rem; white-space:pre-line }
+td:nth-child(4) { font-weight:400; color:inherit }
+tbody tr:last-child > * { border-bottom:0 }
+tbody tr:hover { background:var(--paper) }
+.production :is(td,th):not(:first-child) { text-align:center }
+.production tbody tr:last-child>td,.production td:last-child { font-weight:700; color:var(--ink) }
+.production tbody tr:last-child { background:var(--tint) }
+.production td.zero { color:var(--muted); font-weight:400 }
+.guide { margin:2.2rem 0 }
+.related .bar { width:100%; margin:1.7rem 0 0 }
+@media (max-width:52rem) {
+  .sketch { display:none }
+  #metrics div { padding:0 .7rem; flex-direction:column; gap:.3rem; font-size:.8rem; text-align:center }
+  .scroll table { min-width:35rem }
+  .scroll .production { min-width:42rem }
+  .editor textarea { height:7rem }
+  .actions { gap:.42rem }
+  .editor .label { padding:.35rem .55rem; font-size:.88rem; gap:.25rem }
+  .actions .ico { display:none }
+  .controls small { display:none }
+  .controls .inline { gap:.28rem }
+  .controls button { padding:.5rem; font-size:.81rem }
+}
+@media print {
+  @page { size:landscape; margin:10mm }
+  body { width:100%; color-scheme:light; --paper:white!important; --panel:white!important; --ink:black!important; --muted:#222!important; --line:#999!important; --tint:#eee!important }
+  header,footer,.intro,#inputs,.actions,.guide,.promo,.related,#metrics { display:none!important }
+  #output { margin:0; border:none }
+  #output .bar { margin:0 0 .2rem }
+  #summary,#note { margin:0; font-size:9pt }
+  .block { margin-top:.65rem }
+  .block h3,caption { break-after:avoid; margin-bottom:.2rem; font-size:11pt }
+  .scroll { overflow:visible; border:none; margin-top:0 }
+  .scroll table,.scroll .production { min-width:0; width:100% }
+  th,td,thead th { padding:.22rem; border:1px solid #999!important; font-size:10pt; line-height:1.2 }
+  tr { break-inside:avoid }
+  .tag { color:black; background:white; border:1px solid #888 }
+}

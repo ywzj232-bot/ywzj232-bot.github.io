@@ -1,0 +1,60 @@
+.intro { padding-bottom:1.35rem }
+.intro h1 { font-size:clamp(2.15rem,4.6vw,3.55rem); text-wrap:balance }
+.jump { gap:1.45rem; margin-bottom:1.35rem; font-size:.9rem; font-weight:650 }
+.jump a { text-decoration:none; padding-bottom:.22rem; border-bottom:2px solid var(--line) }
+.jump a:hover { border-color:currentColor }
+#checker,#builder { scroll-margin-top:1rem }
+.panel.stack { align-content:start; gap:1rem }
+.panel>.inline:first-child,.estimate>div { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.4rem }
+.draft { grid-template-rows:auto }
+.draft:has(#manifest) { grid-template-rows:auto auto 1fr auto }
+.draft>.inline:first-child small { color:var(--accent); background:var(--tint); padding:.15rem .5rem; border-radius:.35rem }
+.visuallyHidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+textarea,pre,#previewURL { background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:.6rem; padding:.85rem; line-height:1.55 }
+#manifest { height:100%; min-height:21rem; tab-size:2 }
+#settings textarea { height:5.6rem; font-size:.86rem }
+.panel label { display:block; font-weight:640; font-size:.9rem }
+.panel label>:is(input:not([type=checkbox]),select,textarea) { display:block; width:100%; margin-top:.35rem; font-weight:400 }
+.panel label.tick { display:flex; align-items:flex-start; gap:.55rem; font-size:.87rem; font-weight:450; cursor:pointer }
+.tick input { flex:none; accent-color:var(--action); width:1rem; height:1rem; min-height:0; margin:.18rem 0 0; padding:0 }
+.checks { gap:.58rem }
+.checks h3 { margin-bottom:.15rem }
+#findings { font-size:.86rem }
+#findings>div { display:grid; grid-template-columns:4rem 1fr; align-items:start; gap:.55rem; padding:.64rem 0; border-bottom:1px solid var(--line) }
+#findings>div:first-child { padding-top:0 }
+#findings p { margin-top:.1rem }
+.tag { text-align:center; padding:.2rem .25rem }
+.Neutral { color:var(--accent); background:var(--tint) }
+.help,.estimate p { font-size:.88rem }
+.schedule,.estimate { background:var(--tint); border-radius:.65rem; padding:1rem; gap:.65rem }
+.schedule strong,.estimate #cost { color:var(--accent); font-variant-numeric:tabular-nums }
+#builder { margin-top:2.6rem; padding-top:2rem; border-top:1px solid var(--line) }
+#builder>h2 { font-size:clamp(1.65rem,3vw,2.15rem) }
+#builder>p { margin:.55rem 0 1.35rem; max-width:80ch }
+.twins { display:grid; grid-template-columns:1fr 1fr; gap:.85rem; align-items:end }
+#settings small { display:block }
+#settings label small { display:inline }
+#settings .link { font-size:.82rem; padding:0; min-height:2rem }
+#settings input:disabled { color:var(--muted); background:var(--paper) }
+#message:empty,#notice:empty { display:none }
+.estimate #cost { font-size:1.55rem; letter-spacing:-.035em }
+.estimate p { color:var(--ink); margin:.25rem 0 .35rem }
+pre,#previewURL { font: .86rem/1.5 ui-monospace,Consolas,monospace; margin:0; white-space:pre-wrap; overflow-wrap:anywhere }
+pre { max-height:23rem; overflow-y:auto }
+.promo { margin-top:1.15rem }
+.related,.related .bar { width:100% }
+.related { border-top:1px solid var(--line) }
+footer { margin-top:0 }
+@media (max-width:35rem) {
+  .jump { font-size:.8rem; gap:.75rem }
+  .intro h1 { font-size:clamp(2rem,9.45vw,2.6rem) }
+  #manifest { min-height:19rem; font-size:.85rem }
+  .twins { grid-template-columns:1fr }
+  .draft>.inline,.review>.inline { gap:.45rem }
+  .draft>.inline button { padding-inline:.48rem }
+  .draft>.inline button.link { padding-inline:0 }
+  #findings>div { grid-template-columns:3.45rem 1fr }
+  .tag { font-size:.75rem }
+  .panel.stack { gap:.85rem }
+  .promo { padding:1rem }
+}

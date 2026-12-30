@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Jira Release Freeze Snapshot Diff — Compare Before vs Release Day CSV</title>
+<meta name="description" content="Compare two Jira release CSV exports for free. See removed issues, late additions and field changes. Export a Markdown review or CSV in your browser.">
+<link rel="canonical" href="https://ywzj232-bot.github.io/tools/jira-release-diff/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ywzj tools">
+<meta property="og:title" content="Jira Release Freeze Snapshot Diff — Compare Before vs Release Day CSV">
+<meta property="og:description" content="Compare two Jira release CSV exports for free. See removed issues, late additions and field changes. Export a Markdown review or CSV in your browser.">
+<meta property="og:url" content="https://ywzj232-bot.github.io/tools/jira-release-diff/">
+<link rel="stylesheet" href="../tools.css">
+<link rel="stylesheet" href="../wave4.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Jira Release Freeze Snapshot Diff — Compare Before vs Release Day CSV","description":"Compare two Jira release CSV exports for free. See removed issues, late additions and field changes. Export a Markdown review or CSV in your browser.","url":"https://ywzj232-bot.github.io/tools/jira-release-diff/","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script defer src="../theme.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body class="jira">
+<header>
+<nav aria-label="Breadcrumb"><a class="brand" href="../../index.html"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><path fill="currentColor" d="M0 5h8l6 10-4 7zm10 22L23 5h9L19 27z"/></svg>ywzj</a><span>/</span><a href="../index.html">Tools</a></nav>
+<div class="inline"><span class="local"><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>Runs locally</span>
+<button id="theme" aria-label="Change theme"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M18 18l1.4 1.4M5 19l1.4-1.4M18 6l1.4-1.4M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg></button></div>
+</header>
+<main>
+<section class="intro"><div><div class="kicker">Jira Cloud / Release management</div><h1>Jira release <em>freeze diff</em></h1><p>Compare the freeze snapshot with release day. See which issues left, which joined and what changed before sign-off.</p></div>
+<svg class="sketch" viewBox="0 0 208 112" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="12" width="72" height="88" rx="9"/><rect x="124" y="12" width="72" height="88" rx="9"/><path d="M13 32h70m42 0h70M25 22h18m94 0h18M25 47h6m8 0h29M25 81h6m8 0h19M137 47h6m8 0h29M137 81h6m8 0h19M93 55h22m-7-7 7 7-7 7"/><rect x="20" y="56" width="56" height="16" rx="4" fill="var(--cut)" stroke="none"/><rect x="132" y="56" width="56" height="16" rx="4" fill="var(--add)" stroke="none"/><path d="M26 64h7m6 0h22" stroke="var(--red)"/><path d="M138 64h7m-3.5-3.5v7M151 64h28" stroke="var(--live)"/></svg></section>
+<section id="inputs" aria-label="CSV input">
+<div class="pair"><div class="editor"><div class="label"><label for="input0"><span>1</span>Freeze baseline</label>
+  <button class="link" id="choose0" aria-label="Import Freeze baseline"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6"/></svg>Import CSV</button>
+  <input type="file" accept=".csv,text/csv" id="file0" hidden></div>
+  <textarea spellcheck="false" autocomplete="off" id="input0" placeholder="Paste Jira CSV here…&#10;Key,Summary,Status,Priority,Assignee,Fix Version,Due Date"></textarea></div><div class="editor"><div class="label"><label for="input1"><span>2</span>Release day</label>
+  <button class="link" id="choose1" aria-label="Import Release day"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6"/></svg>Import CSV</button>
+  <input type="file" accept=".csv,text/csv" id="file1" hidden></div>
+  <textarea spellcheck="false" autocomplete="off" id="input1" placeholder="Paste Jira CSV here…&#10;Key,Summary,Status,Priority,Assignee,Fix Version,Due Date"></textarea></div></div>
+<div class="bar controls"><div class="inline"><button id="run" class="primary">Compare snapshots<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+<button id="demo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16l15-8z"/></svg>Load example</button><button class="link" id="clear">Clear</button></div>
+<small>UTF-8 or GBK · No uploads</small></div>
+<details class="format"><summary>CSV columns and matching rules</summary><p>Use one row per Key (or Issue key) in each export. Summary, Status, Priority, Assignee, Due Date and Fix Version are compared as text when present on both sides. Repeated Fix Version/s columns are sorted. Keep dates in the same format.</p></details>
+<div id="message" role="alert"></div></section>
+<section id="output" hidden aria-label="Report">
+<div class="bar"><div class="inline"><h2 id="title"></h2><span id="sample" class="tag Medium" hidden>Fictional example</span></div>
+<div class="inline actions"><button id="csv"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></svg>CSV</button><button id="md"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></svg>Markdown</button></div></div>
+<div id="metrics"></div>
+<p id="summary" role="status"></p><p id="note"></p>
+<div id="tables"></div>
+</section>
+<section class="guide"><div><h2>How to compare two Jira exports</h2><p>At freeze, filter Jira to one release and export the issue list as CSV. Repeat the same filter on release day with the same permissions. Import both files here and save the Markdown summary for your change review. Check missing keys in Jira before treating them as removals.</p></div><div><h2>Common questions</h2>
+<details><summary>What counts as added or removed?</summary><p>A key in just one file counts as added or removed. A changed key, a permission change or a different filter can also cause a mismatch. A key in both files stays in scope even if Fix Version changed.</p></details>
+<details><summary>Can I see changes that were undone?</summary><p>No. If priority moved from High to Low and back to High, both snapshots say High. Check Jira issue history to see the sequence. Issues added and removed between exports may also be invisible.</p></details>
+<details><summary>Where do my files go?</summary><p>The comparison runs in this tab. No upload, login or API token is needed. Keep downloaded reports private.</p></details></div></section>
+<aside class="promo"><div><small>Coming soon on Atlassian Marketplace</small><h3>FreezeDiff for Jira</h3><p>Need to see who changed a priority and changed it back? FreezeDiff is designed to read selected Jira field histories with your permissions, flag gaps and compare up to 100 distinct issues. Availability and pricing are pending.</p></div><a href="../../index.html">View published products →</a></aside>
+<nav class="related" aria-label="Related tools and guides">
+<div class="bar"><div class="inline"><strong>Related tools</strong>
+<a class="back" href="../release-drift/index.html">Release drift calculator</a>
+<a class="back" href="../acceptance-checklist-jql/index.html">Acceptance checklist JQL</a></div>
+<a class="back" href="../../guides/jira-jql-custom-fields/index.html">Guide · Jira custom field JQL →</a></div>
+</nav>
+</main>
+<footer><span><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg> No uploads or tracking</span><a href="../index.html">ywzj tools</a></footer>
+</body>
+</html>

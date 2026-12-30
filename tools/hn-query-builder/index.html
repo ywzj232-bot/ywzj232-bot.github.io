@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Hacker News Algolia Query &amp; Show HN Launch Checker</title>
+<meta name="description" content="Check a Show HN title and demo link, convert Eastern time to UTC and build a Hacker News Algolia query. Preview Apify JSON and estimate story and comment fees.">
+<link rel="canonical" href="https://ywzj232-bot.github.io/tools/hn-query-builder/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ywzj tools">
+<meta property="og:title" content="Hacker News Algolia Query &amp; Show HN Launch Checker">
+<meta property="og:description" content="Check a Show HN title and demo link, convert Eastern time to UTC and build a Hacker News Algolia query. Preview Apify JSON and estimate story and comment fees.">
+<meta property="og:url" content="https://ywzj232-bot.github.io/tools/hn-query-builder/">
+<link rel="stylesheet" href="../tools.css">
+<link rel="stylesheet" href="../wave3.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Hacker News Algolia Query & Show HN Launch Checker","description":"Check a Show HN title and demo link, convert Eastern time to UTC and build a Hacker News Algolia query. Preview Apify JSON and estimate story and comment fees.","url":"https://ywzj232-bot.github.io/tools/hn-query-builder/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script defer src="../theme.js"></script>
+<script defer src="./tool.js"></script>
+</head>
+<body>
+<header>
+<nav aria-label="Breadcrumb"><a class="brand" href="../../index.html"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><path fill="currentColor" d="M0 5h8l6 10-4 7zm10 22L23 5h9L19 27z"/></svg>ywzj</a><span>/</span><a href="../index.html">Tools</a></nav>
+<div class="inline"><span class="local"><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>Runs locally</span>
+<button id="theme" aria-label="Change theme"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M18 18l1.4 1.4M5 19l1.4-1.4M18 6l1.4-1.4M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg></button></div>
+</header>
+<main spellcheck="false" autocapitalize="off">
+<section class="intro">
+  <div class="kicker">Hacker News &nbsp; / &nbsp; Launch planning</div>
+  <h1>Hacker News <em>query builder</em></h1>
+  <p>Check your Show HN draft and build an Algolia search to find similar launches and discussions.</p>
+</section>
+<nav class="jump" aria-label="On this page"><a href="#checker">01 &nbsp; Show HN checker</a><a href="#builder">02 &nbsp; Algolia query ↓</a></nav>
+<section class="pair" id="checker">
+  <div class="panel stack draft">
+    <div class="inline"><h2>Show HN draft</h2><small id="origin">Synthetic example</small></div>
+<label>Submission title<input id="title" type="text" placeholder="Show HN: What you built" autocomplete="off"></label>
+<label>Direct demo URL<input id="link" type="url" placeholder="https://example.org/demo" autocomplete="off"></label>
+<small>Only the link format is checked. The URL is never opened or included in your report.</small>
+<div class="inline"><button id="sample">Load example</button><button class="link" id="clear">Clear</button></div>
+<div class="schedule stack">
+  <label>Launch date · US Eastern<input type="date" id="day"></label>
+  <strong id="window" role="status"></strong>
+  <small>Suggested morning window for planning replies. This converts New York time with daylight saving. It does not predict traffic.</small>
+</div>
+
+  </div>
+  <div class="panel stack review">
+    <div class="inline"><h2>Launch checks</h2><small id="summary" role="status"></small></div>
+    <div id="findings"></div>
+    <div class="stack checks"><h3>Before you post</h3>
+      <label class="tick"><input type="checkbox">Open the project in a private window and try it without signing up.</label>
+      <label class="tick"><input type="checkbox">Explain what you built, how it works and where you need feedback.</label>
+      <label class="tick"><input type="checkbox">Make time to answer questions. Avoid asking people for upvotes.</label>
+    </div>
+    <div class="inline"><button class="primary" id="markdown">Download Markdown</button><button id="csv">Export CSV ↓</button></div>
+  </div>
+</section>
+<section id="builder">
+  <div class="kicker">02 &nbsp; / &nbsp; Research planner</div>
+  <h2>Hacker News Algolia query</h2>
+  <p>Collect launch stories and replies in bulk. Compare product feedback, scores and discussion depth across topics. Prepare the input for free. No search runs here.</p>
+  <div class="pair">
+    <div id="settings" class="panel stack">
+      <div class="inline"><h3>Story filters</h3><button class="link" id="preset">Use synthetic example</button></div>
+<label>Keywords <small>· optional, up to 200 characters</small><input id="query" type="text" autocomplete="off" placeholder="e.g. local database"></label>
+<div class="twins">
+  <label>Feed / tag<select id="mode">
+    <option value="search">All stories · story</option>
+    <option value="front_page" selected>Front page</option>
+    <option value="show_hn">Show HN · show_hn</option>
+    <option value="ask_hn">Ask HN · ask_hn</option>
+    <option value="jobs">Who is Hiring</option>
+  </select></label>
+  <label>Order<select id="sortBy"><option value="date">Newest first</option><option value="relevance">Relevance</option></select></label>
+  <label>Past days · 0–3650<input type="number" id="postedWithinDays" min="0" max="3650" value="30"></label>
+  <label>Story limit · 1–300<input type="number" id="maxStories" min="1" max="300" value="20"></label>
+  <label>Minimum points<input type="number" id="minPoints" min="0" max="100000" value="0"></label>
+  <label>Minimum comments<input type="number" id="minComments" min="0" max="100000" value="0"></label>
+</div>
+<small>Zero days removes the date limit. Points and comment thresholds range from 0 to 100,000.</small>
+<label class="tick"><input type="checkbox" id="includeComments">Export discussion comments as paid rows</label>
+<div class="twins">
+  <label>Per story · 0–100<input type="number" id="maxCommentsPerStory" min="0" max="100" value="10"></label>
+  <label>Reply depth · 1–5<input type="number" id="maxCommentDepth" min="1" max="5" value="2"></label>
+</div>
+<small>Depth 1 selects direct replies. A cap of 0 skips comments.</small>
+
+      <div id="message" role="alert"></div>
+    </div>
+    <div class="panel stack output">
+      <div class="estimate">
+        <div><strong>Maximum event cost</strong><strong id="cost" role="status"></strong></div>
+        <p id="formula"></p><small>A valid run pays the start fee even with no matches. Only distinct stories and comments delivered incur row fees.</small>
+      </div>
+      <h3>Apify input &nbsp; <small>JSON</small></h3>
+      <pre id="json" tabindex="0" aria-label="Actor JSON"></pre>
+      <div class="inline"><button class="primary" id="copy">Copy JSON</button><button id="save">Download JSON ↓</button></div>
+      <small id="notice" role="status"></small>
+      <h3>Algolia preview <small>· first page</small></h3><code id="previewURL"></code><small>Time window calculated at preview time. The Actor applies the total story limit across pages and checks hiring thread titles separately.</small>
+    </div>
+  </div>
+  <aside class="promo">
+    <div><small>Launching soon on Apify Store</small><h2>Hacker News Intel</h2>
+    <p>Save your JSON for the upcoming Actor. Estimates use planned pay-per-event rates in USD.</p></div>
+    <a href="../../index.html#actors">View the Actor directory →</a>
+  </aside>
+</section>
+<section class="guide">
+  <div><h2>Research a Show HN launch</h2><p>Choose Show HN, enter your product category and start with the last 30 days. Use minimum comments to find discussions. Select Ask HN with the same keyword to see what people are asking for.</p></div>
+  <div><h2>Common questions</h2>
+    <details><summary>Does this submit my draft?</summary><p>No. The checker runs in this tab. The research planner uses separate filters and never sends the title or demo link to Hacker News or Algolia.</p></details>
+    <details><summary>Do keywords search replies?</summary><p>Keywords narrow the stories. Export comments separately to review replies. In Who is Hiring mode, a blank query searches for the monthly hiring thread.</p></details>
+    <details><summary>Why are there two comment limits?</summary><p>Minimum comments filters stories by discussion size. The per-story cap limits the number of replies collected and billed.</p></details>
+  </div>
+</section>
+
+<nav class="related" aria-label="Related tools and guides">
+  <div class="bar"><div class="inline">
+    <strong>Related tools</strong>
+    <a class="back" href="../yc-startup-filter-builder/index.html">YC startup filter builder</a>
+    <a class="back" href="../app-store-review-analyzer/index.html">App Store review analyzer</a>
+  </div><a class="back" href="../../guides/runs-on-atlassian-zero-egress/index.html">Guide · Runs on Atlassian and zero egress →</a></div>
+</nav>
+</main>
+<footer><span><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg> No uploads or tracking</span><a href="../index.html">ywzj tools</a></footer>
+</body>
+</html>

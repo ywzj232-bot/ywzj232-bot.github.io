@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Daily Bakery &amp; Store Order Prep Matrix Calculator — Order × Variant Sheet</title>
+<meta name="description" content="Turn daily order CSV lines into a free bakery production sheet. Deduct unit refunds, separate unpaid orders and print an order by variant matrix locally.">
+<link rel="canonical" href="https://ywzj232-bot.github.io/tools/order-prep-matrix/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ywzj tools">
+<meta property="og:title" content="Daily Bakery &amp; Store Order Prep Matrix Calculator — Order × Variant Sheet">
+<meta property="og:description" content="Turn daily order CSV lines into a free bakery production sheet. Deduct unit refunds, separate unpaid orders and print an order by variant matrix locally.">
+<meta property="og:url" content="https://ywzj232-bot.github.io/tools/order-prep-matrix/">
+<link rel="stylesheet" href="../tools.css">
+<link rel="stylesheet" href="../wave4.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Daily Bakery & Store Order Prep Matrix Calculator — Order × Variant Sheet","description":"Turn daily order CSV lines into a free bakery production sheet. Deduct unit refunds, separate unpaid orders and print an order by variant matrix locally.","url":"https://ywzj232-bot.github.io/tools/order-prep-matrix/","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script defer src="../theme.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body class="orders">
+<header>
+<nav aria-label="Breadcrumb"><a class="brand" href="../../index.html"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><path fill="currentColor" d="M0 5h8l6 10-4 7zm10 22L23 5h9L19 27z"/></svg>ywzj</a><span>/</span><a href="../index.html">Tools</a></nav>
+<div class="inline"><span class="local"><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>Runs locally</span>
+<button id="theme" aria-label="Change theme"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M18 18l1.4 1.4M5 19l1.4-1.4M18 6l1.4-1.4M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg></button></div>
+</header>
+<main>
+<section class="intro"><div><div class="kicker">Bakery &amp; store / Daily production</div><h1>Order prep <em>matrix calculator</em></h1><p>Turn one day of order lines into a printable prep sheet. Read across for each order or down for each product variant.</p></div>
+<svg class="sketch" viewBox="0 0 208 112" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="93" y="12" width="98" height="88" rx="8"/><rect x="103" y="23" width="78" height="15" rx="3" stroke="none" fill="var(--tint)"/><path d="M110 30h32m20 0h12M106 49h72m-72 15h72m-72 15h72M136 45v45m25-45v45m-47-34h13m18 0h7m17 0h4m-28 15h7m17 0h4m-28 15h7m17 0h4"/><g transform="rotate(-32 58 63)"><rect x="8" y="39" width="100" height="49" rx="24" fill="var(--tint)"/><path d="M37 40q13 7 12 19m8-19q13 7 12 19m8-19q13 7 12 19M25 72q4 6 13 6"/></g></svg></section>
+<section id="inputs" aria-label="CSV input">
+<div class="single"><div class="editor"><div class="label"><label for="input0"><span>1</span>Daily order lines</label>
+  <button class="link" id="choose0" aria-label="Import Daily order lines"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6"/></svg>Import CSV</button>
+  <input type="file" accept=".csv,text/csv" id="file0" hidden></div>
+  <textarea spellcheck="false" autocomplete="off" id="input0" placeholder="Paste order lines here…&#10;Order ID,Status,Product,Variant,SKU,Quantity,Refunded Qty"></textarea></div></div>
+<div class="bar controls"><div class="inline"><button id="run" class="primary">Calculate prep sheet<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+<button id="demo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16l15-8z"/></svg>Load example</button><button class="link" id="clear">Clear</button></div>
+<small>UTF-8 or GBK · No uploads</small></div>
+<details class="format"><summary>CSV columns and matching rules</summary><p>Provide Order ID, Status, Product (or Product/Variant) and Quantity. Include Variant, SKU, Product ID and Variation ID where available. Each combination is separate. Refunded Qty accepts positive counts or negative refund entries. Blank means zero. One row per original line.</p></details>
+<div id="message" role="alert"></div></section>
+<section id="output" hidden aria-label="Report">
+<div class="bar"><div class="inline"><h2 id="title"></h2><span id="sample" class="tag Medium" hidden>Fictional example</span></div>
+<div class="inline actions"><button id="print"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg>Print sheet</button><button id="csv"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></svg>CSV</button><button id="md"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></svg>Markdown</button></div></div>
+<div id="metrics"></div>
+<p id="summary" role="status"></p><p id="note"></p>
+<div id="tables"></div>
+</section>
+<section class="guide"><div><h2>How to plan a daily batch</h2><p>Filter your export to the production day first. Include all lines for each order and leave out customer details. A processing order for six rolls with two refunded adds four to production. Check the watchlist and review queue separately. Print the sheet for the kitchen or save CSV and Markdown copies.</p></div><div><h2>Common questions</h2>
+<details><summary>Which orders count toward production?</summary><p>Only Processing counts. Pending payment and On-Hold stay on the watchlist. Completed, Cancelled, Failed, Draft and Refunded are skipped. Unknown or conflicting statuses require review.</p></details>
+<details><summary>Why was an entire order held?</summary><p>A fractional quantity, an excessive refund or a zero-net line holds the entire order for manual review. Check money-only refunds and custom add-ons in your store. This sheet only sees the supplied item quantities.</p></details>
+<details><summary>What if two variants have the same name?</summary><p>Include distinct SKUs, variation IDs or explicit options in Variant. Identical values across all identifying columns are added together. The calculator cannot recover options missing from your export.</p></details></div></section>
+<aside class="promo"><div><small>Free WooCommerce plugin · Coming soon</small><h3>BatchMatrix for WooCommerce</h3><p>For a daily sheet inside WooCommerce, BatchMatrix reads orders by creation date and flags refund issues. The free, open-source plugin is being prepared for WordPress.org submission.</p></div><a href="../../index.html">View published products →</a></aside>
+<nav class="related" aria-label="Related tools and guides">
+<div class="bar"><div class="inline"><strong>Related tools</strong>
+<a class="back" href="../shopify-json-inspector/index.html">Shopify JSON inspector</a>
+<a class="back" href="../markdown-runbook/index.html">Markdown runbook builder</a></div>
+<a class="back" href="../../guides/api-schema-breaking-changes/index.html">Guide · API schema changes →</a></div>
+</nav>
+</main>
+<footer><span><svg aria-hidden="true" class="ico lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg> No uploads or tracking</span><a href="../index.html">ywzj tools</a></footer>
+</body>
+</html>
