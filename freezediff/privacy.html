@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy and data handling · FreezeDiff</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<nav class="home"><a href="../index.html">← All products</a></nav>
+<header><strong>FreezeDiff</strong><nav><a href="docs.html">Guide</a> · <a href="privacy.html">Privacy</a></nav></header>
+<main>
+<h1>Privacy and data handling</h1>
+<p>FreezeDiff is a read-only release review tool for Jira Cloud. It uses the current user’s Jira permissions. The app has no vendor-operated data server, analytics, advertising, AI processing or third-party data transfers.</p>
+<h2 id="security">Data used during a review</h2>
+<p>The Forge project page reads project context, versions, issue IDs and keys and selected change histories from Jira. These responses may contain account information, field values, timestamps and author details. The page displays the change author’s name when available. The app does not request issue descriptions or comments for the snapshot.</p>
+<p>Imported snapshots are parsed in the browser. The page reads Jira server time, version membership and change histories through the Forge bridge. It always requests version history to detect membership changes. If a visible issue is absent from the completed bulk history, the page requests that issue’s history separately. That response may include unrelated fields.</p>
+<p>For a live check, the page sends the parsed snapshot, current issue list, visibility results, field selection, relevant change values, history IDs, timestamps, author display names and any review errors to a resolver running on Atlassian Forge. For a live CSV export, it sends the report to that resolver. The resolver checks the license for each operation, compares the data or generates the CSV in memory and returns the result to the page. The app does not send this data outside Atlassian to a vendor or third party.</p>
+<h2>Storage and deletion</h2>
+<p>The app uses page memory and temporary Forge invocation memory. It does not save reviews to Forge storage, local storage or an external database. Closing the page ends the review. Jira retains its own source records. Atlassian’s platform and your organization’s device or browser policies may govern operational logs, caches and downloads.</p>
+<p>JSON files contain project and issue identifiers, a version ID and a freeze time. CSV files and printed or saved reports may also contain names, dates, prior values, new values and warnings. File access is independent of later Jira permission changes. Store files securely and delete copies, including backups, according to your organization’s retention policy. Uninstalling the app does not remove these copies.</p>
+<h2>Questions and permissions</h2>
+<p>Ask your Jira administrator about access to project data, corrections to source records or your organization’s review retention policy. Synthetic samples use invented examples and do not query your Jira issues.</p>
+</main>
+<footer>FreezeDiff · Release reviews for Jira Cloud</footer>
+</body></html>

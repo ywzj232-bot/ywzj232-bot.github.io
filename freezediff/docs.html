@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review a frozen release · FreezeDiff</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<nav class="home"><a href="../index.html">← All products</a></nav>
+<header><strong>FreezeDiff</strong><nav><a href="docs.html">Guide</a> · <a href="privacy.html">Privacy</a></nav></header>
+<main>
+<h1>Review a frozen release</h1>
+<p>Use the FreezeDiff project page to see which issues entered or left a Jira version and who edited tracked fields after freeze.</p>
+<aside>Try <strong>Sample review</strong> first. Switch between two synthetic releases and toggle fields. The examples make no Jira data requests. An active license is required for live checks and exports.</aside>
+<h2>At freeze</h2>
+<ol>
+<li>Open <strong>Live Jira</strong> in the project. Choose the version and select <strong>Download snapshot</strong>. Keep membership stable while the list loads. Freeze and import use Jira server time. A warning appears if the device clock is used instead. Import rejects snapshots more than 60 seconds ahead.</li>
+<li>Keep the original JSON in a restricted location. It contains a project key, version ID, UTC time and issue IDs and keys. It has no issue text or field values. There is no backup in the app.</li>
+</ol>
+<h2>Before release</h2>
+<ol>
+<li>Open the same Jira site, project and version. Use <strong>Import snapshot</strong> to pick the original file, up to 64 KiB. Files are validated locally. They are unsigned and do not identify the site, so use a trusted original only.</li>
+<li>Choose one to five fields. Fix Version, Priority, Status, Assignee and Due date are selected initially. Even with Fix Version unchecked, the review reads version history to detect removal and re-entry into this release.</li>
+<li>Choose <strong>Run check</strong>. Jira uses your access. Up to 100 distinct issues can be checked across the two lists. A key change alone does not create two rows.</li>
+</ol>
+<h2>Read the findings</h2>
+<ul>
+<li><strong>Removed from version</strong> means an issue on the frozen list is still visible but missing from the current version. <strong>Added after freeze</strong> means it appears only on the current list. Changes in visibility or indexing can affect this comparison.</li>
+<li><strong>Changed &amp; reverted</strong> flags a return to an earlier value. Both edits stay visible. Check the full sequence for later edits. <strong>Changed</strong> groups other field-only changes. Some findings can overlap.</li>
+<li><strong>Unchecked</strong> means missing access, possible deletion, incomplete history or an interrupted check. Each query is limited to 60 pages. A failed bulk page invalidates the batch. Visible issues missing from the completed bulk history are checked individually. Resolve warnings and run the check again. Unknown issues on unread pages cannot be listed.</li>
+<li><strong>No changes</strong> applies only to membership and selected fields with history returned by Jira. Open <strong>All issues</strong> to see these rows.</li>
+</ul>
+<h2>Share the review</h2>
+<p><strong>Export CSV</strong> includes exception details and unchecked rows in UTF-8 with UTC timestamps. <strong>Print summary</strong> includes all rows, the field selection and warnings. Share the results only with authorized reviewers.</p>
+<aside>Only the union of frozen and current issues is covered. Issues briefly added and removed between checks can be missed. Jira indexing, simultaneous edits and clock differences can affect results. This review cannot enforce a freeze or certify audit completeness.</aside>
+</main>
+<footer>FreezeDiff · Release reviews for Jira Cloud</footer>
+</body></html>
